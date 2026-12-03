@@ -468,11 +468,25 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
         <div class="kind" data-vi="Công cụ desktop">Desktop tool</div>
         <div>
           <h3><a class="row-link" href="https://github.com/YaoMing-dev/Generated_Video_AI" target="_blank" rel="noopener">Gemini Flow Studio</a></h3>
-          <p data-vi="Dùng Gemini viết kịch bản, render từng cảnh trên Google Flow, chấm điểm từng clip và ghép thành video ngắn hoàn chỉnh. Phát hành dạng app Windows, không cần cài Python.">Writes a script with Gemini, renders each scene on Google Flow, scores every clip and stitches the final short video. Ships as a Windows app that needs no Python.</p>
-          <p class="stack">Python, Gemini API, browser automation</p>
+          <p data-vi="Dùng Gemini viết kịch bản, render từng cảnh trên Google Flow, chấm điểm từng clip và ghép thành video ngắn hoàn chỉnh. GitHub Actions tự build, chạy thử và phát hành app Windows sau mỗi lần push.">Writes a script with Gemini, renders each scene on Google Flow, scores every clip and stitches the final short video. GitHub Actions builds, smoke-tests and releases the Windows app on every push.</p>
+          <p class="stack">Python, Gemini API, GitHub Actions</p>
           <div class="links">
             <a href="https://github.com/YaoMing-dev/Generated_Video_AI" data-vi="Mã nguồn">Code</a>
             <a href="https://github.com/YaoMing-dev/Generated_Video_AI/releases/latest" data-vi="Tải cho Windows">Download for Windows</a>
+          </div>
+        </div>
+        <div class="figure"></div>
+      </li>
+
+      <li>
+        <div class="kind" data-vi="Dự án khách hàng">Client project</div>
+        <div>
+          <h3><a class="row-link" href="https://minhminhthuy.io.vn" target="_blank" rel="noopener">MMT Event &amp; Wedding</a></h3>
+          <p data-vi="Website cho một nhà thầu sự kiện và tiệc cưới ở miền Tây, đang chạy thật trên tên miền riêng. Backend Spring Boot nhận yêu cầu báo giá, gửi email thông báo, có trợ lý chat Gemini và giới hạn tần suất truy cập; đóng gói Docker và deploy trên Render với PostgreSQL.">Website for an event and wedding contractor in the Mekong Delta, live on its own domain. A Spring Boot backend takes quote requests, sends email alerts, runs a Gemini chat assistant and rate-limits traffic; it ships as a Docker image on Render with PostgreSQL.</p>
+          <p class="stack">Spring Boot, PostgreSQL, Docker, Render, Gemini API</p>
+          <div class="links">
+            <a href="https://minhminhthuy.io.vn" data-vi="Xem trang thật">Live site</a>
+            <a href="https://github.com/YaoMing-dev/EventMMT" data-vi="Mã nguồn">Code</a>
           </div>
         </div>
         <div class="figure"></div>
@@ -498,11 +512,11 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
     </div>
     <ul class="more">
       <li><a href="https://github.com/YaoMing-dev/CountAI_App">CountAI</a><span data-vi="Đếm người và ghế bằng tổ hợp mô hình YOLOv8">People and chair counting with a YOLOv8 ensemble</span></li>
-      <li><a href="https://github.com/YaoMing-dev/Resume_Website">Karaa</a><span data-vi="Công cụ tạo CV, xem trước trực tiếp và xuất PDF, dùng React và Node.js">Resume builder with live preview and PDF export, in React and Node.js</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Resume_Website">Karaa</a><span data-vi="Công cụ tạo CV bằng React và Node.js; chạy bằng Docker Compose với MongoDB, Redis, Nginx và có cấu hình deploy Render">Resume builder in React and Node.js; runs on Docker Compose with MongoDB, Redis and Nginx, with a Render deploy config</span></li>
       <li><a href="https://github.com/YaoMing-dev/Android_App">TradeUp</a><span data-vi="Chợ đồ cũ trên Android có chat thời gian thực, backend Spring Boot">Secondhand marketplace for Android with real-time chat, on Spring Boot</span></li>
       <li><a href="https://github.com/YaoMing-dev/Alex">EduAIon</a><span data-vi="Nền tảng học tiếng Anh với flashcard và quiz">English learning platform with flashcards and quizzes</span></li>
-      <li><a href="https://github.com/YaoMing-dev/Lungs-sProject">ProjectLung</a><span data-vi="Tách đọc/ghi MongoDB, cache Redis và phân quyền theo vai trò">MongoDB read/write splitting with Redis caching and role-based access</span></li>
-      <li><a href="https://github.com/YaoMing-dev/WP_Project">KickZone</a><span data-vi="Shop giày sneaker WooCommerce chạy local bằng Docker">WooCommerce sneaker shop that runs locally in Docker</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Lungs-sProject">ProjectLung</a><span data-vi="Hệ thống nhiều service trên Docker Compose: MongoDB replica set tách đọc/ghi, Redis, dịch vụ AI và xử lý ảnh">Multi-service Docker Compose stack: MongoDB replica set with read/write splitting, Redis, AI and image services</span></li>
+      <li><a href="https://github.com/YaoMing-dev/WP_Project">KickZone</a><span data-vi="Shop giày WooCommerce dựng lại bằng một lệnh Docker Compose, kèm script tự cấu hình">WooCommerce sneaker shop that rebuilds itself with one Docker Compose command</span></li>
     </ul>
   </section>
 
@@ -549,9 +563,10 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
     <dl class="skills">
       <dt data-vi="Ngôn ngữ">Languages</dt><dd>Python, Go, TypeScript, JavaScript, SQL, PHP</dd>
       <dt data-vi="Học máy">Machine learning</dt><dd>PyTorch, OpenCV, YOLOv8, ResNet, EasyOCR, PhoBERT, LLM APIs</dd>
-      <dt data-vi="Backend và dữ liệu">Backend and data</dt><dd>Go, FastAPI, REST, PostgreSQL, MongoDB</dd>
+      <dt data-vi="Backend và dữ liệu">Backend and data</dt><dd>Go, FastAPI, Spring Boot, Node.js, REST, PostgreSQL, MongoDB, Redis</dd>
       <dt>Frontend</dt><dd>React, TypeScript, WordPress</dd>
-      <dt data-vi="Thực hành">Practice</dt><dd data-vi="Git, Docker, unit test, Scrum, DNS và triển khai">Git, Docker, unit testing, Scrum, DNS and deployment</dd>
+      <dt data-vi="Cloud và DevOps">Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, Render, GitHub Actions, GitHub Pages, MongoDB Atlas, Firebase Cloud Messaging</dd>
+      <dt data-vi="Thực hành">Practice</dt><dd data-vi="Git, unit test, Scrum, tên miền và DNS">Git, unit testing, Scrum, domains and DNS</dd>
     </dl>
   </section>
 </div>
