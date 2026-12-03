@@ -300,8 +300,21 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  a, .btn, .icon-btn, .work > li { transition: none; }
+  a, .btn, .icon-btn, .work > li, .proof { transition: none; }
 }
+
+/* achievement proof images */
+.proof {
+  display: block;
+  max-width: 34rem;
+  margin-top: var(--space-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease);
+}
+.proof img { display: block; width: 100%; height: auto; }
+.proof:hover { border-color: var(--color-accent); }
 
 /* language switch */
 .nav-right { display: flex; align-items: baseline; gap: var(--space-4); }
@@ -491,6 +504,32 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
       <li><a href="https://github.com/YaoMing-dev/Lungs-sProject">ProjectLung</a><span data-vi="Tách đọc/ghi MongoDB, cache Redis và phân quyền theo vai trò">MongoDB read/write splitting with Redis caching and role-based access</span></li>
       <li><a href="https://github.com/YaoMing-dev/WP_Project">KickZone</a><span data-vi="Shop giày sneaker WooCommerce chạy local bằng Docker">WooCommerce sneaker shop that runs locally in Docker</span></li>
     </ul>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-head"><h2 data-vi="Thành tích">Achievements</h2></div>
+
+    <div class="role">
+      <div class="when">Vingroup, VinUniversity</div>
+      <div>
+        <h3 data-vi="Chương trình Đào tạo Nhân tài AI Thực chiến, Khóa VI">AI Talent Training Program, Cohort VI</h3>
+        <p class="title" data-vi="Vượt qua vòng xét tuyển hồ sơ và được mời thi vòng Đánh giá năng lực đầu vào.">Passed the application screening and was invited to the entrance assessment round.</p>
+        <a class="proof" href="images/vingroup-ai-talent.jpg" target="_blank" rel="noopener">
+          <img src="images/vingroup-ai-talent.jpg" width="1246" height="764" loading="lazy" alt="Round 1 result email from the Vingroup and VinUniversity AI Talent Training Program">
+        </a>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">Canonical</div>
+      <div>
+        <h3 data-vi="Junior Ubuntu Software Engineer">Junior Ubuntu Software Engineer</h3>
+        <p class="title" data-vi="Được mời vào vòng phỏng vấn tuyển dụng.">Invited to the interview process.</p>
+        <a class="proof" href="images/canonical-interview.jpg" target="_blank" rel="noopener">
+          <img src="images/canonical-interview.jpg" width="1400" height="496" loading="lazy" alt="Canonical careers page showing the application for Junior Ubuntu Software Engineer">
+        </a>
+      </div>
+    </div>
   </section>
 
   <section id="education">
