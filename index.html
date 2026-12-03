@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ly Tong Minh</title>
+<meta name="description" content="Ly Tong Minh, AI engineer and full-stack developer in Ho Chi Minh City. Computer vision, Vietnamese NLP and OCR, Go, FastAPI, React.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* hallmark-inspired · genre: editorial · shape: index-first long document · custom direction · signature: the work index with real figures set in the display face */
+/* critique: one column of type and hairlines, no cards, no icons, no avatar; the figures (0.85 F1, 0.782 mAP@50) are the only display moments below the hero */
+
+:root {
+  --color-paper: oklch(0.975 0.004 240);
+  --color-paper-2: oklch(0.945 0.006 240);
+  --color-ink: oklch(0.22 0.012 250);
+  --color-ink-2: oklch(0.36 0.012 250);
+  --color-muted: oklch(0.52 0.012 250);
+  --color-rule: oklch(0.86 0.008 250);
+  --color-accent: oklch(0.47 0.11 158);
+  --color-accent-ink: oklch(0.98 0.01 158);
+  --color-focus: oklch(0.55 0.16 250);
+
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.25rem;
+  --step-4: clamp(2.6rem, 5.5vw, 4.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --container: 68rem;
+  --gutter: 1rem;
+  --rule-hair: 1px;
+  --radius: 4px;
+  --dur: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(0.19 0.01 250);
+    --color-paper-2: oklch(0.23 0.01 250);
+    --color-ink: oklch(0.94 0.006 240);
+    --color-ink-2: oklch(0.82 0.008 240);
+    --color-muted: oklch(0.66 0.01 245);
+    --color-rule: oklch(0.32 0.01 250);
+    --color-accent: oklch(0.76 0.12 158);
+    --color-accent-ink: oklch(0.2 0.03 158);
+    --color-focus: oklch(0.75 0.14 250);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+a:hover { text-decoration-color: var(--color-accent); color: var(--color-accent); }
+a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+  transition: none;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: calc(var(--gutter) * 1.5);
+}
+
+/* nav */
+.nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.nav ul { display: flex; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.nav ul a { font-size: var(--step--1); color: var(--color-ink-2); text-decoration: none; }
+.nav ul a:hover { color: var(--color-accent); }
+
+/* hero */
+.hero {
+  padding-block: var(--space-6) var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-4);
+  align-items: end;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-4);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-3);
+  max-width: 16ch;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.hero .lede { font-size: var(--step-1); color: var(--color-ink-2); margin: 0 0 var(--space-4); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.btn {
+  display: inline-block;
+  font: 500 var(--step-0) / 1 var(--font-body);
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.facts { margin: 0; font-size: var(--step--1); color: var(--color-muted); }
+.facts dt { color: var(--color-ink); font-weight: 600; }
+.facts dd { margin: 0 0 var(--space-2); }
+
+/* sections */
+section { padding-block: var(--space-5); border-top: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-2); }
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.sec-head h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-3);
+  line-height: 1.1;
+  margin: 0;
+}
+.sec-head p { margin: 0; color: var(--color-ink-2); max-width: 52ch; align-self: end; }
+
+/* work index */
+.work { list-style: none; margin: 0; padding: 0; }
+.work > li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.work > li:first-child { border-top: 0; padding-top: 0; }
+.work .kind { font-size: var(--step--1); color: var(--color-muted); }
+.work h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.3; margin: 0 0 var(--space-1); }
+.work p { margin: 0 0 var(--space-1); color: var(--color-ink-2); max-width: 58ch; }
+.work .stack { font-size: var(--step--1); color: var(--color-muted); margin: 0 0 var(--space-2); }
+.work .links { font-size: var(--step--1); display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.figure { text-align: right; }
+.figure strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-4);
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums;
+}
+.figure span { font-size: var(--step--1); color: var(--color-muted); }
+
+.work > li { position: relative; transition: background-color var(--dur) var(--ease); }
+.work h3 a.row-link { text-decoration: none; color: var(--color-ink); }
+.work h3 a.row-link::after { content: ""; position: absolute; inset: 0; }
+.work > li:hover h3 a.row-link { color: var(--color-accent); }
+.work .links a { position: relative; z-index: 1; }
+.work h3 a.row-link:focus-visible { outline: none; }
+.work > li:has(a.row-link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius);
+  color: var(--color-ink);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.icon-btn svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+.icon-btn:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.icon-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+
+/* more work */
+.more {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+.more li { padding-block: var(--space-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.more a { font-weight: 600; }
+.more span { display: block; font-size: var(--step--1); color: var(--color-muted); }
+
+/* experience */
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+.role + .role { border-top: var(--rule-hair) solid var(--color-rule); }
+.role .when { font-size: var(--step--1); color: var(--color-muted); }
+.role h3 { font-size: var(--step-1); font-weight: 600; margin: 0; line-height: 1.3; }
+.role .title { color: var(--color-ink-2); margin: 0 0 var(--space-2); }
+.role ul { margin: 0; padding-left: 1.1rem; color: var(--color-ink-2); max-width: 62ch; }
+.role li { margin-bottom: 0.3rem; }
+
+/* skills */
+.skills {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.skills dt { font-size: var(--step--1); color: var(--color-muted); padding-top: 0.15rem; }
+.skills dd { margin: 0; }
+
+/* footer as a letter close */
+footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-5) var(--space-4); }
+.close {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  max-width: 24ch;
+}
+.close a { text-decoration-color: var(--color-accent); }
+.colophon {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2);
+  font-size: var(--step--1); color: var(--color-muted);
+  margin-top: var(--space-4);
+}
+.colophon ul { display: flex; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-5) var(--space-4); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); }
+  .work > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .figure { text-align: left; order: 3; margin-top: var(--space-1); }
+  .figure:empty { display: none; }
+  .figure strong { font-size: var(--step-3); display: inline; margin-right: var(--space-1); }
+  .sec-head, .role, .skills { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .sec-head { margin-bottom: var(--space-3); }
+  .skills dd { margin-bottom: var(--space-2); }
+}
+@media (max-width: 560px) {
+  .nav ul { gap: var(--space-2); }
+  .nav ul li:nth-child(n+3):not(:last-child) { display: none; }
+  .more { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a, .btn, .icon-btn, .work > li { transition: none; }
+}
+
+/* language switch */
+.nav-right { display: flex; align-items: baseline; gap: var(--space-4); }
+.lang { display: flex; gap: 0.15rem; align-items: baseline; font-size: var(--step--1); color: var(--color-muted); }
+.lang button {
+  font: inherit; background: none; border: 0; padding: 0.2rem 0.3rem; cursor: pointer;
+  color: var(--color-muted); border-radius: var(--radius);
+  transition: color var(--dur) var(--ease);
+}
+.lang button[aria-pressed="true"] { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.lang button:hover { color: var(--color-accent); }
+.lang button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+@media (max-width: 560px) { .nav-right { gap: var(--space-2); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="#top">Ly Tong Minh</a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#experience" data-vi="Kinh nghiệm">Experience</a></li>
+        <li><a href="#work" data-vi="Dự án">Work</a></li>
+        <li><a href="#education" data-vi="Học vấn">Education</a></li>
+        <li><a href="#skills" data-vi="Kỹ năng">Skills</a></li>
+        <li><a href="#contact" data-vi="Liên hệ">Contact</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1 data-vi="Tôi xây dựng hệ thống thị giác và ngôn ngữ.">I build vision and language systems.</h1>
+      <p class="lede" data-vi="Kỹ sư AI và lập trình viên full-stack, từ mô hình đến giao diện người dùng.">AI engineer and full-stack developer, from the model to the screen people use.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:lyminh.engineer@gmail.com" data-vi="Gửi email">Email me</a>
+        <a class="icon-btn" href="https://github.com/YaoMing-dev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/minhly-aiengineer/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <a href="CV_LyTongMinh.pdf" target="_blank" rel="noopener" data-vi="Xem CV">Read my CV</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <dt data-vi="Sống tại">Based in</dt><dd data-vi="TP. Hồ Chí Minh, Việt Nam">Ho Chi Minh City, Vietnam</dd>
+      <dt data-vi="Đang học">Studying</dt><dd data-vi="Kỹ thuật Phần mềm, Đại học Văn Lang, tốt nghiệp 8/2027">Software Engineering, Van Lang University, graduating Aug 2027</dd>
+      <dt data-vi="Hiện tại">Currently</dt><dd data-vi="Nghiên cứu độ tin cậy của AI phân loại hạt điều, hướng tới tạp chí Q4">Research on reliable AI for cashew grading, toward a Q4 journal</dd>
+      <dt data-vi="Vị trí gần nhất">Last role</dt><dd data-vi="Kỹ sư AI tại DeltaX Robotics">AI Engineer at DeltaX Robotics</dd>
+    </dl>
+  </header>
+
+  <section id="experience">
+    <div class="sec-head"><h2 data-vi="Kinh nghiệm">Experience</h2></div>
+
+    <div class="role">
+      <div class="when" data-vi="2026 đến đầu 2027 (dự kiến)">2026 to early 2027 (expected)</div>
+      <div>
+        <h3 data-vi="Nghiên cứu khoa học, đang thực hiện">Scientific research, in progress</h3>
+        <p class="title" data-vi="Nâng cao độ tin cậy của hệ thống học sâu hai giai đoạn trong phân loại chất lượng nhân hạt điều công nghiệp bằng phương pháp cải thiện dữ liệu">Improving the Reliability of Two-Stage Deep Learning for Industrial Cashew Kernel Grading: A Data-Centric Approach</p>
+        <ul>
+          <li data-vi="Nghiên cứu vì sao pipeline YOLO và CNN phân loại nhân hạt điều suy giảm khi gặp dữ liệu ngoài miền, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn.">Studying why a YOLO and CNN pipeline for grading cashew kernels degrades on out-of-domain data, and whether better data helps it generalize.</li>
+          <li data-vi="Kiểm toán dữ liệu và nhãn từ doanh nghiệp, đánh giá độ phân giải và cách cắt ảnh, so sánh YOLO11s, ResNet-50 và EfficientNet trên nhiều seed.">Auditing industry data and labels, testing resolution and cropping, and comparing YOLO11s, ResNet-50 and EfficientNet across seeds.</li>
+          <li data-vi="Bài báo hướng tới tạp chí xếp hạng Q4, dự kiến hoàn thành đầu năm 2027.">Paper targeting a Q4-ranked journal, expected early 2027.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when" data-vi="12/2025 đến 4/2026">Dec 2025 to Apr 2026</div>
+      <div>
+        <h3>DeltaX Robotics</h3>
+        <p class="title" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</p>
+        <ul>
+          <li data-vi="Xây dựng và tối ưu pipeline thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất.">Built and optimized real-time computer vision pipelines with PyTorch and ResNet-50 for production robotics.</li>
+          <li data-vi="Viết dịch vụ backend bằng Go với PostgreSQL, và giao diện React, TypeScript để giám sát và vận hành hệ thống.">Wrote backend services in Go with PostgreSQL, and React and TypeScript screens to monitor and operate the system.</li>
+          <li data-vi="Làm việc trong nhóm Scrum, kết nối mảng AI và mảng full-stack của sản phẩm.">Worked in a Scrum team between the AI and full-stack sides of the product.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when" data-vi="10/2022 đến 2/2023">Oct 2022 to Feb 2023</div>
+      <div>
+        <h3>InDMP Trading Co., Ltd.</h3>
+        <p class="title" data-vi="Thực tập sinh Lập trình Web">Web Developer Intern</p>
+        <ul>
+          <li data-vi="Xây dựng website WordPress và PHP với theme, form tùy chỉnh; quản lý tên miền, DNS và triển khai.">Built WordPress and PHP sites with custom themes and forms, and handled domains, DNS and deployment.</li>
+          <li data-vi="Cải thiện thứ hạng tìm kiếm bằng SEO kỹ thuật với Google Search Console.">Improved search visibility with technical SEO in Google Search Console.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2 data-vi="Dự án tiêu biểu">Selected work</h2>
+      <p data-vi="Phần lớn là đưa mô hình ra khỏi notebook và biến nó thành thứ dùng được: một API, một dashboard, một ứng dụng desktop.">Most of these take a model out of the notebook and wire it into something usable: an API, a dashboard, a desktop app.</p>
+    </div>
+
+    <ol class="work">
+      <li>
+        <div class="kind" data-vi="NLP tiếng Việt">Vietnamese NLP</div>
+        <div>
+          <h3><a class="row-link" href="https://github.com/YaoMing-dev" target="_blank" rel="noopener" data-vi="Nhận dạng thực thể y khoa">Medical named entity recognition</a></h3>
+          <p data-vi="Trích xuất bệnh, thuốc, triệu chứng, phương pháp điều trị, bộ phận cơ thể và xét nghiệm từ văn bản tiếng Việt, kết hợp PhoBERT fine-tune với bộ trích xuất từ điển và luật.">Finds diseases, drugs, symptoms, treatments, body parts and tests in Vietnamese text, using fine-tuned PhoBERT voting with dictionary and rule-based extractors.</p>
+          <p class="stack">PhoBERT, FastAPI, PostgreSQL, React</p>
+          <div class="links"><a href="https://github.com/YaoMing-dev" data-vi="Trang GitHub">GitHub profile</a></div>
+        </div>
+        <div class="figure"><strong>0.85</strong><span data-vi="F1 trên tập dữ liệu y khoa">F1 on a medical corpus</span></div>
+      </li>
+
+      <li>
+        <div class="kind" data-vi="Thị giác máy tính">Computer vision</div>
+        <div>
+          <h3><a class="row-link" href="https://github.com/YaoMing-dev/Letter_Model" target="_blank" rel="noopener" data-vi="OCR phiếu gửi hàng">Shipping label OCR</a></h3>
+          <p data-vi="Đọc ảnh phiếu gửi hàng tiếng Việt và trả về 16 trường dữ liệu có cấu trúc, rồi ghi vào Google Sheets và gửi email xác nhận.">Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets and sends a confirmation email.</p>
+          <p class="stack">YOLOv8n, EasyOCR, GPT-4o mini, Go, 30 unit tests</p>
+          <div class="links">
+            <a href="https://github.com/YaoMing-dev/Letter_Model" data-vi="Mã nguồn pipeline">Pipeline code</a>
+            <a href="https://github.com/YaoMing-dev/Mail_Detection" data-vi="Bản web chạy offline">Offline web version</a>
+          </div>
+        </div>
+        <div class="figure"><strong>0.782</strong><span data-vi="mAP@50 trên 7 vùng nhãn">mAP@50 across 7 label regions</span></div>
+      </li>
+
+      <li>
+        <div class="kind" data-vi="Thị giác máy tính">Computer vision</div>
+        <div>
+          <h3><a class="row-link" href="https://github.com/YaoMing-dev/Cashew_Model" target="_blank" rel="noopener" data-vi="Phân loại hạt điều">Cashew nut grading</a></h3>
+          <p data-vi="YOLOv8s tìm từng hạt trong khung hình, ResNet-50 phân loại từng hạt đã cắt, để phát hiện và phân loại chi tiết đều dùng kiến trúc phù hợp.">YOLOv8s finds each nut in the frame and ResNet-50 grades the crop, so detection and fine-grained classification each get the architecture suited to them.</p>
+          <p class="stack">YOLOv8s, ResNet-50, PyTorch</p>
+          <div class="links"><a href="https://github.com/YaoMing-dev/Cashew_Model" data-vi="Mã nguồn">Code</a></div>
+        </div>
+        <div class="figure"></div>
+      </li>
+
+      <li>
+        <div class="kind" data-vi="Công cụ desktop">Desktop tool</div>
+        <div>
+          <h3><a class="row-link" href="https://github.com/YaoMing-dev/Generated_Video_AI" target="_blank" rel="noopener">Gemini Flow Studio</a></h3>
+          <p data-vi="Dùng Gemini viết kịch bản, render từng cảnh trên Google Flow, chấm điểm từng clip và ghép thành video ngắn hoàn chỉnh. Phát hành dạng app Windows, không cần cài Python.">Writes a script with Gemini, renders each scene on Google Flow, scores every clip and stitches the final short video. Ships as a Windows app that needs no Python.</p>
+          <p class="stack">Python, Gemini API, browser automation</p>
+          <div class="links">
+            <a href="https://github.com/YaoMing-dev/Generated_Video_AI" data-vi="Mã nguồn">Code</a>
+            <a href="https://github.com/YaoMing-dev/Generated_Video_AI/releases/latest" data-vi="Tải cho Windows">Download for Windows</a>
+          </div>
+        </div>
+        <div class="figure"></div>
+      </li>
+
+      <li>
+        <div class="kind" data-vi="NLP và ML">NLP and ML</div>
+        <div>
+          <h3><a class="row-link" href="https://github.com/YaoMing-dev/AnalysisCV_AI" target="_blank" rel="noopener">AIreadCV</a></h3>
+          <p data-vi="Phân tích CV dạng PDF tiếng Anh và tiếng Việt hoàn toàn offline, nhận diện ngành nghề và cấp bậc, chấm điểm ứng viên từ 0 đến 100.">Parses English and Vietnamese PDF resumes offline, detects industry and seniority, and scores each candidate from 0 to 100.</p>
+          <p class="stack">mBERT, scikit-learn, RandomForest</p>
+          <div class="links"><a href="https://github.com/YaoMing-dev/AnalysisCV_AI" data-vi="Mã nguồn">Code</a></div>
+        </div>
+        <div class="figure"></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="more">
+    <div class="sec-head">
+      <h2 data-vi="Dự án khác">Also built</h2>
+      <p data-vi="Các dự án full-stack và mobile từ môn học và làm thêm.">Full-stack and mobile projects from coursework and side work.</p>
+    </div>
+    <ul class="more">
+      <li><a href="https://github.com/YaoMing-dev/CountAI_App">CountAI</a><span data-vi="Đếm người và ghế bằng tổ hợp mô hình YOLOv8">People and chair counting with a YOLOv8 ensemble</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Resume_Website">Karaa</a><span data-vi="Công cụ tạo CV, xem trước trực tiếp và xuất PDF, dùng React và Node.js">Resume builder with live preview and PDF export, in React and Node.js</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Android_App">TradeUp</a><span data-vi="Chợ đồ cũ trên Android có chat thời gian thực, backend Spring Boot">Secondhand marketplace for Android with real-time chat, on Spring Boot</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Alex">EduAIon</a><span data-vi="Nền tảng học tiếng Anh với flashcard và quiz">English learning platform with flashcards and quizzes</span></li>
+      <li><a href="https://github.com/YaoMing-dev/Lungs-sProject">ProjectLung</a><span data-vi="Tách đọc/ghi MongoDB, cache Redis và phân quyền theo vai trò">MongoDB read/write splitting with Redis caching and role-based access</span></li>
+      <li><a href="https://github.com/YaoMing-dev/WP_Project">KickZone</a><span data-vi="Shop giày sneaker WooCommerce chạy local bằng Docker">WooCommerce sneaker shop that runs locally in Docker</span></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2 data-vi="Học vấn">Education</h2></div>
+
+    <div class="role">
+      <div class="when" data-vi="2023 đến 8/2027">2023 to Aug 2027</div>
+      <div>
+        <h3 data-vi="Đại học Văn Lang">Van Lang University</h3>
+        <p class="title" data-vi="Cử nhân Kỹ thuật Phần mềm, GPA 3.3/4.0">Bachelor of Software Engineering, GPA 3.3 of 4.0</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2 data-vi="Công cụ tôi dùng">Tools I use</h2></div>
+    <dl class="skills">
+      <dt data-vi="Ngôn ngữ">Languages</dt><dd>Python, Go, TypeScript, JavaScript, SQL, PHP</dd>
+      <dt data-vi="Học máy">Machine learning</dt><dd>PyTorch, OpenCV, YOLOv8, ResNet, EasyOCR, PhoBERT, LLM APIs</dd>
+      <dt data-vi="Backend và dữ liệu">Backend and data</dt><dd>Go, FastAPI, REST, PostgreSQL, MongoDB</dd>
+      <dt>Frontend</dt><dd>React, TypeScript, WordPress</dd>
+      <dt data-vi="Thực hành">Practice</dt><dd data-vi="Git, Docker, unit test, Scrum, DNS và triển khai">Git, Docker, unit testing, Scrum, DNS and deployment</dd>
+    </dl>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="container">
+    <p class="close" data-vi='Đang tìm vị trí AI hoặc full-stack. Liên hệ tôi qua <a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a>.'>Looking for AI or full-stack roles. Write to me at <a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a>.</p>
+    <div class="colophon">
+      <ul>
+        <li><a href="https://github.com/YaoMing-dev">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/minhly-aiengineer/">LinkedIn</a></li>
+        <li><a href="CV_LyTongMinh.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+      </ul>
+      <span>Ly Tong Minh, 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-vi]');
+  nodes.forEach(function (el) { el.dataset.en = el.innerHTML; });
+  var buttons = document.querySelectorAll('.lang button');
+  var meta = document.querySelector('meta[name="description"]');
+  var desc = {
+    en: meta.content,
+    vi: 'Lý Tông Minh, kỹ sư AI và lập trình viên full-stack tại TP. Hồ Chí Minh. Thị giác máy tính, NLP và OCR tiếng Việt, Go, FastAPI, React.'
+  };
+  function setLang(lang) {
+    nodes.forEach(function (el) { el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.documentElement.lang = lang;
+    meta.content = desc[lang];
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  var fromUrl = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var start = fromUrl || saved;
+  if (start === 'vi') setLang('vi');
+})();
+</script>
+</body>
+</html>
