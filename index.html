@@ -49,7 +49,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-paper: oklch(0.19 0.01 250);
     --color-paper-2: oklch(0.23 0.01 250);
     --color-ink: oklch(0.94 0.006 240);
@@ -59,7 +59,20 @@
     --color-accent: oklch(0.76 0.12 158);
     --color-accent-ink: oklch(0.2 0.03 158);
     --color-focus: oklch(0.75 0.14 250);
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --color-paper: oklch(0.19 0.01 250);
+  --color-paper-2: oklch(0.23 0.01 250);
+  --color-ink: oklch(0.94 0.006 240);
+  --color-ink-2: oklch(0.82 0.008 240);
+  --color-muted: oklch(0.66 0.01 245);
+  --color-rule: oklch(0.32 0.01 250);
+  --color-accent: oklch(0.76 0.12 158);
+  --color-accent-ink: oklch(0.2 0.03 158);
+  --color-focus: oklch(0.75 0.14 250);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -293,16 +306,20 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 /* language switch */
 .nav-right { display: flex; align-items: baseline; gap: var(--space-4); }
 .lang { display: flex; gap: 0.15rem; align-items: baseline; font-size: var(--step--1); color: var(--color-muted); }
-.lang button {
+.lang button, .theme-toggle {
   font: inherit; background: none; border: 0; padding: 0.2rem 0.3rem; cursor: pointer;
   color: var(--color-muted); border-radius: var(--radius);
   transition: color var(--dur) var(--ease);
 }
 .lang button[aria-pressed="true"] { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
-.lang button:hover { color: var(--color-accent); }
-.lang button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.lang button:hover, .theme-toggle:hover { color: var(--color-accent); }
+.lang button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.theme-toggle { font-size: var(--step--1); }
 @media (max-width: 560px) { .nav-right { gap: var(--space-2); } }
 </style>
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -317,6 +334,7 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
         <li><a href="#skills" data-vi="Kỹ năng">Skills</a></li>
         <li><a href="#contact" data-vi="Liên hệ">Contact</a></li>
       </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <span aria-hidden="true">/</span>
@@ -523,13 +541,34 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
     en: meta.content,
     vi: 'Lý Tông Minh, kỹ sư AI và lập trình viên full-stack tại TP. Hồ Chí Minh. Thị giác máy tính, NLP và OCR tiếng Việt, Go, FastAPI, React.'
   };
+  var toggle = document.getElementById('themeToggle');
+  var labels = { en: { dark: 'Dark', light: 'Light' }, vi: { dark: 'Tối', light: 'Sáng' } };
+  var curLang = 'en';
+  function isDark() {
+    var t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paintToggle() {
+    toggle.textContent = isDark() ? labels[curLang].light : labels[curLang].dark;
+    toggle.setAttribute('aria-pressed', String(isDark()));
+  }
+  toggle.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paintToggle();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintToggle);
   function setLang(lang) {
+    curLang = lang;
     nodes.forEach(function (el) { el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en; });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.documentElement.lang = lang;
     meta.content = desc[lang];
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    paintToggle();
   }
+  paintToggle();
   buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
   var fromUrl = new URLSearchParams(location.search).get('lang');
   var saved = null;
