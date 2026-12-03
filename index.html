@@ -317,6 +317,13 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 .proof img { display: block; width: 100%; height: auto; }
 .proof:hover { border-color: var(--color-accent); }
 
+/* story */
+.story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.story-item p { margin: 0 0 var(--space-2); color: var(--color-ink-2); font-size: var(--step--1); max-width: 46ch; }
+.story-item p b { color: var(--color-ink); font-weight: 600; }
+.story .proof { max-width: none; margin-top: 0; }
+@media (max-width: 860px) { .story { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }
+
 /* language switch */
 .nav-right { display: flex; align-items: baseline; gap: var(--space-4); }
 .lang { display: flex; gap: 0.15rem; align-items: baseline; font-size: var(--step--1); color: var(--color-muted); }
@@ -525,27 +532,24 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
     </ul>
   </section>
 
-  <section id="achievements">
-    <div class="sec-head"><h2 data-vi="Thành tích">Achievements</h2></div>
+  <section id="story">
+    <div class="sec-head">
+      <h2 data-vi="Câu chuyện">Story</h2>
+      <p data-vi="Vài cột mốc nhỏ trên đường đi.">A couple of small milestones along the way.</p>
+    </div>
 
-    <div class="role">
-      <div class="when">Vingroup, VinUniversity</div>
-      <div>
-        <h3 data-vi="Chương trình Đào tạo Nhân tài AI Thực chiến, Khóa VI">AI Talent Training Program, Cohort VI</h3>
-        <p class="title" data-vi="Vượt qua vòng xét tuyển hồ sơ và được mời thi vòng Đánh giá năng lực đầu vào.">Passed the application screening and was invited to the entrance assessment round.</p>
+    <div class="story">
+      <div class="story-item">
+        <p data-vi="Vượt qua vòng hồ sơ của &lt;b&gt;Chương trình Đào tạo Nhân tài AI Thực chiến (Khóa VI)&lt;/b&gt; do Vingroup và VinUniversity tổ chức, và được mời thi vòng Đánh giá năng lực đầu vào.">Passed the application round of the <b>Vingroup × VinUniversity AI Talent Training Program (Cohort VI)</b> and was invited to the entrance assessment.</p>
         <a class="proof" href="images/vingroup-ai-talent-full.jpg" target="_blank" rel="noopener">
           <img src="images/vingroup-ai-talent-full.jpg" width="1414" height="936" loading="lazy" alt="Round 1 result email from the Vingroup and VinUniversity AI Talent Training Program">
         </a>
       </div>
-    </div>
 
-    <div class="role">
-      <div class="when">Canonical</div>
-      <div>
-        <h3 data-vi="Junior Ubuntu Software Engineer">Junior Ubuntu Software Engineer</h3>
-        <p class="title" data-vi="Được mời vào vòng phỏng vấn tuyển dụng.">Invited to the interview process.</p>
-        <a class="proof" href="images/canonical-interview-full.jpg" target="_blank" rel="noopener">
-          <img src="images/canonical-interview-full.jpg" width="2000" height="1013" loading="lazy" alt="Canonical careers page showing the application for Junior Ubuntu Software Engineer">
+      <div class="story-item">
+        <p data-vi="Ứng tuyển vị trí &lt;b&gt;Junior Ubuntu Software Engineer&lt;/b&gt; tại Canonical và được mời vào vòng phỏng vấn.">Applied for <b>Junior Ubuntu Software Engineer</b> at Canonical and was invited into the interview process.</p>
+        <a class="proof" href="images/canonical-interview-story.jpg" target="_blank" rel="noopener">
+          <img src="images/canonical-interview-story.jpg" width="2000" height="708" loading="lazy" alt="Canonical careers page showing the application for Junior Ubuntu Software Engineer">
         </a>
       </div>
     </div>
