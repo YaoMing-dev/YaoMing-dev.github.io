@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ly Tong Minh CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  :root { --color-paper: #fff; }
+  body { margin: 0; font: 400 9.6pt/1.42 var(--font-body); color: var(--color-ink); }
+  h1 { font: 400 22pt/1 var(--font-display); margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 10.5pt; color: var(--color-ink-2); margin: 2pt 0 4pt; }
+  .contact { font-size: 8.6pt; color: var(--color-ink-2); }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { font: 600 8pt/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin: 11pt 0 4pt; padding-bottom: 3pt; border-bottom: 0.6pt solid var(--color-ink); }
+  .item { margin-bottom: 6pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; }
+  .row b { font-weight: 600; }
+  .meta { font-size: 8.6pt; color: var(--color-muted); white-space: nowrap; }
+  .sub { color: var(--color-ink-2); font-size: 9pt; }
+  ul { margin: 2pt 0 0; padding-left: 11pt; } li { margin-bottom: 1.5pt; }
+  .fig { font-family: var(--font-display); color: var(--color-accent); font-size: 11pt; }
+  .stack { font: 8pt var(--font-mono); color: var(--color-muted); }
+  dl { display: grid; grid-template-columns: 26mm 1fr; gap: 2pt 8pt; margin: 0; } dt { font-weight: 600; } dd { margin: 0; }
+  p { margin: 0; }
+</style></head><body>
+<h1>Ly Tong Minh</h1>
+<p class="role">Machine Learning &amp; AI Engineer</p>
+<p class="contact">Ho Chi Minh City, Vietnam · +84 702 020 704 · <a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a> · <a href="https://github.com/YaoMing-dev">github.com/YaoMing-dev</a> · <a href="https://www.linkedin.com/in/minhly-aiengineer/">linkedin.com/in/minhly-aiengineer</a> · <a href="https://yaoming-dev.github.io">yaoming-dev.github.io</a></p>
+<h2>Summary</h2><p>Software Engineering student (expected graduation Aug 2027) and AI Engineer with industry experience shipping PyTorch computer vision models to production. My current research focuses on ML reliability: auditing data for leakage, running reproducible multi-seed experiments, and measuring how models degrade on out-of-domain data. I deliver models as tested, containerized services with FastAPI, Docker and PostgreSQL.</p>
+<h2>Experience</h2>
+<div class="item"><div class="row"><span><b>Scientific Research: Reliable AI for Cashew Kernel Grading</b></span><span class="meta">2026 to early 2027 (expected)</span></div>
+<div class="row sub"><span>Researcher, Q4 journal paper in progress</span><span class="meta">Van Lang University</span></div>
+<ul><li>Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.</li><li>Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.</li><li>Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.</li><li>Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.</li><li>Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).</li></ul></div>
+<div class="item"><div class="row"><span><b>DeltaX Robotics</b></span><span class="meta">Dec 2025 to Apr 2026</span></div>
+<div class="row sub"><span>AI Engineer (Computer Vision) and Full-Stack Developer</span><span class="meta">Vietnam</span></div>
+<ul><li>Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.</li><li>Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.</li><li>Developed React and TypeScript interfaces to monitor and operate the system.</li><li>Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.</li></ul></div>
+<div class="item"><div class="row"><span><b>InDMP Trading Co., Ltd.</b></span><span class="meta">Oct 2022 to Feb 2023</span></div>
+<div class="row sub"><span>Web Developer Intern</span><span class="meta">Vietnam</span></div>
+<ul><li>Built and maintained WordPress and PHP sites with custom themes, form handling and deployment.</li><li>Managed domains, DNS and server deployment for client-facing websites.</li><li>Improved search visibility through technical and on-page SEO in Google Search Console.</li></ul></div>
+<h2>Projects</h2>
+<div class="item"><div class="row"><span><b>Vietnamese Medical NER</b> · <span class="stack">PhoBERT, FastAPI, PostgreSQL, Alembic, React, Docker</span></span><span class="meta"><span class="fig">0.85</span> F1 on a medical corpus</span></div>
+<ul><li>Designed an ensemble of fine-tuned PhoBERT, dictionary matching and rule-based extraction with weighted voting over overlapping spans, reaching 0.85 F1 on a medical corpus.</li><li>Built FastAPI services with async PostgreSQL and Alembic migrations, a crawler with site discovery and live job progress, a labeling and review workflow, and a React UI.</li><li>Built the data workflow for crawling, sentence segmentation, normalization and de-duplication into model-ready training data.</li><li>Deployed to a Linux VPS with Docker Compose (FastAPI, PostgreSQL, Nginx with Let's Encrypt HTTPS) through an rsync and SSH deploy script with health checks.</li></ul></div>
+<div class="item"><div class="row"><span><b>Shipping label OCR</b> · <span class="stack">YOLOv8n, EasyOCR, GPT-4o mini, Python, Go, Google Sheets API</span></span><span class="meta"><span class="fig">0.782</span> mAP@50 across 7 label regions</span></div>
+<ul><li>Built a 5-stage pipeline: preprocessing, YOLOv8n region detection, EasyOCR per region, GPT-4o mini field extraction into JSON, and export.</li><li>Fine-tuned YOLOv8n on 7 label regions: 0.782 mAP@50 and 0.580 mAP@50-95 on a small real-world set (33 train, 8 validation images, boxes auto-labeled with Grounding DINO).</li><li>Integrated Google Sheets, email notifications and a Go service whose confirm endpoint updates the parcel's status row; 30 unit tests across the pipeline.</li></ul></div>
+<div class="item"><div class="row"><span><b>Cashew nut grading</b> · <span class="stack">YOLOv8s, ResNet-50, PyTorch, TorchScript</span></span><span class="meta">GitHub</span></div>
+<ul><li>Trained ResNet-50 in two phases: 10 epochs with a frozen backbone, then 30 epochs of full fine-tuning at a lower learning rate, with class weights for imbalance.</li><li>Built the classifier dataset by cropping YOLO detections from single-grade frames, so training and inference see the same camera and lighting.</li></ul></div>
+<div class="item"><div class="row"><span><b>Gemini Flow Studio</b> · <span class="stack">Python, FastAPI, Gemini API, ffmpeg, PyInstaller, GitHub Actions</span></span><span class="meta">GitHub</span></div>
+<ul><li>Script QC loop: Gemini scores 7 criteria and rewrites up to 3 rounds before a person approves; clip QC scores prompt match, image quality and character consistency.</li><li>Local FastAPI app packaged with PyInstaller; CI starts the exe and waits for /api/setup to answer 200 before publishing a release.</li></ul></div>
+<div class="item"><div class="row"><span><b>AIreadCV</b> · <span class="stack">Python, Flask, scikit-learn, mBERT</span></span><span class="meta">GitHub</span></div>
+<ul><li>Regex pipeline repairs broken PDF text and extracts contact, education, experience, projects and skills; 11 weighted components plus industry bonuses and red-flag penalties make the score.</li></ul></div>
+<h2>Education</h2>
+<div class="item"><div class="row"><span><b>Van Lang University</b>, Bachelor of Software Engineering; GPA 3.3/4.0</span><span class="meta">2023 to Aug 2027 (expected)</span></div></div>
+<h2>Technical skills</h2>
+<dl><dt>Languages</dt><dd>Python, Go, Java, TypeScript, JavaScript, SQL, PHP, HTML/CSS</dd><dt>Machine learning</dt><dd>PyTorch, scikit-learn, pandas, NumPy, OpenCV, YOLOv8/YOLO11, ResNet, EfficientNet, PhoBERT, EasyOCR, LLM APIs</dd><dt>ML practice</dt><dd>group-aware splits, leakage audits, multi-seed experiments, precision, recall, F1, error analysis</dd><dt>Backend</dt><dd>Spring Boot, Spring Security, FastAPI, Go, Node.js/Express, REST, JWT/OAuth</dd><dt>Data</dt><dd>PostgreSQL, MongoDB, Redis, MySQL, Alembic, Prisma</dd><dt>Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, Linux VPS, GitHub Actions, Render, GitHub Pages</dd><dt>Practice</dt><dd>Git, unit and integration testing, Agile/Scrum, domains and DNS</dd></dl>
+</body></html>

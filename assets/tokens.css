@@ -1,0 +1,115 @@
+/* tokens.css: the only place raw values live. Components use var(--*) only.
+   Grown from the original index.html tokens: same paper, ink, accent hue 158,
+   Newsreader + Hanken Grotesk, 4px radius, hairlines. Added: mono face,
+   signal colour for errors, line-height / tracking / motion scales. */
+
+:root {
+  /* colour, light */
+  --color-paper:      oklch(0.975 0.004 240);
+  --color-paper-2:    oklch(0.945 0.006 240);
+  --color-ink:        oklch(0.22 0.012 250);
+  --color-ink-2:      oklch(0.36 0.012 250);
+  --color-muted:      oklch(0.52 0.012 250);
+  --color-rule:       oklch(0.86 0.008 250);
+  --color-rule-strong:oklch(0.70 0.010 250);
+  --color-accent:     oklch(0.47 0.11 158);
+  --color-accent-ink: oklch(0.98 0.01 158);
+  --color-signal:     oklch(0.52 0.15 35);   /* 4xx/5xx, failed step. Text only, never a fill. */
+  --color-focus:      oklch(0.55 0.16 250);
+
+  /* type families */
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-body:    "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* type scale */
+  --step--2: 0.8125rem;   /* mono: log lines, node sublabels */
+  --step--1: 0.875rem;    /* meta, labels, captions */
+  --step-0:  1.0625rem;   /* body */
+  --step-1:  1.25rem;     /* item titles, lede */
+  --step-2:  1.625rem;
+  --step-3:  2.25rem;     /* section titles */
+  --step-4:  clamp(2.6rem, 5.5vw, 4.5rem); /* hero, figures */
+
+  --lh-tight: 1.04;
+  --lh-snug:  1.25;
+  --lh-body:  1.65;
+  --lh-mono:  1.55;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-strong:  600;
+
+  --tracking-display: -0.015em;
+  --tracking-mono:     0;
+
+  --measure:      62ch;   /* longest running text line */
+  --measure-lede: 34ch;
+
+  /* space */
+  --space-0: 0.25rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --container: 68rem;
+  --gutter: 1.5rem;
+
+  /* lines and corners */
+  --rule-hair:   1px;
+  --rule-strong: 2px;     /* active pipeline edge, current step marker */
+  --rule-dash:   4 4;     /* SVG dasharray for external services */
+  --radius-0: 0;
+  --radius:   4px;        /* the only non-zero radius in the system */
+
+  /* motion */
+  --dur-1: 120ms;         /* colour changes */
+  --dur-2: 160ms;         /* hovers, toggles */
+  --dur-3: 320ms;         /* pipeline node and edge state changes */
+  --dur-step: 2400ms;     /* time each pipeline step stays on screen when playing */
+  --ease:     cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* dark: follows the OS unless the visitor picked a theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper:      oklch(0.19 0.01 250);
+    --color-paper-2:    oklch(0.23 0.01 250);
+    --color-ink:        oklch(0.94 0.006 240);
+    --color-ink-2:      oklch(0.82 0.008 240);
+    --color-muted:      oklch(0.66 0.01 245);
+    --color-rule:       oklch(0.32 0.01 250);
+    --color-rule-strong:oklch(0.48 0.01 250);
+    --color-accent:     oklch(0.76 0.12 158);
+    --color-accent-ink: oklch(0.2 0.03 158);
+    --color-signal:     oklch(0.74 0.13 40);
+    --color-focus:      oklch(0.75 0.14 250);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-paper:      oklch(0.19 0.01 250);
+  --color-paper-2:    oklch(0.23 0.01 250);
+  --color-ink:        oklch(0.94 0.006 240);
+  --color-ink-2:      oklch(0.82 0.008 240);
+  --color-muted:      oklch(0.66 0.01 245);
+  --color-rule:       oklch(0.32 0.01 250);
+  --color-rule-strong:oklch(0.48 0.01 250);
+  --color-accent:     oklch(0.76 0.12 158);
+  --color-accent-ink: oklch(0.2 0.03 158);
+  --color-signal:     oklch(0.74 0.13 40);
+  --color-focus:      oklch(0.75 0.14 250);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

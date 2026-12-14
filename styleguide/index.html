@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styleguide · Ly Tong Minh</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+  /* styleguide-only helpers */
+  .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-3); }
+  .sg-swatch { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-1); font-size: var(--step--1); }
+  .sg-swatch i { display: block; height: 3rem; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius); margin-bottom: var(--space-1); }
+  .sg-swatch code, .sg-row code { font-family: var(--font-mono); font-size: var(--step--2); color: var(--color-muted); display: block; }
+  .sg-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-4); padding-block: var(--space-2); border-top: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+  .sg-bar { height: 0.75rem; background: var(--color-ink); border-radius: var(--radius-0); }
+  .sg-specimen { padding: var(--space-3) 0; border-top: var(--rule-hair) dashed var(--color-rule); }
+  .sg-label { font-family: var(--font-mono); font-size: var(--step--2); color: var(--color-muted); margin-bottom: var(--space-2); }
+  .sg-banned { columns: 2; padding-left: 1.1rem; color: var(--color-ink-2); }
+  @media (max-width: 860px) { .sg-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-0); } .sg-banned { columns: 1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="container">
+
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="../">Ly Tong Minh</a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="../" data-vi="Trang chủ">Home</a></li>
+        <li><a href="../projects/" data-vi="Dự án">Projects</a></li>
+        <li><a href="../experience/" data-vi="Kinh nghiệm">Experience</a></li>
+        <li><a href="./" aria-current="page">Styleguide</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle"></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+  <header class="hero" style="padding-block: var(--space-5) var(--space-4)">
+    <div>
+      <h1 class="hero__title">Styleguide</h1>
+      <p class="hero__lede" data-vi="Mọi token và component của trang. Nguồn: assets/tokens.css, assets/site.css, DESIGN_SYSTEM.md.">Every token and component on the site. Source: assets/tokens.css, assets/site.css, DESIGN_SYSTEM.md.</p>
+    </div>
+  </header>
+
+  <!-- ===== COLOUR ===== -->
+  <section class="section" aria-labelledby="c">
+    <div class="section__head"><h2 class="section__title" id="c" data-vi="Màu">Colour</h2>
+      <p class="section__intro" data-vi="Giá trị bên dưới đọc trực tiếp từ CSS. Bấm Tối/Sáng ở thanh trên để xem bộ màu còn lại.">Values below are read live from the CSS. Use Dark/Light in the bar above to see the other set.</p></div>
+    <div class="sg-grid" id="swatches"></div>
+  </section>
+
+  <!-- ===== TYPE ===== -->
+  <section class="section" aria-labelledby="t">
+    <div class="section__head"><h2 class="section__title" id="t" data-vi="Chữ">Type</h2>
+      <p class="section__intro" data-vi="Ba họ chữ, mỗi họ một việc: Newsreader cho tiêu đề và con số, Hanken Grotesk cho nội dung, IBM Plex Mono cho chi tiết kỹ thuật.">Three families, one job each: Newsreader for titles and figures, Hanken Grotesk for reading, IBM Plex Mono for technical detail.</p></div>
+    <div class="sg-row"><code>--step-4 · display</code><p style="font:400 var(--step-4)/var(--lh-tight) var(--font-display);letter-spacing:var(--tracking-display)">0.782 mAP@50</p></div>
+    <div class="sg-row"><code>--step-3 · display</code><p style="font:400 var(--step-3)/1.1 var(--font-display)">Selected work</p></div>
+    <div class="sg-row"><code>--step-1 · body 600</code><p style="font:600 var(--step-1)/1.3 var(--font-body)">Shipping label OCR</p></div>
+    <div class="sg-row"><code>--step-1 · body 400</code><p style="font-size:var(--step-1);color:var(--color-ink-2)">AI engineer and full-stack developer, from the model to the screen people use.</p></div>
+    <div class="sg-row"><code>--step-0 · body</code><p style="max-width:var(--measure)">Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets. Chữ tiếng Việt: Đọc ảnh phiếu gửi hàng, trả về 16 trường.</p></div>
+    <div class="sg-row"><code>--step--1 · meta</code><p style="font-size:var(--step--1);color:var(--color-muted)">Dec 2025 to Apr 2026 · Full-time</p></div>
+    <div class="sg-row"><code>--step--2 · mono</code><p class="mono">POST /api/shipments/extract  201  YOLOv8n · EasyOCR · Spring Boot</p></div>
+  </section>
+
+  <!-- ===== SPACE, LINES, MOTION ===== -->
+  <section class="section" aria-labelledby="s">
+    <div class="section__head"><h2 class="section__title" id="s" data-vi="Khoảng cách, đường kẻ, chuyển động">Space, lines, motion</h2></div>
+    <div id="spaces"></div>
+    <div class="sg-row"><code>--rule-hair 1px</code><div style="border-top:var(--rule-hair) solid var(--color-rule)"></div></div>
+    <div class="sg-row"><code>--rule-hair, ink</code><div style="border-top:var(--rule-hair) solid var(--color-ink)"></div></div>
+    <div class="sg-row"><code>--rule-strong 2px</code><div style="border-top:var(--rule-strong) solid var(--color-accent)"></div></div>
+    <div class="sg-row"><code>--radius 4px · --radius-0</code><div style="display:flex;gap:var(--space-2)"><span style="width:4rem;height:2.5rem;border:1px solid var(--color-rule-strong);border-radius:var(--radius)"></span><span style="width:4rem;height:2.5rem;border:1px solid var(--color-rule-strong)"></span></div></div>
+    <div class="sg-row"><code>motion</code><p class="mono">--dur-1 120ms colour · --dur-2 160ms hover · --dur-3 320ms pipeline state · --dur-step 2400ms per step · all 0 under prefers-reduced-motion</p></div>
+  </section>
+
+  <!-- ===== COMPONENTS ===== -->
+  <section class="section" aria-labelledby="k">
+    <div class="section__head"><h2 class="section__title" id="k">Components</h2>
+      <p class="section__intro" data-vi="Thanh điều hướng ở đầu trang là component nav.">The bar at the top of this page is the nav component.</p></div>
+
+    <div class="sg-specimen"><p class="sg-label">button · link · lang</p>
+      <div class="hero__actions">
+        <a class="btn" href="#k" data-vi="Gửi email">Email me</a>
+        <a class="btn btn--line" href="#k" data-vi="Tải CV (PDF)">Download CV (PDF)</a>
+        <button class="btn btn--line btn--small" type="button">→</button>
+        <a href="#k" data-vi="Mã nguồn">Code</a>
+        <a class="link-quiet" href="#k" data-vi="Xem tất cả dự án">All projects</a>
+      </div>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">hero</p>
+      <div class="hero" style="padding:0">
+        <div>
+          <p class="hero__title" data-vi="Tôi xây dựng hệ thống thị giác và ngôn ngữ.">I build vision and language systems.</p>
+          <p class="hero__lede" data-vi="Kỹ sư AI và lập trình viên full-stack, từ mô hình đến giao diện người dùng.">AI engineer and full-stack developer, from the model to the screen people use.</p>
+        </div>
+        <dl class="facts"><dt data-vi="Sống tại">Based in</dt><dd data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</dd><dt data-vi="Vị trí gần nhất">Last role</dt><dd data-vi="Kỹ sư AI tại DeltaX Robotics">AI Engineer at DeltaX Robotics</dd></dl>
+      </div>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">figures (highlight numbers)</p>
+      <dl class="figures">
+        <div><dt class="visually-hidden">Medical NER</dt><dd style="margin:0"><span class="figure__value">0.85</span><span class="figure__label" data-vi="F1, ensemble NER y khoa tiếng Việt">F1, Vietnamese medical NER ensemble</span></dd></div>
+        <div><dt class="visually-hidden">Label OCR</dt><dd style="margin:0"><span class="figure__value">0.782</span><span class="figure__label" data-vi="mAP@50, 7 vùng trên phiếu gửi hàng">mAP@50, 7 shipping-label regions</span><span class="figure__note" data-vi="tập validation 8 ảnh">8-image validation set</span></dd></div>
+        <div><dt class="visually-hidden">MMT</dt><dd style="margin:0"><span class="figure__value">44</span><span class="figure__label" data-vi="test backend trên một website khách hàng đang chạy">backend tests on a live client site</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">work index item</p>
+      <ol class="work">
+        <li class="work__item">
+          <div class="work__meta" data-vi="Thị giác máy tính">Computer vision</div>
+          <div class="work__body">
+            <h3 class="work__title"><a href="#k" data-vi="OCR phiếu gửi hàng">Shipping label OCR</a></h3>
+            <p data-vi="Đọc ảnh phiếu gửi hàng tiếng Việt, trả về 16 trường dữ liệu có cấu trúc, ghi vào Google Sheets và gửi email có link xác nhận.">Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets and emails a confirm link.</p>
+            <p class="stack"><span>YOLOv8n</span><span>EasyOCR</span><span>GPT-4o mini</span><span>Go</span><span>30 tests</span></p>
+            <div class="work__links"><a href="#k" data-vi="Xem cách chạy">How it works</a><a href="#k" data-vi="Mã nguồn">Code</a></div>
+          </div>
+          <div class="work__figure"><span class="figure__value">0.782</span><span class="figure__label" data-vi="mAP@50 trên 7 vùng nhãn">mAP@50 across 7 label regions</span></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">timeline entry</p>
+      <ol class="timeline">
+        <li class="timeline__entry timeline__entry--current">
+          <div class="timeline__when"><span class="mono" data-vi="2026 đến nay">2026 to now</span><span data-vi="Nghiên cứu">Research</span></div>
+          <div>
+            <h3 class="timeline__org" data-vi="Đại học Văn Lang">Van Lang University</h3>
+            <p class="timeline__role" data-vi="Nghiên cứu viên, bài báo tạp chí Q4 đang thực hiện">Researcher, Q4 journal paper in progress</p>
+            <ul><li data-vi="Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash.">Auditing for train-test leakage with SHA-256 and perceptual hashing.</li></ul>
+          </div>
+        </li>
+        <li class="timeline__entry">
+          <div class="timeline__when"><span class="mono" data-vi="12/2025 – 4/2026">Dec 2025 – Apr 2026</span><span data-vi="Toàn thời gian">Full-time</span></div>
+          <div><h3 class="timeline__org">DeltaX Robotics</h3><p class="timeline__role" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">PipelineFlow · data from Letter_Model (log text from its print() calls; durations not measured → —)</p>
+      <div id="flow-demo"></div>
+    </div>
+
+    <div class="sg-specimen"><p class="sg-label">decisions · "How it's put together"</p>
+      <ul class="decisions">
+        <li class="decision"><h4 data-vi="Không để Python treo API">Keep a slow Python run from hanging the API</h4>
+          <dl><dt data-vi="vấn đề">problem</dt><dd data-vi="OCR trên CPU có thể mất vài phút.">OCR on a CPU can take minutes.</dd>
+              <dt data-vi="giải pháp">solution</dt><dd data-vi="Spring chạy pipeline thành tiến trình con và dừng sau 8 phút.">Spring runs the pipeline as a subprocess and kills it after 8 minutes.</dd>
+              <dt data-vi="đánh đổi">trade-off</dt><dd data-vi="Mỗi request khởi động lại Python và nạp lại model.">Every request starts Python and loads the model again.</dd></dl></li>
+        <li class="decision"><h4 data-vi="Biết khi nào cần người xem lại">Know when a person must check</h4>
+          <dl><dt data-vi="vấn đề">problem</dt><dd data-vi="Chữ viết tay làm OCR đọc sai.">Handwriting makes OCR misread.</dd>
+              <dt data-vi="giải pháp">solution</dt><dd data-vi="Thiếu mã vận đơn, tên, hoặc SĐT sai định dạng thì gắn need_review.">Missing tracking number or names, or a malformed phone, sets need_review.</dd>
+              <dt data-vi="đánh đổi">trade-off</dt><dd data-vi="Luật đơn giản, có thể đánh dấu thừa.">Simple rules can over-flag.</dd></dl></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="b">
+    <div class="section__head"><h2 class="section__title" id="b" data-vi="Không dùng">Not allowed</h2></div>
+    <ul class="sg-banned">
+      <li>pills, chips, tag badges (stacks are mono text joined by ·)</li><li>gradients of any kind</li><li>glow, box-shadow as decoration</li><li>glassmorphism, backdrop blur</li>
+      <li>emoji and decorative icons (only GitHub/LinkedIn marks where a label is too long)</li><li>cards, and cards inside cards</li><li>Tailwind default blue (#3b82f6 family) or any second accent hue</li><li>radius above 4px, avatars, stock photos</li>
+    </ul>
+  </section>
+  </main>
+
+  <footer class="footer"><div class="footer__colophon"><span>Ly Tong Minh · styleguide</span><a href="../">Home</a></div></footer>
+</div>
+
+<script src="../assets/pipeline-flow.js"></script>
+<script>
+(function () {
+  var TOKENS = ['paper','paper-2','ink','ink-2','muted','rule','rule-strong','accent','accent-ink','signal','focus'];
+  var sw = document.getElementById('swatches');
+  function paintSwatches() {
+    var cs = getComputedStyle(document.documentElement);
+    sw.innerHTML = TOKENS.map(function (n) {
+      return '<div class="sg-swatch"><i style="background:var(--color-' + n + ')"></i>--color-' + n + '<code>' + cs.getPropertyValue('--color-' + n).trim() + '</code></div>';
+    }).join('');
+  }
+  var sp = document.getElementById('spaces');
+  sp.innerHTML = [0,1,2,3,4,5,6].map(function (i) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--space-' + i).trim();
+    return '<div class="sg-row"><code>--space-' + i + ' · ' + v + '</code><div class="sg-bar" style="width:var(--space-' + i + ')"></div></div>';
+  }).join('');
+
+  var flow = {
+    id: 'label-ocr-main',
+    title: { en: 'When a label photo comes in', vi: 'Khi có một ảnh phiếu gửi hàng' },
+    nodes: [
+      { id: 'img',  kind: 'input',    label: { en: 'Label photo', vi: 'Ảnh phiếu' }, sub: 'HEIC · PNG · JPG', col: 0, row: 0 },
+      { id: 'yolo', kind: 'model',    label: 'YOLOv8n', sub: '7 regions · conf 0.4', col: 1, row: 0 },
+      { id: 'ocr',  kind: 'model',    label: 'EasyOCR', sub: 'vi+en · conf ≥ 0.5', col: 2, row: 0 },
+      { id: 'gpt',  kind: 'external', label: 'GPT-4o mini', sub: '16 fields · JSON', col: 3, row: 0 },
+      { id: 'sheet',kind: 'store',    label: 'Google Sheets', sub: 'append_row', col: 5, row: 0 },
+      { id: 'mail', kind: 'external', label: 'Gmail SMTP', sub: { en: 'confirm link', vi: 'link xác nhận' }, col: 4, row: 1 },
+      { id: 'go',   kind: 'service',  label: { en: 'Go service', vi: 'Dịch vụ Go' }, sub: '/api/confirm-received', col: 5, row: 1 }
+    ],
+    edges: [
+      { id: 'e1', from: 'img', to: 'yolo' },
+      { id: 'e2', from: 'yolo', to: 'ocr', label: 'crops' },
+      { id: 'e3', from: 'ocr', to: 'gpt', label: 'text' },
+      { id: 'e4', from: 'gpt', to: 'sheet' },
+      { id: 'e5', from: 'gpt', to: 'mail' },
+      { id: 'e6', from: 'mail', to: 'go', label: 'click' },
+      { id: 'e7', from: 'go', to: 'sheet', label: 'K:L' }
+    ],
+    steps: [
+      { nodes: ['img'], edges: [], text: { en: 'The photo is loaded and converted from RGB to BGR for OpenCV.', vi: 'Ảnh được nạp và đổi từ RGB sang BGR cho OpenCV.' },
+        log: [ { tag: 'RUN', text: 'python -m src.pipeline IMG_4725.PNG' }, { tag: 'LOG', text: '[1/5] Preprocessing: IMG_4725.PNG' } ] },
+      { nodes: ['yolo'], edges: ['e1'], text: { en: 'YOLOv8n finds the 7 label regions at 1024 px and keeps boxes above 0.4 confidence.', vi: 'YOLOv8n tìm 7 vùng trên phiếu ở 1024 px, giữ các box có độ tin cậy trên 0.4.' },
+        log: [ { tag: 'LOG', text: '[2/5] Detecting regions (YOLO)...' }, { tag: 'INFER', text: 'yolov8n imgsz=1024 conf=0.4' } ] },
+      { nodes: ['ocr'], edges: ['e2'], text: { en: 'EasyOCR reads the best box of each region in Vietnamese and English and drops lines under 0.5.', vi: 'EasyOCR đọc box tốt nhất của mỗi vùng bằng tiếng Việt và tiếng Anh, bỏ dòng dưới 0.5.' },
+        log: [ { tag: 'LOG', text: '[3/5] OCR per region' }, { tag: 'INFER', text: "easyocr ['vi','en'] gpu=False" } ] },
+      { nodes: ['gpt'], edges: ['e3'], text: { en: 'GPT-4o mini cleans OCR errors and returns 16 fields as JSON, temperature 0.', vi: 'GPT-4o mini sửa lỗi OCR và trả về 16 trường dạng JSON, temperature 0.' },
+        log: [ { tag: 'LOG', text: '[4/5] Extracting fields (GPT-4o mini)...' }, { tag: 'EXT', text: 'chat.completions gpt-4o-mini json_object' } ] },
+      { nodes: ['sheet', 'mail'], edges: ['e4', 'e5'], text: { en: 'A row is appended to the sheet and an email goes out with a confirm link.', vi: 'Một dòng được thêm vào Sheet và email được gửi kèm link xác nhận.' },
+        log: [ { tag: 'LOG', text: '[5/5] Exporting to Google Sheets + Email...' }, { tag: 'JOB', text: 'worksheet.append_row' }, { tag: 'SMTP', text: 'starttls → send_message' } ] },
+      { nodes: ['go'], edges: ['e6', 'e7'], text: { en: 'When the parcel arrives, the link hits the Go service, which sets columns K:L to Received and a timestamp.', vi: 'Khi hàng tới, link gọi dịch vụ Go, cột K:L được cập nhật thành Received kèm thời gian.' },
+        log: [ { tag: 'REQ', text: 'GET /api/confirm-received?id=138963567225', status: 200 }, { tag: 'EXT', text: 'sheets.values.update Sheet1!K:L Received' } ] }
+    ]
+  };
+  var pf = PipelineFlow.mount(document.getElementById('flow-demo'), flow, { lang: 'en' });
+
+  // language + theme (same behaviour as the site)
+  var nodes = document.querySelectorAll('[data-vi]');
+  nodes.forEach(function (el) { el.dataset.en = el.innerHTML; });
+  var buttons = document.querySelectorAll('.lang button');
+  var toggle = document.getElementById('themeToggle');
+  var labels = { en: { dark: 'Dark', light: 'Light' }, vi: { dark: 'Tối', light: 'Sáng' } };
+  var cur = 'en';
+  function isDark() { var t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function paintToggle() { toggle.textContent = isDark() ? labels[cur].light : labels[cur].dark; toggle.setAttribute('aria-pressed', String(isDark())); paintSwatches(); }
+  toggle.addEventListener('click', function () { var n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} paintToggle(); });
+  function setLang(l) {
+    cur = l;
+    nodes.forEach(function (el) { el.innerHTML = l === 'vi' ? el.dataset.vi : el.dataset.en; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    document.documentElement.lang = l; pf.setLang(l); paintToggle();
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  paintToggle();
+  var start = new URLSearchParams(location.search).get('lang'); try { start = start || localStorage.getItem('lang'); } catch (e) {}
+  if (start === 'vi') setLang('vi');
+})();
+</script>
+</body>
+</html>

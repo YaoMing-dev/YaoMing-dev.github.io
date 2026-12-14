@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Ly Tong Minh</title>
+<meta name="description" content="Experience of Ly Tong Minh: ML reliability research, AI and full-stack work at DeltaX Robotics, web development at InDMP." data-vi="Kinh nghiệm của Lý Tông Minh: nghiên cứu độ tin cậy ML, AI và full-stack tại DeltaX Robotics, lập trình web tại InDMP.">
+<script data-goatcounter="https://lyminh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-vi="Bỏ qua tới nội dung">Skip to content</a>
+<div class="container">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="../">Ly Tong Minh</a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="../projects/" data-vi="Dự án">Work</a></li>
+        <li><a href="../experience/" aria-current="page" data-vi="Kinh nghiệm">Experience</a></li>
+        <li><a href="../#contact" data-vi="Liên hệ">Contact</a></li>
+        <li><a href="../CV_LyTongMinh_ML.pdf">CV</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle"></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+
+  <header class="page-head">
+    <h1 data-vi="Kinh nghiệm">Experience</h1>
+    <p data-vi="Nghiên cứu độ tin cậy của mô hình, thị giác máy tính chạy thật ở một công ty robot, và điểm bắt đầu: làm website.">Research on model reliability, production computer vision at a robotics company, and where it started: building websites.</p>
+  </header>
+  <section class="section" aria-labelledby="h-roles">
+    <h2 class="visually-hidden" id="h-roles">Roles</h2>
+    <ol class="timeline">
+      <li class="timeline__entry timeline__entry--current">
+        <div class="timeline__when"><span class="mono" data-vi="2026 đến đầu 2027 (dự kiến)">2026 to early 2027 (expected)</span><span data-vi="Nghiên cứu">Research</span><br><span data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span></div>
+        <div>
+          <h3 class="timeline__org" data-vi="Đại học Văn Lang">Van Lang University</h3>
+          <p class="timeline__role" data-vi="Nghiên cứu viên, bài báo tạp chí Q4 đang thực hiện">Researcher, Q4 journal paper in progress</p>
+          <p class="timeline__role" style="font-style:italic" data-vi="Nâng cao độ tin cậy của hệ thống học sâu hai giai đoạn trong phân loại chất lượng nhân hạt điều công nghiệp bằng phương pháp cải thiện dữ liệu">Improving the Reliability of Two-Stage Deep Learning for Industrial Cashew Kernel Grading: A Data-Centric Approach</p>
+          <ul>
+            <li data-vi="Nghiên cứu vì sao pipeline hai giai đoạn YOLO và CNN huấn luyện trên dữ liệu doanh nghiệp suy giảm trên ảnh ngoài miền từ các phiên chụp mới, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn.">Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.</li>
+            <li data-vi="Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash, chia lại theo ảnh gốc và phiên chụp thay vì theo từng ảnh cắt.">Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.</li>
+            <li data-vi="Làm việc theo quy trình tái lập được: ba seed cố định, chọn checkpoint chỉ theo Macro-F1 trên tập validation, mỗi lần chạy đều ghi lại cấu hình, chỉ số và dự đoán.">Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.</li>
+            <li data-vi="So sánh YOLO11s, ResNet-50 và EfficientNet bằng precision, recall và Macro-F1, tách lỗi end-to-end thành bỏ sót, phát hiện sai và phân loại sai.">Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.</li>
+            <li data-vi="Viết unit test kiểm tra tiền xử lý nhất quán giữa huấn luyện và suy luận (thứ tự RGB/BGR, quy tắc cắt và resize).">Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).</li>
+          </ul>
+        </div>
+      </li>
+      <li class="timeline__entry">
+        <div class="timeline__when"><span class="mono" data-vi="12/2025 đến 4/2026">Dec 2025 to Apr 2026</span><span data-vi="Toàn thời gian">Full-time</span><br><span data-vi="Việt Nam">Vietnam</span></div>
+        <div>
+          <h3 class="timeline__org">DeltaX Robotics</h3>
+          <p class="timeline__role" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</p>
+          
+          <ul>
+            <li data-vi="Xây dựng và tối ưu pipeline suy luận thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất.">Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.</li>
+            <li data-vi="Viết dịch vụ backend bằng Go với PostgreSQL cho luồng xử lý dữ liệu và nghiệp vụ của hệ thống.">Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.</li>
+            <li data-vi="Phát triển giao diện React và TypeScript để giám sát và vận hành hệ thống.">Developed React and TypeScript interfaces to monitor and operate the system.</li>
+            <li data-vi="Làm việc trong nhóm Agile/Scrum, kết nối mảng AI và mảng full-stack của sản phẩm.">Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="timeline__entry">
+        <div class="timeline__when"><span class="mono" data-vi="10/2022 đến 2/2023">Oct 2022 to Feb 2023</span><span data-vi="Thực tập">Internship</span><br><span data-vi="Việt Nam">Vietnam</span></div>
+        <div>
+          <h3 class="timeline__org" data-vi="Công ty TNHH Thương mại InDMP">InDMP Trading Co., Ltd.</h3>
+          <p class="timeline__role" data-vi="Thực tập sinh Lập trình Web">Web Developer Intern</p>
+          
+          <ul>
+            <li data-vi="Xây dựng và duy trì website WordPress, PHP với theme, form tùy chỉnh và triển khai.">Built and maintained WordPress and PHP sites with custom themes, form handling and deployment.</li>
+            <li data-vi="Quản lý tên miền, DNS và triển khai máy chủ cho website khách hàng.">Managed domains, DNS and server deployment for client-facing websites.</li>
+            <li data-vi="Cải thiện thứ hạng tìm kiếm bằng SEO kỹ thuật và on-page với Google Search Console.">Improved search visibility through technical and on-page SEO in Google Search Console.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section class="section" aria-labelledby="h-edu">
+    <div class="section__head"><h2 class="section__title" id="h-edu" data-vi="Học vấn">Education</h2></div>
+    <ol class="timeline">
+      <li class="timeline__entry">
+        <div class="timeline__when"><span class="mono" data-vi="2023 đến 8/2027 (dự kiến)">2023 to Aug 2027 (expected)</span></div>
+        <div><h3 class="timeline__org" data-vi="Đại học Văn Lang">Van Lang University</h3><p class="timeline__role"><span data-vi="Cử nhân Kỹ thuật Phần mềm">Bachelor of Software Engineering</span>, GPA 3.3/4.0</p></div>
+      </li>
+    </ol>
+  </section>
+  <section class="section" aria-labelledby="h-skills">
+    <div class="section__head"><h2 class="section__title" id="h-skills" data-vi="Công cụ tôi dùng">Tools I use</h2></div>
+    <dl class="skills">
+      <dt data-vi="Ngôn ngữ">Languages</dt><dd>Python, Go, Java, TypeScript, JavaScript, SQL, PHP, HTML/CSS</dd>
+      <dt data-vi="Học máy">Machine learning</dt><dd>PyTorch, scikit-learn, pandas, NumPy, OpenCV, YOLOv8/YOLO11, ResNet, EfficientNet, PhoBERT, EasyOCR, LLM APIs</dd>
+      <dt data-vi="Thực hành ML">ML practice</dt><dd><span data-vi="chia dữ liệu theo nhóm">group-aware splits</span>, <span data-vi="kiểm tra rò rỉ dữ liệu">leakage audits</span>, <span data-vi="thí nghiệm nhiều seed">multi-seed experiments</span>, <span>precision, recall, F1</span>, <span data-vi="phân tích lỗi">error analysis</span></dd>
+      <dt>Backend</dt><dd>Spring Boot, Spring Security, FastAPI, Go, Node.js/Express, REST, JWT/OAuth</dd>
+      <dt>Frontend</dt><dd>React, TypeScript, Vite, Next.js, WordPress</dd>
+      <dt data-vi="Dữ liệu">Data</dt><dd>PostgreSQL, MongoDB, Redis, MySQL, Alembic, Prisma</dd>
+      <dt data-vi="Cloud và DevOps">Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, Linux VPS, GitHub Actions, Render, GitHub Pages</dd>
+      <dt data-vi="Thực hành">Practice</dt><dd><span>Git</span>, <span data-vi="unit và integration test">unit and integration testing</span>, <span>Agile/Scrum</span>, <span data-vi="tên miền và DNS">domains and DNS</span></dd>
+    </dl>
+  </section>
+  </main>
+</div>
+<footer class="footer" id="contact">
+  <div class="container">
+    <p class="footer__close" data-vi="Đang tìm vị trí AI hoặc full-stack. Liên hệ tôi qua &lt;a href=&quot;mailto:lyminh.engineer@gmail.com&quot;&gt;lyminh.engineer@gmail.com&lt;/a&gt;.">Looking for AI or full-stack roles. Write to me at <a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a>.</p>
+    <div class="footer__colophon">
+      <ul class="nav__links">
+        <li><a href="https://github.com/YaoMing-dev">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/minhly-aiengineer/">LinkedIn</a></li>
+        <li><a href="../CV_LyTongMinh_ML.pdf" data-vi="CV (ML / AI)">CV (ML / AI)</a></li>
+        <li><a href="../CV_LyTongMinh_SWE.pdf" data-vi="CV (Software Engineer)">CV (Software Engineer)</a></li>
+      </ul>
+      <span>Ly Tong Minh, 2026</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>
