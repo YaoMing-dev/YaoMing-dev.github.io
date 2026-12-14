@@ -2,17 +2,34 @@
   "$comment": "Single source for the website and the CV PDF. Text fields are {en, vi}. Items or bullets with a 'tracks' array only appear in that track's CV (swe, ml); without 'tracks' they appear everywhere. Figures carry a 'source' pointing at the repo file they come from.",
   "meta": {
     "updated": "2026-12-14",
-    "tracks": ["swe", "ml"]
+    "tracks": [
+      "swe",
+      "ml"
+    ]
   },
-
   "profile": {
-    "name": { "en": "Ly Tong Minh", "vi": "Lý Tông Minh" },
-    "title": {
-      "default": { "en": "AI engineer and full-stack developer", "vi": "Kỹ sư AI và lập trình viên full-stack" },
-      "swe": { "en": "Software Engineer (Backend & Full-Stack)", "vi": "Kỹ sư phần mềm (Backend & Full-Stack)" },
-      "ml": { "en": "Machine Learning & AI Engineer", "vi": "Kỹ sư Machine Learning & AI" }
+    "name": {
+      "en": "Ly Tong Minh",
+      "vi": "Lý Tông Minh"
     },
-    "headline": { "en": "I build vision and language systems.", "vi": "Tôi xây dựng hệ thống thị giác và ngôn ngữ." },
+    "title": {
+      "default": {
+        "en": "AI engineer and full-stack developer",
+        "vi": "Kỹ sư AI và lập trình viên full-stack"
+      },
+      "swe": {
+        "en": "Software Engineer (Backend & Full-Stack)",
+        "vi": "Kỹ sư phần mềm (Backend & Full-Stack)"
+      },
+      "ml": {
+        "en": "Machine Learning & AI Engineer",
+        "vi": "Kỹ sư Machine Learning & AI"
+      }
+    },
+    "headline": {
+      "en": "I build vision and language systems.",
+      "vi": "Tôi xây dựng hệ thống thị giác và ngôn ngữ."
+    },
     "lede": {
       "en": "AI engineer and full-stack developer, from the model to the screen people use.",
       "vi": "Kỹ sư AI và lập trình viên full-stack, từ mô hình đến giao diện người dùng."
@@ -20,23 +37,62 @@
     "summary": {
       "swe": {
         "en": "Software Engineering student (expected graduation Aug 2027) with industry experience building backend services in Go and PostgreSQL and React/TypeScript interfaces for a production robotics system. I build full-stack applications end to end, from REST APIs and database design to containerized deployment with Docker and Nginx, and I write tests as part of the work. I also bring hands-on experience integrating machine learning models into real products.",
-        "vi": "Sinh viên Kỹ thuật Phần mềm (dự kiến tốt nghiệp 8/2027), có kinh nghiệm thực tế viết dịch vụ backend bằng Go và PostgreSQL cùng giao diện React/TypeScript cho một hệ thống robot đang vận hành. Tôi xây ứng dụng full-stack trọn vẹn, từ REST API và thiết kế cơ sở dữ liệu đến đóng gói Docker và Nginx, và viết test như một phần của công việc. Tôi cũng có kinh nghiệm đưa mô hình học máy vào sản phẩm thật."
+        "vi": "Sinh viên Kỹ thuật Phần mềm (dự kiến tốt nghiệp 08/2027), có kinh nghiệm thực tế viết dịch vụ backend bằng Go và PostgreSQL cùng giao diện React/TypeScript cho một hệ thống robot đang vận hành. Tôi xây ứng dụng full-stack trọn vẹn, từ REST API và thiết kế cơ sở dữ liệu đến đóng gói Docker và Nginx, và viết test như một phần của công việc. Tôi cũng có kinh nghiệm đưa mô hình học máy vào sản phẩm thật."
       },
       "ml": {
         "en": "Software Engineering student (expected graduation Aug 2027) and AI Engineer with industry experience shipping PyTorch computer vision models to production. My current research focuses on ML reliability: auditing data for leakage, running reproducible multi-seed experiments, and measuring how models degrade on out-of-domain data. I deliver models as tested, containerized services with FastAPI, Docker and PostgreSQL.",
-        "vi": "Sinh viên Kỹ thuật Phần mềm (dự kiến tốt nghiệp 8/2027) và kỹ sư AI, có kinh nghiệm đưa mô hình thị giác máy tính PyTorch vào vận hành thật. Nghiên cứu hiện tại tập trung vào độ tin cậy của ML: kiểm tra rò rỉ dữ liệu, chạy thí nghiệm nhiều seed có thể tái lập, và đo mức suy giảm của mô hình trên dữ liệu ngoài miền. Tôi bàn giao mô hình dưới dạng dịch vụ có test, đóng gói bằng FastAPI, Docker và PostgreSQL."
+        "vi": "Sinh viên Kỹ thuật Phần mềm (dự kiến tốt nghiệp 08/2027) và kỹ sư AI, có kinh nghiệm đưa mô hình thị giác máy tính PyTorch vào vận hành thật. Nghiên cứu hiện tại tập trung vào độ tin cậy của ML: kiểm tra rò rỉ dữ liệu, chạy thí nghiệm nhiều seed có thể tái lập, và đo mức suy giảm của mô hình trên dữ liệu ngoài miền. Tôi bàn giao mô hình dưới dạng dịch vụ có test, đóng gói bằng FastAPI, Docker và PostgreSQL."
       }
     },
     "facts": [
-      { "label": { "en": "Based in", "vi": "Sống tại" }, "value": { "en": "Ho Chi Minh City, Vietnam", "vi": "TP. Hồ Chí Minh, Việt Nam" } },
-      { "label": { "en": "Studying", "vi": "Đang học" }, "value": { "en": "Software Engineering, Van Lang University, graduating Aug 2027", "vi": "Kỹ thuật Phần mềm, Đại học Văn Lang, tốt nghiệp 8/2027" } },
-      { "label": { "en": "Currently", "vi": "Hiện tại" }, "value": { "en": "Research on reliable AI for cashew grading, toward a Q4 journal", "vi": "Nghiên cứu độ tin cậy của AI phân loại hạt điều, hướng tới tạp chí Q4" } },
-      { "label": { "en": "Last role", "vi": "Vị trí gần nhất" }, "value": { "en": "AI Engineer at DeltaX Robotics", "vi": "Kỹ sư AI tại DeltaX Robotics" } }
+      {
+        "label": {
+          "en": "Based in",
+          "vi": "Sống tại"
+        },
+        "value": {
+          "en": "Ho Chi Minh City, Vietnam",
+          "vi": "TP. Hồ Chí Minh, Việt Nam"
+        }
+      },
+      {
+        "label": {
+          "en": "Studying",
+          "vi": "Đang học"
+        },
+        "value": {
+          "en": "Software Engineering, Van Lang University, graduating Aug 2027",
+          "vi": "Kỹ thuật Phần mềm, Đại học Văn Lang, tốt nghiệp 08/2027"
+        }
+      },
+      {
+        "label": {
+          "en": "Currently",
+          "vi": "Hiện tại"
+        },
+        "value": {
+          "en": "Research on reliable AI for cashew grading, toward a journal paper",
+          "vi": "Nghiên cứu độ tin cậy của AI phân loại hạt điều, hướng tới một bài báo tạp chí"
+        }
+      },
+      {
+        "label": {
+          "en": "Last role",
+          "vi": "Vị trí gần nhất"
+        },
+        "value": {
+          "en": "AI Engineer at DeltaX Robotics",
+          "vi": "Kỹ sư AI tại DeltaX Robotics"
+        }
+      }
     ],
     "contact": {
       "email": "lyminh.engineer@gmail.com",
       "phone": "+84 702 020 704",
-      "location": { "en": "Ho Chi Minh City, Vietnam", "vi": "TP. Hồ Chí Minh, Việt Nam" },
+      "location": {
+        "en": "Ho Chi Minh City, Vietnam",
+        "vi": "TP. Hồ Chí Minh, Việt Nam"
+      },
       "github": "https://github.com/YaoMing-dev",
       "linkedin": "https://www.linkedin.com/in/minhly-aiengineer/",
       "site": "https://yaoming-dev.github.io"
@@ -44,353 +100,1066 @@
     "close": {
       "en": "Looking for AI or full-stack roles. Write to me at {email}.",
       "vi": "Đang tìm vị trí AI hoặc full-stack. Liên hệ tôi qua {email}."
+    },
+    "eyebrow": {
+      "en": "AI engineer, previously at DeltaX Robotics",
+      "vi": "Kỹ sư AI, từng làm tại DeltaX Robotics"
+    },
+    "intro": {
+      "en": "I take models out of the notebook and wire them into things people use. At DeltaX Robotics I shipped computer vision and the full-stack apps around it. On my own I built a shipping-label reader that fills a Google Sheet and emails a confirm link, a Vietnamese medical NER service where PhoBERT votes alongside a dictionary and rules, and a live event site whose chat assistant is never allowed to quote a price. Now I research how well cashew-grading models hold up on data they have not seen.",
+      "vi": "Tôi đưa mô hình ra khỏi notebook và nối vào thứ người dùng thật sự dùng. Ở DeltaX Robotics tôi làm thị giác máy tính và các ứng dụng full-stack đi kèm. Tự làm thì có công cụ đọc phiếu gửi hàng ghi vào Google Sheet và gửi email kèm link xác nhận, dịch vụ NER y khoa tiếng Việt nơi PhoBERT bỏ phiếu cùng từ điển và luật, và một website sự kiện đang chạy thật có trợ lý chat không bao giờ được báo giá. Hiện tôi nghiên cứu mô hình phân loại hạt điều giữ được độ chính xác đến đâu trên dữ liệu chưa từng thấy."
+    },
+    "status": {
+      "en": "Available now for AI and full-stack roles",
+      "vi": "Sẵn sàng nhận việc AI và full-stack ngay"
+    },
+    "hire": {
+      "title": {
+        "en": "Hiring an AI engineer?",
+        "vi": "Bạn đang tuyển kỹ sư AI?"
+      },
+      "text": {
+        "en": "I am available now and graduate in August 2027. I am looking for teams that ship models to real users, in computer vision, Vietnamese NLP or the services around them.",
+        "vi": "Tôi có thể bắt đầu ngay và tốt nghiệp tháng 08/2027. Tôi tìm đội ngũ đưa mô hình đến người dùng thật, ở thị giác máy tính, NLP tiếng Việt hoặc các dịch vụ xung quanh."
+      }
+    },
+    "graduation": {
+      "en": "Graduating Aug 2027",
+      "vi": "Tốt nghiệp 08/2027"
     }
   },
-
   "highlights": [
-    { "value": "0.85", "label": { "en": "F1, Vietnamese medical NER ensemble", "vi": "F1, ensemble NER y khoa tiếng Việt" }, "project": "medical-ner" },
-    { "value": "0.782", "label": { "en": "mAP@50, 7 shipping-label regions", "vi": "mAP@50, 7 vùng trên phiếu gửi hàng" }, "project": "label-ocr" },
-    { "value": "44", "label": { "en": "backend tests on a live client site", "vi": "test backend trên một website khách hàng đang chạy" }, "project": "mmt-event" }
+    {
+      "value": "0.85",
+      "label": {
+        "en": "F1, Vietnamese medical NER ensemble",
+        "vi": "F1, ensemble NER y khoa tiếng Việt"
+      },
+      "project": "medical-ner"
+    },
+    {
+      "value": "0.782",
+      "label": {
+        "en": "mAP@50, 7 shipping-label regions",
+        "vi": "mAP@50, 7 vùng trên phiếu gửi hàng"
+      },
+      "project": "label-ocr"
+    },
+    {
+      "value": "44",
+      "label": {
+        "en": "backend tests on a live client site",
+        "vi": "test backend trên một website khách hàng đang chạy"
+      },
+      "project": "mmt-event"
+    }
   ],
-
   "experience": [
     {
       "id": "research",
       "kind": "research",
-      "org": { "en": "Van Lang University", "vi": "Đại học Văn Lang" },
-      "role": { "en": "Researcher, Q4 journal paper in progress", "vi": "Nghiên cứu viên, bài báo tạp chí Q4 đang thực hiện" },
-      "type": { "en": "Research", "vi": "Nghiên cứu" },
+      "org": {
+        "en": "Van Lang University",
+        "vi": "Đại học Văn Lang"
+      },
+      "role": {
+        "en": "Researcher, journal paper in progress",
+        "vi": "Nghiên cứu viên, bài báo tạp chí đang thực hiện"
+      },
+      "type": {
+        "en": "Research",
+        "vi": "Nghiên cứu"
+      },
       "title": {
         "en": "Improving the Reliability of Two-Stage Deep Learning for Industrial Cashew Kernel Grading: A Data-Centric Approach",
         "vi": "Nâng cao độ tin cậy của hệ thống học sâu hai giai đoạn trong phân loại chất lượng nhân hạt điều công nghiệp bằng phương pháp cải thiện dữ liệu"
       },
       "start": "2026",
       "end": null,
-      "period": { "en": "2026 to early 2027 (expected)", "vi": "2026 đến đầu 2027 (dự kiến)" },
-      "location": { "en": "Ho Chi Minh City", "vi": "TP. Hồ Chí Minh" },
+      "period": {
+        "en": "2026 to early 2027 (expected)",
+        "vi": "2026 đến đầu 2027 (dự kiến)"
+      },
+      "location": {
+        "en": "Ho Chi Minh City",
+        "vi": "TP. Hồ Chí Minh"
+      },
       "bullets": [
-        { "en": "Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.", "vi": "Nghiên cứu vì sao pipeline hai giai đoạn YOLO và CNN huấn luyện trên dữ liệu doanh nghiệp suy giảm trên ảnh ngoài miền từ các phiên chụp mới, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn." },
-        { "en": "Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.", "vi": "Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash, chia lại theo ảnh gốc và phiên chụp thay vì theo từng ảnh cắt.", "tracks": ["ml"] },
-        { "en": "Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.", "vi": "Làm việc theo quy trình tái lập được: ba seed cố định, chọn checkpoint chỉ theo Macro-F1 trên tập validation, mỗi lần chạy đều ghi lại cấu hình, chỉ số và dự đoán.", "tracks": ["ml"] },
-        { "en": "Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.", "vi": "So sánh YOLO11s, ResNet-50 và EfficientNet bằng precision, recall và Macro-F1, tách lỗi end-to-end thành bỏ sót, phát hiện sai và phân loại sai.", "tracks": ["ml"] },
-        { "en": "Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).", "vi": "Viết unit test kiểm tra tiền xử lý nhất quán giữa huấn luyện và suy luận (thứ tự RGB/BGR, quy tắc cắt và resize)." }
+        {
+          "en": "Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.",
+          "vi": "Nghiên cứu vì sao pipeline hai giai đoạn YOLO và CNN huấn luyện trên dữ liệu doanh nghiệp suy giảm trên ảnh ngoài miền từ các phiên chụp mới, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn."
+        },
+        {
+          "en": "Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.",
+          "vi": "Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash, chia lại theo ảnh gốc và phiên chụp thay vì theo từng ảnh cắt.",
+          "tracks": [
+            "ml"
+          ]
+        },
+        {
+          "en": "Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.",
+          "vi": "Làm việc theo quy trình tái lập được: ba seed cố định, chọn checkpoint chỉ theo Macro-F1 trên tập validation, mỗi lần chạy đều ghi lại cấu hình, chỉ số và dự đoán.",
+          "tracks": [
+            "ml"
+          ]
+        },
+        {
+          "en": "Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.",
+          "vi": "So sánh YOLO11s, ResNet-50 và EfficientNet bằng precision, recall và Macro-F1, tách lỗi end-to-end thành bỏ sót, phát hiện sai và phân loại sai.",
+          "tracks": [
+            "ml"
+          ]
+        },
+        {
+          "en": "Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).",
+          "vi": "Viết unit test kiểm tra tiền xử lý nhất quán giữa huấn luyện và suy luận (thứ tự RGB/BGR, quy tắc cắt và resize)."
+        }
       ]
     },
     {
       "id": "deltax",
       "kind": "job",
-      "org": { "en": "DeltaX Robotics", "vi": "DeltaX Robotics" },
-      "role": {
-        "default": { "en": "AI Engineer (Computer Vision) and Full-Stack Developer", "vi": "Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack" },
-        "swe": { "en": "Full-Stack Developer and AI Engineer (Computer Vision)", "vi": "Lập trình viên Full-Stack và Kỹ sư AI (Thị giác máy tính)" }
+      "org": {
+        "en": "DeltaX Robotics",
+        "vi": "DeltaX Robotics"
       },
-      "type": { "en": "Full-time", "vi": "Toàn thời gian" },
+      "role": {
+        "default": {
+          "en": "AI Engineer (Computer Vision) and Full-Stack Developer",
+          "vi": "Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack"
+        },
+        "swe": {
+          "en": "Full-Stack Developer and AI Engineer (Computer Vision)",
+          "vi": "Lập trình viên Full-Stack và Kỹ sư AI (Thị giác máy tính)"
+        }
+      },
+      "type": {
+        "en": "Full-time",
+        "vi": "Toàn thời gian"
+      },
       "start": "2025-12",
       "end": "2026-04",
-      "period": { "en": "Dec 2025 to Apr 2026", "vi": "12/2025 đến 4/2026" },
-      "location": { "en": "Vietnam", "vi": "Việt Nam" },
+      "period": {
+        "en": "Dec 2025 to Apr 2026",
+        "vi": "12/2025 đến 4/2026"
+      },
+      "location": {
+        "en": "Vietnam",
+        "vi": "Việt Nam"
+      },
       "bullets": [
-        { "en": "Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.", "vi": "Xây dựng và tối ưu pipeline suy luận thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất." },
-        { "en": "Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.", "vi": "Viết dịch vụ backend bằng Go với PostgreSQL cho luồng xử lý dữ liệu và nghiệp vụ của hệ thống." },
-        { "en": "Developed React and TypeScript interfaces to monitor and operate the system.", "vi": "Phát triển giao diện React và TypeScript để giám sát và vận hành hệ thống." },
-        { "en": "Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.", "vi": "Làm việc trong nhóm Agile/Scrum, kết nối mảng AI và mảng full-stack của sản phẩm." }
+        {
+          "en": "Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.",
+          "vi": "Xây dựng và tối ưu pipeline suy luận thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất."
+        },
+        {
+          "en": "Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.",
+          "vi": "Viết dịch vụ backend bằng Go với PostgreSQL cho luồng xử lý dữ liệu và nghiệp vụ của hệ thống."
+        },
+        {
+          "en": "Developed React and TypeScript interfaces to monitor and operate the system.",
+          "vi": "Phát triển giao diện React và TypeScript để giám sát và vận hành hệ thống."
+        },
+        {
+          "en": "Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.",
+          "vi": "Làm việc trong nhóm Agile/Scrum, kết nối mảng AI và mảng full-stack của sản phẩm."
+        }
       ]
     },
     {
       "id": "indmp",
       "kind": "job",
-      "org": { "en": "InDMP Trading Co., Ltd.", "vi": "Công ty TNHH Thương mại InDMP" },
-      "role": { "en": "Web Developer Intern", "vi": "Thực tập sinh Lập trình Web" },
-      "type": { "en": "Internship", "vi": "Thực tập" },
+      "org": {
+        "en": "InDMP Trading Co., Ltd.",
+        "vi": "Công ty TNHH Thương mại InDMP"
+      },
+      "role": {
+        "en": "Web Developer Intern",
+        "vi": "Thực tập sinh Lập trình Web"
+      },
+      "type": {
+        "en": "Internship",
+        "vi": "Thực tập"
+      },
       "start": "2022-10",
       "end": "2023-02",
-      "period": { "en": "Oct 2022 to Feb 2023", "vi": "10/2022 đến 2/2023" },
-      "location": { "en": "Vietnam", "vi": "Việt Nam" },
+      "period": {
+        "en": "Oct 2022 to Feb 2023",
+        "vi": "10/2022 đến 2/2023"
+      },
+      "location": {
+        "en": "Vietnam",
+        "vi": "Việt Nam"
+      },
       "bullets": [
-        { "en": "Built and maintained WordPress and PHP sites with custom themes, form handling and deployment.", "vi": "Xây dựng và duy trì website WordPress, PHP với theme, form tùy chỉnh và triển khai." },
-        { "en": "Managed domains, DNS and server deployment for client-facing websites.", "vi": "Quản lý tên miền, DNS và triển khai máy chủ cho website khách hàng." },
-        { "en": "Improved search visibility through technical and on-page SEO in Google Search Console.", "vi": "Cải thiện thứ hạng tìm kiếm bằng SEO kỹ thuật và on-page với Google Search Console." }
+        {
+          "en": "Built and maintained WordPress and PHP sites with custom themes, form handling and deployment.",
+          "vi": "Xây dựng và duy trì website WordPress, PHP với theme, form tùy chỉnh và triển khai."
+        },
+        {
+          "en": "Managed domains, DNS and server deployment for client-facing websites.",
+          "vi": "Quản lý tên miền, DNS và triển khai máy chủ cho website khách hàng."
+        },
+        {
+          "en": "Improved search visibility through technical and on-page SEO in Google Search Console.",
+          "vi": "Cải thiện thứ hạng tìm kiếm bằng SEO kỹ thuật và on-page với Google Search Console."
+        }
       ]
     }
   ],
-
   "projects": [
     {
       "id": "medical-ner",
       "featured": true,
-      "tracks": ["swe", "ml"],
-      "name": { "en": "Vietnamese Medical NER", "vi": "Nhận dạng thực thể y khoa tiếng Việt" },
-      "kind": { "en": "Vietnamese NLP", "vi": "NLP tiếng Việt" },
+      "tracks": [
+        "swe",
+        "ml"
+      ],
+      "name": {
+        "en": "Vietnamese Medical NER",
+        "vi": "Nhận dạng thực thể y khoa tiếng Việt"
+      },
+      "kind": {
+        "en": "Vietnamese NLP",
+        "vi": "NLP tiếng Việt"
+      },
       "status": "code",
       "summary": {
         "en": "Finds diseases, drugs, symptoms, treatments, body parts and tests in Vietnamese text, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.",
         "vi": "Tìm bệnh, thuốc, triệu chứng, phương pháp điều trị, bộ phận cơ thể và xét nghiệm trong văn bản tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật."
       },
       "bullets": [
-        { "en": "Designed an ensemble of fine-tuned PhoBERT, dictionary matching and rule-based extraction with weighted voting over overlapping spans, reaching 0.85 F1 on a medical corpus.", "vi": "Thiết kế ensemble gồm PhoBERT fine-tune, so khớp từ điển và trích xuất theo luật, bỏ phiếu có trọng số trên các span chồng lấn, đạt F1 0.85 trên tập văn bản y khoa." },
-        { "en": "Built FastAPI services with async PostgreSQL and Alembic migrations, a crawler with site discovery and live job progress, a labeling and review workflow, and a React UI.", "vi": "Xây dịch vụ FastAPI với PostgreSQL bất đồng bộ và Alembic migration, crawler có tự khám phá trang và theo dõi tiến độ, quy trình gán nhãn và duyệt, cùng giao diện React." },
-        { "en": "Built the data workflow for crawling, sentence segmentation, normalization and de-duplication into model-ready training data.", "vi": "Xây luồng dữ liệu: crawl, tách câu, chuẩn hóa, khử trùng lặp thành dữ liệu sẵn sàng huấn luyện.", "tracks": ["ml"] },
-        { "en": "Deployed to a Linux VPS with Docker Compose (FastAPI, PostgreSQL, Nginx with Let's Encrypt HTTPS) through an rsync and SSH deploy script with health checks.", "vi": "Deploy lên VPS Linux bằng Docker Compose (FastAPI, PostgreSQL, Nginx có HTTPS Let's Encrypt) qua script rsync và SSH có kiểm tra health." }
+        {
+          "en": "Designed an ensemble of fine-tuned PhoBERT, dictionary matching and rule-based extraction with weighted voting over overlapping spans, reaching 0.85 F1 on a medical corpus.",
+          "vi": "Thiết kế ensemble gồm PhoBERT fine-tune, so khớp từ điển và trích xuất theo luật, bỏ phiếu có trọng số trên các span chồng lấn, đạt F1 0.85 trên tập văn bản y khoa."
+        },
+        {
+          "en": "Built FastAPI services with async PostgreSQL and Alembic migrations, a crawler with site discovery and live job progress, a labeling and review workflow, and a React UI.",
+          "vi": "Xây dịch vụ FastAPI với PostgreSQL bất đồng bộ và Alembic migration, crawler có tự khám phá trang và theo dõi tiến độ, quy trình gán nhãn và duyệt, cùng giao diện React."
+        },
+        {
+          "en": "Built the data workflow for crawling, sentence segmentation, normalization and de-duplication into model-ready training data.",
+          "vi": "Xây luồng dữ liệu: crawl, tách câu, chuẩn hóa, khử trùng lặp thành dữ liệu sẵn sàng huấn luyện.",
+          "tracks": [
+            "ml"
+          ]
+        },
+        {
+          "en": "Deployed to a Linux VPS with Docker Compose (FastAPI, PostgreSQL, Nginx with Let's Encrypt HTTPS) through an rsync and SSH deploy script with health checks.",
+          "vi": "Deploy lên VPS Linux bằng Docker Compose (FastAPI, PostgreSQL, Nginx có HTTPS Let's Encrypt) qua script rsync và SSH có kiểm tra health."
+        }
       ],
-      "stack": ["PhoBERT", "FastAPI", "PostgreSQL", "Alembic", "React", "Docker", "Nginx"],
-      "figure": { "value": "0.85", "label": { "en": "F1 on a medical corpus", "vi": "F1 trên tập văn bản y khoa" }, "source": "KLTN_New/README.md (evaluate_model.py)" },
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/nguyenthien079/KLTN_New" } ],
+      "stack": [
+        "PhoBERT",
+        "FastAPI",
+        "PostgreSQL",
+        "Alembic",
+        "React",
+        "Docker",
+        "Nginx"
+      ],
+      "figure": {
+        "value": "0.85",
+        "label": {
+          "en": "F1 on a medical corpus",
+          "vi": "F1 trên tập văn bản y khoa"
+        },
+        "source": "KLTN_New/README.md (evaluate_model.py)"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/nguyenthien079/KLTN_New"
+        }
+      ],
       "repo": "nguyenthien079/KLTN_New"
     },
     {
       "id": "label-ocr",
       "featured": true,
-      "tracks": ["swe", "ml"],
-      "name": { "en": "Shipping label OCR", "vi": "OCR phiếu gửi hàng" },
-      "kind": { "en": "Computer vision", "vi": "Thị giác máy tính" },
+      "tracks": [
+        "swe",
+        "ml"
+      ],
+      "name": {
+        "en": "Shipping label OCR",
+        "vi": "OCR phiếu gửi hàng"
+      },
+      "kind": {
+        "en": "Computer vision",
+        "vi": "Thị giác máy tính"
+      },
       "status": "code",
       "summary": {
         "en": "Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets and emails a link that marks the parcel received.",
         "vi": "Đọc ảnh phiếu gửi hàng tiếng Việt, trả về 16 trường dữ liệu có cấu trúc, ghi vào Google Sheets và gửi email có link xác nhận đã nhận hàng."
       },
       "bullets": [
-        { "en": "Built a 5-stage pipeline: preprocessing, YOLOv8n region detection, EasyOCR per region, GPT-4o mini field extraction into JSON, and export.", "vi": "Xây pipeline 5 bước: tiền xử lý, YOLOv8n phát hiện vùng, EasyOCR từng vùng, GPT-4o mini trích trường ra JSON, và xuất kết quả." },
-        { "en": "Fine-tuned YOLOv8n on 7 label regions: 0.782 mAP@50 and 0.580 mAP@50-95 on a small real-world set (33 train, 8 validation images, boxes auto-labeled with Grounding DINO).", "vi": "Fine-tune YOLOv8n cho 7 vùng nhãn: mAP@50 0.782 và mAP@50-95 0.580 trên tập dữ liệu thật nhỏ (33 ảnh train, 8 ảnh validation, box gán tự động bằng Grounding DINO).", "tracks": ["ml"] },
-        { "en": "Integrated Google Sheets, email notifications and a Go service whose confirm endpoint updates the parcel's status row; 30 unit tests across the pipeline.", "vi": "Tích hợp Google Sheets, email thông báo và dịch vụ Go có endpoint xác nhận cập nhật trạng thái bưu phẩm; 30 unit test cho toàn pipeline." }
+        {
+          "en": "Built a 5-stage pipeline: preprocessing, YOLOv8n region detection, EasyOCR per region, GPT-4o mini field extraction into JSON, and export.",
+          "vi": "Xây pipeline 5 bước: tiền xử lý, YOLOv8n phát hiện vùng, EasyOCR từng vùng, GPT-4o mini trích trường ra JSON, và xuất kết quả."
+        },
+        {
+          "en": "Fine-tuned YOLOv8n on 7 label regions: 0.782 mAP@50 and 0.580 mAP@50-95 on a small real-world set (33 train, 8 validation images, boxes auto-labeled with Grounding DINO).",
+          "vi": "Fine-tune YOLOv8n cho 7 vùng nhãn: mAP@50 0.782 và mAP@50-95 0.580 trên tập dữ liệu thật nhỏ (33 ảnh train, 8 ảnh validation, box gán tự động bằng Grounding DINO).",
+          "tracks": [
+            "ml"
+          ]
+        },
+        {
+          "en": "Integrated Google Sheets, email notifications and a Go service whose confirm endpoint updates the parcel's status row; 30 unit tests across the pipeline.",
+          "vi": "Tích hợp Google Sheets, email thông báo và dịch vụ Go có endpoint xác nhận cập nhật trạng thái bưu phẩm; 30 unit test cho toàn pipeline."
+        }
       ],
-      "stack": ["YOLOv8n", "EasyOCR", "GPT-4o mini", "Python", "Go", "Google Sheets API", "pytest"],
-      "figure": { "value": "0.782", "label": { "en": "mAP@50 across 7 label regions", "vi": "mAP@50 trên 7 vùng nhãn" }, "note": { "en": "8-image validation set", "vi": "tập validation 8 ảnh" }, "source": "Letter_Model/README.md" },
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Letter_Model" } ],
+      "stack": [
+        "YOLOv8n",
+        "EasyOCR",
+        "GPT-4o mini",
+        "Python",
+        "Go",
+        "Google Sheets API",
+        "pytest"
+      ],
+      "figure": {
+        "value": "0.782",
+        "label": {
+          "en": "mAP@50 across 7 label regions",
+          "vi": "mAP@50 trên 7 vùng nhãn"
+        },
+        "note": {
+          "en": "8-image validation set",
+          "vi": "tập validation 8 ảnh"
+        },
+        "source": "Letter_Model/README.md"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Letter_Model"
+        }
+      ],
       "repo": "YaoMing-dev/Letter_Model"
     },
     {
       "id": "label-ocr-local",
       "featured": false,
-      "tracks": ["swe", "ml"],
-      "name": { "en": "Shipping label OCR, local web app", "vi": "OCR phiếu gửi hàng, bản web chạy local" },
-      "kind": { "en": "Computer vision", "vi": "Thị giác máy tính" },
+      "tracks": [
+        "swe",
+        "ml"
+      ],
+      "name": {
+        "en": "Shipping label OCR, local web app",
+        "vi": "OCR phiếu gửi hàng, bản web chạy local"
+      },
+      "kind": {
+        "en": "Computer vision",
+        "vi": "Thị giác máy tính"
+      },
       "status": "code",
       "summary": {
         "en": "A second, fully local version: YOLOv8 finds sender, receiver and barcode, local OCR reads them, rules parse the fields and flag uncertain results for review in a Spring Boot and React app.",
         "vi": "Phiên bản thứ hai chạy hoàn toàn local: YOLOv8 tìm vùng người gửi, người nhận và mã vạch, OCR local đọc chữ, luật tách trường và đánh dấu kết quả cần duyệt trong ứng dụng Spring Boot và React."
       },
       "bullets": [
-        { "en": "Spring Boot API runs the Python pipeline as a subprocess with a timeout, stores shipments in MongoDB, and exposes review and export endpoints to a React dashboard.", "vi": "API Spring Boot chạy pipeline Python dưới dạng tiến trình con có timeout, lưu bưu phẩm vào MongoDB, cung cấp endpoint duyệt và xuất cho dashboard React." },
-        { "en": "Switchable OCR backends (EasyOCR, VietOCR, PaddleOCR) plus OpenCV barcode decoding; a result needs review when a key field is missing or a phone number fails validation.", "vi": "Chọn được backend OCR (EasyOCR, VietOCR, PaddleOCR) kèm giải mã mã vạch OpenCV; kết quả cần duyệt khi thiếu trường chính hoặc số điện thoại không hợp lệ." }
+        {
+          "en": "Spring Boot API runs the Python pipeline as a subprocess with a timeout, stores shipments in MongoDB, and exposes review and export endpoints to a React dashboard.",
+          "vi": "API Spring Boot chạy pipeline Python dưới dạng tiến trình con có timeout, lưu bưu phẩm vào MongoDB, cung cấp endpoint duyệt và xuất cho dashboard React."
+        },
+        {
+          "en": "Switchable OCR backends (EasyOCR, VietOCR, PaddleOCR) plus OpenCV barcode decoding; a result needs review when a key field is missing or a phone number fails validation.",
+          "vi": "Chọn được backend OCR (EasyOCR, VietOCR, PaddleOCR) kèm giải mã mã vạch OpenCV; kết quả cần duyệt khi thiếu trường chính hoặc số điện thoại không hợp lệ."
+        }
       ],
-      "stack": ["YOLOv8n", "EasyOCR", "VietOCR", "Spring Boot", "MongoDB", "React"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Mail_Detection" } ],
+      "stack": [
+        "YOLOv8n",
+        "EasyOCR",
+        "VietOCR",
+        "Spring Boot",
+        "MongoDB",
+        "React"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Mail_Detection"
+        }
+      ],
       "repo": "YaoMing-dev/Mail_Detection"
     },
     {
       "id": "cashew",
       "featured": true,
-      "tracks": ["ml"],
-      "name": { "en": "Cashew nut grading", "vi": "Phân loại hạt điều" },
-      "kind": { "en": "Computer vision", "vi": "Thị giác máy tính" },
+      "tracks": [
+        "ml"
+      ],
+      "name": {
+        "en": "Cashew nut grading",
+        "vi": "Phân loại hạt điều"
+      },
+      "kind": {
+        "en": "Computer vision",
+        "vi": "Thị giác máy tính"
+      },
       "status": "code",
       "summary": {
         "en": "YOLOv8s finds each nut in the frame and ResNet-50 grades the crop into 6 classes, so detection and fine-grained classification each get the architecture suited to them.",
         "vi": "YOLOv8s tìm từng hạt trong khung hình, ResNet-50 phân loại từng hạt đã cắt vào 6 lớp, để phát hiện và phân loại chi tiết đều dùng kiến trúc phù hợp."
       },
       "bullets": [
-        { "en": "Trained ResNet-50 in two phases: 10 epochs with a frozen backbone, then 30 epochs of full fine-tuning at a lower learning rate, with class weights for imbalance.", "vi": "Huấn luyện ResNet-50 hai giai đoạn: 10 epoch đóng băng backbone, sau đó 30 epoch fine-tune toàn bộ với learning rate thấp hơn, có trọng số lớp để xử lý mất cân bằng." },
-        { "en": "Built the classifier dataset by cropping YOLO detections from single-grade frames, so training and inference see the same camera and lighting.", "vi": "Tạo dữ liệu cho bộ phân loại bằng cách cắt kết quả YOLO từ các khung hình chỉ một loại hạt, để huấn luyện và suy luận cùng camera và ánh sáng." }
+        {
+          "en": "Trained ResNet-50 in two phases: 10 epochs with a frozen backbone, then 30 epochs of full fine-tuning at a lower learning rate, with class weights for imbalance.",
+          "vi": "Huấn luyện ResNet-50 hai giai đoạn: 10 epoch đóng băng backbone, sau đó 30 epoch fine-tune toàn bộ với learning rate thấp hơn, có trọng số lớp để xử lý mất cân bằng."
+        },
+        {
+          "en": "Built the classifier dataset by cropping YOLO detections from single-grade frames, so training and inference see the same camera and lighting.",
+          "vi": "Tạo dữ liệu cho bộ phân loại bằng cách cắt kết quả YOLO từ các khung hình chỉ một loại hạt, để huấn luyện và suy luận cùng camera và ánh sáng."
+        }
       ],
-      "stack": ["YOLOv8s", "ResNet-50", "PyTorch", "TorchScript"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Cashew_Model" } ],
+      "stack": [
+        "YOLOv8s",
+        "ResNet-50",
+        "PyTorch",
+        "TorchScript"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Cashew_Model"
+        }
+      ],
       "repo": "YaoMing-dev/Cashew_Model"
     },
     {
       "id": "gemini-flow-studio",
       "featured": true,
-      "tracks": ["swe", "ml"],
-      "name": { "en": "Gemini Flow Studio", "vi": "Gemini Flow Studio" },
-      "kind": { "en": "Desktop tool", "vi": "Công cụ desktop" },
+      "tracks": [
+        "swe",
+        "ml"
+      ],
+      "name": {
+        "en": "Gemini Flow Studio",
+        "vi": "Gemini Flow Studio"
+      },
+      "kind": {
+        "en": "Desktop tool",
+        "vi": "Công cụ desktop"
+      },
       "status": "release",
       "summary": {
         "en": "Gemini writes and self-checks a short-video script, a person renders each scene on Google Flow, Gemini scores every clip, and ffmpeg stitches the final video. GitHub Actions builds, smoke-tests and releases the Windows app on every push.",
         "vi": "Gemini viết và tự kiểm tra kịch bản video ngắn, người dùng render từng cảnh trên Google Flow, Gemini chấm từng clip và ffmpeg ghép video hoàn chỉnh. GitHub Actions tự build, chạy thử và phát hành app Windows sau mỗi lần push."
       },
       "bullets": [
-        { "en": "Script QC loop: Gemini scores 7 criteria and rewrites up to 3 rounds before a person approves; clip QC scores prompt match, image quality and character consistency.", "vi": "Vòng QC kịch bản: Gemini chấm 7 tiêu chí và tự sửa tối đa 3 vòng trước khi người dùng duyệt; QC clip chấm độ khớp prompt, chất lượng hình và nhất quán nhân vật." },
-        { "en": "Local FastAPI app packaged with PyInstaller; CI starts the exe and waits for /api/setup to answer 200 before publishing a release.", "vi": "Ứng dụng FastAPI chạy local, đóng gói bằng PyInstaller; CI khởi động exe và chờ /api/setup trả 200 trước khi phát hành." }
+        {
+          "en": "Script QC loop: Gemini scores 7 criteria and rewrites up to 3 rounds before a person approves; clip QC scores prompt match, image quality and character consistency.",
+          "vi": "Vòng QC kịch bản: Gemini chấm 7 tiêu chí và tự sửa tối đa 3 vòng trước khi người dùng duyệt; QC clip chấm độ khớp prompt, chất lượng hình và nhất quán nhân vật."
+        },
+        {
+          "en": "Local FastAPI app packaged with PyInstaller; CI starts the exe and waits for /api/setup to answer 200 before publishing a release.",
+          "vi": "Ứng dụng FastAPI chạy local, đóng gói bằng PyInstaller; CI khởi động exe và chờ /api/setup trả 200 trước khi phát hành."
+        }
       ],
-      "stack": ["Python", "FastAPI", "Gemini API", "ffmpeg", "PyInstaller", "GitHub Actions"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Gemini API",
+        "ffmpeg",
+        "PyInstaller",
+        "GitHub Actions"
+      ],
       "links": [
-        { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Generated_Video_AI" },
-        { "label": { "en": "Download for Windows", "vi": "Tải cho Windows" }, "href": "https://github.com/YaoMing-dev/Generated_Video_AI/releases/latest" }
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Generated_Video_AI"
+        },
+        {
+          "label": {
+            "en": "Download for Windows",
+            "vi": "Tải cho Windows"
+          },
+          "href": "https://github.com/YaoMing-dev/Generated_Video_AI/releases/latest"
+        }
       ],
       "repo": "YaoMing-dev/Generated_Video_AI"
     },
     {
       "id": "mmt-event",
       "featured": true,
-      "tracks": ["swe"],
-      "name": { "en": "MMT Event & Wedding", "vi": "MMT Event & Wedding" },
-      "kind": { "en": "Client project", "vi": "Dự án khách hàng" },
+      "tracks": [
+        "swe"
+      ],
+      "name": {
+        "en": "MMT Event & Wedding",
+        "vi": "MMT Event & Wedding"
+      },
+      "kind": {
+        "en": "Client project",
+        "vi": "Dự án khách hàng"
+      },
       "status": "live",
       "summary": {
         "en": "Website for an event and wedding contractor in the Mekong Delta, live on its own domain. A Spring Boot backend takes quote requests, emails the owner, runs a Gemini chat assistant and rate-limits traffic.",
         "vi": "Website cho một nhà thầu sự kiện và tiệc cưới ở miền Tây, đang chạy thật trên tên miền riêng. Backend Spring Boot nhận yêu cầu báo giá, gửi email cho chủ, chạy trợ lý chat Gemini và giới hạn tần suất truy cập."
       },
       "bullets": [
-        { "en": "Built lead capture, email notifications through Resend and a Gemini-powered chat assistant.", "vi": "Xây phần nhận yêu cầu, email thông báo qua Resend và trợ lý chat dùng Gemini." },
-        { "en": "Added Spring Security, request validation, global error handling and a per-IP rate limit (20 requests a minute, with Retry-After); 44 backend unit and integration tests.", "vi": "Thêm Spring Security, kiểm tra dữ liệu đầu vào, xử lý lỗi tập trung và giới hạn tần suất theo IP (20 request mỗi phút, có Retry-After); 44 unit và integration test backend." },
-        { "en": "Shipped as a multi-stage Docker image on Render with PostgreSQL over SSL; the React frontend is prerendered per route for SEO.", "vi": "Đóng gói Docker multi-stage chạy trên Render với PostgreSQL qua SSL; frontend React được prerender theo từng route để tốt cho SEO." }
+        {
+          "en": "Built lead capture, email notifications through Resend and a Gemini-powered chat assistant.",
+          "vi": "Xây phần nhận yêu cầu, email thông báo qua Resend và trợ lý chat dùng Gemini."
+        },
+        {
+          "en": "Added Spring Security, request validation, global error handling and a per-IP rate limit (20 requests a minute, with Retry-After); 44 backend unit and integration tests.",
+          "vi": "Thêm Spring Security, kiểm tra dữ liệu đầu vào, xử lý lỗi tập trung và giới hạn tần suất theo IP (20 request mỗi phút, có Retry-After); 44 unit và integration test backend."
+        },
+        {
+          "en": "Shipped as a multi-stage Docker image on Render with PostgreSQL over SSL; the React frontend is prerendered per route for SEO.",
+          "vi": "Đóng gói Docker multi-stage chạy trên Render với PostgreSQL qua SSL; frontend React được prerender theo từng route để tốt cho SEO."
+        }
       ],
-      "stack": ["Spring Boot", "PostgreSQL", "React", "Docker", "Render", "Gemini API"],
+      "stack": [
+        "Spring Boot",
+        "PostgreSQL",
+        "React",
+        "Docker",
+        "Render",
+        "Gemini API"
+      ],
       "links": [
-        { "label": { "en": "Live site", "vi": "Xem trang thật" }, "href": "https://minhminhthuy.io.vn" },
-        { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/EventMMT" }
+        {
+          "label": {
+            "en": "Live site",
+            "vi": "Xem trang thật"
+          },
+          "href": "https://minhminhthuy.io.vn"
+        },
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/EventMMT"
+        }
       ],
       "repo": "YaoMing-dev/EventMMT"
     },
     {
       "id": "aireadcv",
       "featured": false,
-      "tracks": ["ml"],
-      "name": { "en": "AIreadCV", "vi": "AIreadCV" },
-      "kind": { "en": "NLP and ML", "vi": "NLP và ML" },
+      "tracks": [
+        "ml"
+      ],
+      "name": {
+        "en": "AIreadCV",
+        "vi": "AIreadCV"
+      },
+      "kind": {
+        "en": "NLP and ML",
+        "vi": "NLP và ML"
+      },
       "status": "code",
       "summary": {
         "en": "Parses English and Vietnamese PDF resumes offline, detects industry (15) and seniority (5), and scores each candidate from 0 to 100 with a rule-based rubric and a RandomForest reference score.",
         "vi": "Phân tích CV PDF tiếng Anh và tiếng Việt hoàn toàn offline, nhận diện ngành (15) và cấp bậc (5), chấm điểm từ 0 đến 100 bằng bộ luật kèm điểm tham khảo RandomForest."
       },
       "bullets": [
-        { "en": "Regex pipeline repairs broken PDF text and extracts contact, education, experience, projects and skills; 11 weighted components plus industry bonuses and red-flag penalties make the score.", "vi": "Pipeline regex sửa văn bản PDF lỗi và trích liên hệ, học vấn, kinh nghiệm, dự án, kỹ năng; điểm gồm 11 thành phần có trọng số cùng điểm cộng theo ngành và điểm trừ cảnh báo." }
+        {
+          "en": "Regex pipeline repairs broken PDF text and extracts contact, education, experience, projects and skills; 11 weighted components plus industry bonuses and red-flag penalties make the score.",
+          "vi": "Pipeline regex sửa văn bản PDF lỗi và trích liên hệ, học vấn, kinh nghiệm, dự án, kỹ năng; điểm gồm 11 thành phần có trọng số cùng điểm cộng theo ngành và điểm trừ cảnh báo."
+        }
       ],
-      "stack": ["Python", "Flask", "scikit-learn", "mBERT"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/AnalysisCV_AI" } ],
+      "stack": [
+        "Python",
+        "Flask",
+        "scikit-learn",
+        "mBERT"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/AnalysisCV_AI"
+        }
+      ],
       "repo": "YaoMing-dev/AnalysisCV_AI"
     },
     {
       "id": "karaa",
       "featured": false,
-      "tracks": ["swe"],
-      "name": { "en": "Karaa", "vi": "Karaa" },
-      "kind": { "en": "Full-stack", "vi": "Full-stack" },
+      "tracks": [
+        "swe"
+      ],
+      "name": {
+        "en": "Karaa",
+        "vi": "Karaa"
+      },
+      "kind": {
+        "en": "Full-stack",
+        "vi": "Full-stack"
+      },
       "status": "code",
       "summary": {
         "en": "Resume builder with OAuth login, live preview, drag-and-drop sections and PDF/DOCX export.",
         "vi": "Công cụ tạo CV có đăng nhập OAuth, xem trước trực tiếp, kéo thả mục và xuất PDF/DOCX."
       },
       "bullets": [
-        { "en": "Full-stack resume builder with Google and LinkedIn OAuth, real-time preview, drag-and-drop section ordering, version history and PDF/DOCX export.", "vi": "Công cụ tạo CV full-stack với OAuth Google và LinkedIn, xem trước thời gian thực, kéo thả thứ tự mục, lịch sử phiên bản và xuất PDF/DOCX." },
-        { "en": "Containerized with Docker Compose (MongoDB and Redis with health checks, Nginx serving the frontend with gzip and caching headers) and a Render deploy config.", "vi": "Đóng gói bằng Docker Compose (MongoDB và Redis có health check, Nginx phục vụ frontend với gzip và header cache) kèm cấu hình deploy Render." }
+        {
+          "en": "Full-stack resume builder with Google and LinkedIn OAuth, real-time preview, drag-and-drop section ordering, version history and PDF/DOCX export.",
+          "vi": "Công cụ tạo CV full-stack với OAuth Google và LinkedIn, xem trước thời gian thực, kéo thả thứ tự mục, lịch sử phiên bản và xuất PDF/DOCX."
+        },
+        {
+          "en": "Containerized with Docker Compose (MongoDB and Redis with health checks, Nginx serving the frontend with gzip and caching headers) and a Render deploy config.",
+          "vi": "Đóng gói bằng Docker Compose (MongoDB và Redis có health check, Nginx phục vụ frontend với gzip và header cache) kèm cấu hình deploy Render."
+        }
       ],
-      "stack": ["React", "Node.js", "MongoDB", "Redis", "Docker", "Nginx"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Resume_Website" } ],
+      "stack": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Docker",
+        "Nginx"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Resume_Website"
+        }
+      ],
       "repo": "YaoMing-dev/Resume_Website"
     },
     {
       "id": "countai",
       "featured": false,
-      "name": { "en": "CountAI", "vi": "CountAI" },
-      "kind": { "en": "Desktop tool", "vi": "Công cụ desktop" },
+      "name": {
+        "en": "CountAI",
+        "vi": "CountAI"
+      },
+      "kind": {
+        "en": "Desktop tool",
+        "vi": "Công cụ desktop"
+      },
       "summary": {
         "en": "Counts people and chairs with a YOLOv8 ensemble, test-time augmentation and tiled inference for small objects.",
         "vi": "Đếm người và ghế bằng tổ hợp mô hình YOLOv8, tăng cường lúc suy luận và chia ô cho vật thể nhỏ."
       },
-      "stack": ["YOLOv8", "OpenCV", "SQLite", "CustomTkinter"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/CountAI_App" } ],
+      "stack": [
+        "YOLOv8",
+        "OpenCV",
+        "SQLite",
+        "CustomTkinter"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/CountAI_App"
+        }
+      ],
       "repo": "YaoMing-dev/CountAI_App"
     },
     {
       "id": "projectlung",
       "featured": false,
-      "name": { "en": "ProjectLung", "vi": "ProjectLung" },
-      "kind": { "en": "Full-stack", "vi": "Full-stack" },
+      "name": {
+        "en": "ProjectLung",
+        "vi": "ProjectLung"
+      },
+      "kind": {
+        "en": "Full-stack",
+        "vi": "Full-stack"
+      },
       "summary": {
         "en": "Multi-service Docker Compose stack: MongoDB replica set with read/write splitting, Redis, JWT and role-based access, an API-key-protected AI service and a C++ image service.",
         "vi": "Hệ thống nhiều service trên Docker Compose: MongoDB replica set tách đọc/ghi, Redis, JWT và phân quyền theo vai trò, dịch vụ AI bảo vệ bằng API key và dịch vụ xử lý ảnh C++."
       },
-      "stack": ["Node.js", "MongoDB", "Redis", "React", "FastAPI", "C++", "Docker Compose"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Lungs-sProject" } ],
+      "stack": [
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "React",
+        "FastAPI",
+        "C++",
+        "Docker Compose"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Lungs-sProject"
+        }
+      ],
       "repo": "YaoMing-dev/Lungs-sProject"
     },
     {
       "id": "eduaion",
       "featured": false,
-      "name": { "en": "EduAIon", "vi": "EduAIon" },
-      "kind": { "en": "Full-stack", "vi": "Full-stack" },
+      "name": {
+        "en": "EduAIon",
+        "vi": "EduAIon"
+      },
+      "kind": {
+        "en": "Full-stack",
+        "vi": "Full-stack"
+      },
       "summary": {
         "en": "English learning platform with flashcards and quizzes; a local Mistral-7B service grades IELTS-style writing and stores the band score.",
         "vi": "Nền tảng học tiếng Anh với flashcard và quiz; dịch vụ Mistral-7B chạy local chấm bài viết kiểu IELTS và lưu điểm band."
       },
-      "stack": ["Next.js", "Express", "Prisma", "PostgreSQL", "Flask", "Mistral-7B"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Alex" } ],
+      "stack": [
+        "Next.js",
+        "Express",
+        "Prisma",
+        "PostgreSQL",
+        "Flask",
+        "Mistral-7B"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Alex"
+        }
+      ],
       "repo": "YaoMing-dev/Alex"
     },
     {
       "id": "tradeup",
       "featured": false,
-      "name": { "en": "TradeUp", "vi": "TradeUp" },
-      "kind": { "en": "Mobile", "vi": "Mobile" },
+      "name": {
+        "en": "TradeUp",
+        "vi": "TradeUp"
+      },
+      "kind": {
+        "en": "Mobile",
+        "vi": "Mobile"
+      },
       "summary": {
         "en": "Secondhand marketplace for Android with real-time chat, on Spring Boot.",
         "vi": "Chợ đồ cũ trên Android có chat thời gian thực, backend Spring Boot."
       },
-      "stack": ["Java", "Android", "Spring Boot", "Firebase Cloud Messaging"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/Android_App" } ],
+      "stack": [
+        "Java",
+        "Android",
+        "Spring Boot",
+        "Firebase Cloud Messaging"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/Android_App"
+        }
+      ],
       "repo": "YaoMing-dev/Android_App"
     },
     {
       "id": "kickzone",
       "featured": false,
-      "name": { "en": "KickZone", "vi": "KickZone" },
-      "kind": { "en": "WordPress", "vi": "WordPress" },
+      "name": {
+        "en": "KickZone",
+        "vi": "KickZone"
+      },
+      "kind": {
+        "en": "WordPress",
+        "vi": "WordPress"
+      },
       "summary": {
         "en": "WooCommerce sneaker shop that rebuilds itself with one Docker Compose command.",
         "vi": "Shop giày WooCommerce dựng lại bằng một lệnh Docker Compose, kèm script tự cấu hình."
       },
-      "stack": ["WordPress", "WooCommerce", "MySQL", "Docker Compose"],
-      "links": [ { "label": { "en": "Code", "vi": "Mã nguồn" }, "href": "https://github.com/YaoMing-dev/WP_Project" } ],
+      "stack": [
+        "WordPress",
+        "WooCommerce",
+        "MySQL",
+        "Docker Compose"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://github.com/YaoMing-dev/WP_Project"
+        }
+      ],
       "repo": "YaoMing-dev/WP_Project"
     }
   ],
-
   "education": [
     {
-      "org": { "en": "Van Lang University", "vi": "Đại học Văn Lang" },
-      "degree": { "en": "Bachelor of Software Engineering", "vi": "Cử nhân Kỹ thuật Phần mềm" },
+      "org": {
+        "en": "Van Lang University",
+        "vi": "Đại học Văn Lang"
+      },
+      "degree": {
+        "en": "Bachelor of Software Engineering",
+        "vi": "Cử nhân Kỹ thuật Phần mềm"
+      },
       "gpa": "3.3/4.0",
-      "period": { "en": "2023 to Aug 2027 (expected)", "vi": "2023 đến 8/2027 (dự kiến)" },
-      "location": { "en": "Ho Chi Minh City, Vietnam", "vi": "TP. Hồ Chí Minh, Việt Nam" }
+      "period": {
+        "en": "2023 to Aug 2027 (expected)",
+        "vi": "2023 đến 08/2027 (dự kiến)"
+      },
+      "location": {
+        "en": "Ho Chi Minh City, Vietnam",
+        "vi": "TP. Hồ Chí Minh, Việt Nam"
+      }
     }
   ],
-
   "skills": [
-    { "group": { "en": "Languages", "vi": "Ngôn ngữ" }, "items": ["Python", "Go", "Java", "TypeScript", "JavaScript", "SQL", "PHP", "HTML/CSS"] },
-    { "group": { "en": "Machine learning", "vi": "Học máy" }, "items": ["PyTorch", "scikit-learn", "pandas", "NumPy", "OpenCV", "YOLOv8/YOLO11", "ResNet", "EfficientNet", "PhoBERT", "EasyOCR", "LLM APIs"], "tracks": ["ml", "swe"] },
-    { "group": { "en": "ML practice", "vi": "Thực hành ML" }, "items": [
-      { "en": "group-aware splits", "vi": "chia dữ liệu theo nhóm" },
-      { "en": "leakage audits", "vi": "kiểm tra rò rỉ dữ liệu" },
-      { "en": "multi-seed experiments", "vi": "thí nghiệm nhiều seed" },
-      { "en": "precision, recall, F1", "vi": "precision, recall, F1" },
-      { "en": "error analysis", "vi": "phân tích lỗi" }
-    ], "tracks": ["ml"] },
-    { "group": { "en": "Backend", "vi": "Backend" }, "items": ["Spring Boot", "Spring Security", "FastAPI", "Go", "Node.js/Express", "REST", "JWT/OAuth"] },
-    { "group": { "en": "Frontend", "vi": "Frontend" }, "items": ["React", "TypeScript", "Vite", "Next.js", "WordPress"], "tracks": ["swe"] },
-    { "group": { "en": "Data", "vi": "Dữ liệu" }, "items": ["PostgreSQL", "MongoDB", "Redis", "MySQL", "Alembic", "Prisma"] },
-    { "group": { "en": "Cloud and DevOps", "vi": "Cloud và DevOps" }, "items": ["Docker", "Docker Compose", "Nginx", "Linux VPS", "GitHub Actions", "Render", "GitHub Pages"] },
-    { "group": { "en": "Practice", "vi": "Thực hành" }, "items": [
-      { "en": "Git", "vi": "Git" },
-      { "en": "unit and integration testing", "vi": "unit và integration test" },
-      { "en": "Agile/Scrum", "vi": "Agile/Scrum" },
-      { "en": "domains and DNS", "vi": "tên miền và DNS" }
-    ] }
+    {
+      "group": {
+        "en": "Languages",
+        "vi": "Ngôn ngữ"
+      },
+      "items": [
+        "Python",
+        "Go",
+        "Java",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "PHP",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "group": {
+        "en": "Machine learning",
+        "vi": "Học máy"
+      },
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "pandas",
+        "NumPy",
+        "OpenCV",
+        "YOLOv8/YOLO11",
+        "ResNet",
+        "EfficientNet",
+        "PhoBERT",
+        "EasyOCR",
+        "LLM APIs"
+      ],
+      "tracks": [
+        "ml",
+        "swe"
+      ]
+    },
+    {
+      "group": {
+        "en": "ML practice",
+        "vi": "Thực hành ML"
+      },
+      "items": [
+        {
+          "en": "group-aware splits",
+          "vi": "chia dữ liệu theo nhóm"
+        },
+        {
+          "en": "leakage audits",
+          "vi": "kiểm tra rò rỉ dữ liệu"
+        },
+        {
+          "en": "multi-seed experiments",
+          "vi": "thí nghiệm nhiều seed"
+        },
+        {
+          "en": "precision, recall, F1",
+          "vi": "precision, recall, F1"
+        },
+        {
+          "en": "error analysis",
+          "vi": "phân tích lỗi"
+        }
+      ],
+      "tracks": [
+        "ml"
+      ]
+    },
+    {
+      "group": {
+        "en": "Backend",
+        "vi": "Backend"
+      },
+      "items": [
+        "Spring Boot",
+        "Spring Security",
+        "FastAPI",
+        "Go",
+        "Node.js/Express",
+        "REST",
+        "JWT/OAuth"
+      ]
+    },
+    {
+      "group": {
+        "en": "Frontend",
+        "vi": "Frontend"
+      },
+      "items": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Next.js",
+        "WordPress"
+      ],
+      "tracks": [
+        "swe"
+      ]
+    },
+    {
+      "group": {
+        "en": "Data",
+        "vi": "Dữ liệu"
+      },
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "MySQL",
+        "Alembic",
+        "Prisma"
+      ]
+    },
+    {
+      "group": {
+        "en": "Cloud and DevOps",
+        "vi": "Cloud và DevOps"
+      },
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Linux VPS",
+        "GitHub Actions",
+        "Render",
+        "GitHub Pages"
+      ]
+    },
+    {
+      "group": {
+        "en": "Practice",
+        "vi": "Thực hành"
+      },
+      "items": [
+        {
+          "en": "Git",
+          "vi": "Git"
+        },
+        {
+          "en": "unit and integration testing",
+          "vi": "unit và integration test"
+        },
+        {
+          "en": "Agile/Scrum",
+          "vi": "Agile/Scrum"
+        },
+        {
+          "en": "domains and DNS",
+          "vi": "tên miền và DNS"
+        }
+      ]
+    }
   ],
-
   "story": [
     {
       "text": {
         "en": "Passed the application round of the <b>Vingroup × VinUniversity AI Talent Training Program (Cohort VI)</b> and was invited to the entrance assessment.",
         "vi": "Vượt qua vòng hồ sơ của <b>Chương trình Đào tạo Nhân tài AI Thực chiến (Khóa VI)</b> do Vingroup và VinUniversity tổ chức, và được mời thi vòng Đánh giá năng lực đầu vào."
       },
-      "image": { "src": "images/vingroup-ai-talent-full.jpg", "width": 1414, "height": 936, "alt": { "en": "Round 1 result email from the Vingroup and VinUniversity AI Talent Training Program", "vi": "Email kết quả vòng 1 của Chương trình Đào tạo Nhân tài AI Vingroup và VinUniversity" } }
+      "image": {
+        "src": "images/vingroup-ai-talent-full.jpg",
+        "width": 1414,
+        "height": 936,
+        "alt": {
+          "en": "Round 1 result email from the Vingroup and VinUniversity AI Talent Training Program",
+          "vi": "Email kết quả vòng 1 của Chương trình Đào tạo Nhân tài AI Vingroup và VinUniversity"
+        }
+      }
     },
     {
       "text": {
         "en": "Applied for <b>Junior Ubuntu Software Engineer</b> at Canonical and was invited into the interview process.",
         "vi": "Ứng tuyển vị trí <b>Junior Ubuntu Software Engineer</b> tại Canonical và được mời vào vòng phỏng vấn."
       },
-      "image": { "src": "images/canonical-interview-story.jpg", "width": 2000, "height": 708, "alt": { "en": "Canonical careers page showing the application for Junior Ubuntu Software Engineer", "vi": "Trang tuyển dụng Canonical hiển thị đơn ứng tuyển Junior Ubuntu Software Engineer" } }
+      "image": {
+        "src": "images/canonical-interview-story.jpg",
+        "width": 2000,
+        "height": 708,
+        "alt": {
+          "en": "Canonical careers page showing the application for Junior Ubuntu Software Engineer",
+          "vi": "Trang tuyển dụng Canonical hiển thị đơn ứng tuyển Junior Ubuntu Software Engineer"
+        }
+      }
     }
-  ]
+  ],
+  "home": {
+    "selected": [
+      "medical-ner",
+      "label-ocr",
+      "mmt-event"
+    ],
+    "heroFlow": {
+      "project": "label-ocr",
+      "flow": "ocr-run",
+      "layout": {
+        "img": [
+          0,
+          0
+        ],
+        "yolo": [
+          1,
+          0
+        ],
+        "ocr": [
+          2,
+          0
+        ],
+        "gpt": [
+          2,
+          1
+        ],
+        "sheet": [
+          1,
+          1
+        ],
+        "mail": [
+          2,
+          2
+        ],
+        "go": [
+          1,
+          2
+        ]
+      }
+    }
+  }
 }

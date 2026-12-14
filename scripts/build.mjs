@@ -82,7 +82,7 @@ ${nav.map((n) => `        <li>${bi('a', n.label, `href="${n.href}"${n.key === pa
 ${body}
   </main>
 </div>
-${footer(rel)}
+${footer(rel, wide)}
 <script src="${rel}assets/site.js"></script>
 ${scripts.map((s) => `<script src="${rel}${s}"></script>`).join('\n')}
 </body>
@@ -90,114 +90,108 @@ ${scripts.map((s) => `<script src="${rel}${s}"></script>`).join('\n')}
 `;
 }
 
-function footer(rel) {
-  const close = cv.profile.close;
-  const mail = `<a href="mailto:${C.email}">${C.email}</a>`;
+function footer(rel, wide) {
+  const hire = cv.profile.hire;
   return `<footer class="footer" id="contact">
-  <div class="container">
-    <p class="footer__close" data-vi="${esc(vi(close).replace('{email}', mail))}">${en(close).replace('{email}', mail)}</p>
+  <div class="container${wide ? ' container--wide' : ''}">
+    <section class="hire" aria-labelledby="h-hire">
+      <div>
+        ${bi('h2', hire.title, 'class="hire__title" id="h-hire"')}
+        ${bi('p', hire.text, 'class="hire__text"')}
+      </div>
+      <div class="hire__actions">
+        ${bi('a', { en: 'Send an email', vi: 'Gửi email' }, `class="btn" href="mailto:${C.email}"`)}
+        ${bi('a', { en: 'View CV', vi: 'Xem CV' }, `class="btn btn--line" href="${rel}${CV_FILES[MAIN_TRACK]}"`)}
+      </div>
+    </section>
     <div class="footer__colophon">
+      <span>© 2026 ${en(cv.profile.name)}</span>
       <ul class="nav__links">
+        <li><a href="mailto:${C.email}">${C.email}</a></li>
         <li><a href="${C.github}">GitHub</a></li>
         <li><a href="${C.linkedin}">LinkedIn</a></li>
         <li><a href="${rel}${CV_FILES.ml}" data-vi="CV (ML / AI)">CV (ML / AI)</a></li>
         <li><a href="${rel}${CV_FILES.swe}" data-vi="CV (Software Engineer)">CV (Software Engineer)</a></li>
       </ul>
-      <span>${en(cv.profile.name)}, 2026</span>
     </div>
   </div>
 </footer>`;
 }
 
 /* ---------- home ---------- */
-function workItem(p, rel) {
-  const links = [
-    ...(flows[p.id]?.flows?.length ? [{ label: { en: 'How it works', vi: 'Cách nó chạy' }, href: `${rel}projects/?p=${p.id}` }] : []),
-    ...p.links
-  ];
+function heroFlow() {
+  const cfg = cv.home.heroFlow;
+  const src = flows[cfg.project].flows.find((f) => f.id === cfg.flow);
+  const flow = JSON.parse(JSON.stringify(src));
+  flow.id = 'hero-' + flow.id;
+  flow.nodes.forEach((n) => { const at = cfg.layout[n.id]; if (at) { n.col = at[0]; n.row = at[1]; } });
+  return flow;
+}
+
+function workRow(p) {
+  const st = STATUS[p.status || 'code'];
   const fig = p.figure
-    ? `<span class="figure__value">${p.figure.value}</span>${bi('span', p.figure.label, 'class="figure__label"')}${p.figure.note ? bi('span', p.figure.note, 'class="figure__note"') : ''}`
+    ? `<span class="figure__value">${p.figure.value}</span>${bi('span', p.figure.label, 'class="figure__label"')}`
     : '';
-  const first = links[0];
-  return `      <li class="work__item">
-        ${bi('div', p.kind, 'class="work__meta"')}
-        <div class="work__body">
-          <h3 class="work__title">${bi('a', p.name, `href="${first.href}"`)}</h3>
-          ${bi('p', p.summary)}
+  return `      <li class="row">
+        <div class="row__main">
+          <h3 class="row__title">${bi('a', p.name, `href="projects/?p=${p.id}"`)} ${bi('span', st, 'class="row__status"')}</h3>
+          ${bi('p', p.summary, 'class="row__summary"')}
           <p class="stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
-          <div class="work__links">${links.map((l) => bi('a', l.label, `href="${l.href}"`)).join('')}</div>
         </div>
-        <div class="work__figure">${fig}</div>
+        <div class="row__figure">${fig}</div>
+        <span class="row__go" aria-hidden="true">→</span>
       </li>`;
 }
 
 function home() {
   const rel = '';
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const P = cv.profile;
+  const hp = projects.find((p) => p.id === cv.home.heroFlow.project);
+  const selected = cv.home.selected.map((id) => projects.find((p) => p.id === id));
   const body = `
-  <header class="hero" id="top">
-    <div>
-      ${bi('h1', cv.profile.headline, 'class="hero__title"')}
-      ${bi('p', cv.profile.lede, 'class="hero__lede"')}
-      <div class="hero__actions">
-        ${bi('a', { en: 'Email me', vi: 'Gửi email' }, `class="btn" href="mailto:${C.email}"`)}
-        <a class="btn btn--line btn--icon" href="${C.github}" aria-label="GitHub" title="GitHub">${ICON.github}</a>
-        <a class="btn btn--line btn--icon" href="${C.linkedin}" aria-label="LinkedIn" title="LinkedIn">${ICON.linkedin}</a>
-        ${bi('a', { en: 'CV (PDF)', vi: 'CV (PDF)' }, `href="${CV_FILES[MAIN_TRACK]}"`)}
+  <header class="intro" id="top">
+    <div class="intro__text">
+      <p class="intro__eyebrow"><b>${en(P.name)}</b> ${bi('span', P.eyebrow)}</p>
+      ${bi('h1', P.headline, 'class="intro__title"')}
+      ${bi('p', P.intro, 'class="intro__lede"')}
+      <div class="intro__actions">
+        ${bi('a', { en: 'See my work', vi: 'Xem dự án' }, 'class="btn" href="projects/"')}
+        ${bi('a', { en: 'Get in touch', vi: 'Liên hệ' }, 'class="btn btn--line" href="#contact"')}
       </div>
+      <p class="intro__status">${bi('span', P.status, 'class="intro__open"')}<span aria-hidden="true"> · </span>${bi('span', P.graduation)}<span aria-hidden="true"> · </span>${bi('span', { en: 'Based in Ho Chi Minh City', vi: 'Sống tại TP. Hồ Chí Minh' })}</p>
     </div>
-    <dl class="facts">
-${cv.profile.facts.map((f) => `      ${bi('dt', f.label)}${bi('dd', f.value)}`).join('\n')}
-    </dl>
+    <aside class="panel intro__panel" id="heroPanel" aria-label="${esc(en(hp.name))} request flow">
+      <div class="panel__head"><span class="panel__title" id="heroFlowTitle" data-name="${esc(en(hp.name))}"><b>${esc(en(hp.name))}</b> request flow</span><span class="panel__counter" id="heroCounter"></span></div>
+      <div class="panel__canvas" id="heroCanvas" tabindex="0"></div>
+      <ol class="log" id="heroLog" aria-label="Log"></ol>
+      <a class="panel__foot link-quiet" href="projects/?p=${hp.id}" data-vi="Xem từng bước →">Step through it →</a>
+    </aside>
+    <script type="application/json" id="hero-flow-data">${JSON.stringify(heroFlow()).replace(/</g, '\\u003c')}</script>
   </header>
 
-  <section class="section" aria-labelledby="h-figures">
-    <div class="section__head">${bi('h2', { en: 'In numbers', vi: 'Con số' }, 'class="section__title" id="h-figures"')}
-      ${bi('p', { en: 'Each number comes from the project\'s own repository.', vi: 'Mỗi con số lấy từ chính repository của dự án.' }, 'class="section__intro"')}</div>
+  <section class="numbers" aria-label="In numbers">
     <dl class="figures">
-${cv.highlights.map((h) => `      <div>${bi('dt', h.label, 'class="figure__label"')}<dd style="margin:0"><a class="figure__value" href="projects/?p=${h.project}" style="text-decoration:none">${h.value}</a></dd></div>`).join('\n')}
+${cv.highlights.map((h) => `      <div>${bi('dt', h.label, 'class="figure__label"')}<dd style="margin:0"><a class="figure__value" href="projects/?p=${h.project}">${h.value}</a></dd></div>`).join('\n')}
     </dl>
   </section>
 
   <section class="section" id="experience" aria-labelledby="h-exp">
-    <div class="section__head">${bi('h2', { en: 'Experience', vi: 'Kinh nghiệm' }, 'class="section__title" id="h-exp"')}
-      <p class="section__intro">${bi('a', { en: 'Full experience', vi: 'Xem đầy đủ' }, 'class="link-quiet" href="experience/"')}</p></div>
-    <ol class="timeline">
-${cv.experience.map((x, i) => `      <li class="timeline__entry${i === 0 ? ' timeline__entry--current' : ''}">
-        <div class="timeline__when">${bi('span', x.period, 'class="mono"')}${bi('span', x.type)}</div>
-        <div>${bi('h3', x.org, 'class="timeline__org"')}${bi('p', pick(x.role, MAIN_TRACK), 'class="timeline__role"')}</div>
-      </li>`).join('\n')}
-    </ol>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="h-work">
-    <div class="section__head">${bi('h2', { en: 'Selected work', vi: 'Dự án tiêu biểu' }, 'class="section__title" id="h-work"')}
-      ${bi('p', { en: 'Most of these take a model out of the notebook and wire it into something people use. Each one links to a step-by-step view of how it runs.', vi: 'Phần lớn là đưa mô hình ra khỏi notebook và nối vào thứ người dùng thật sự dùng. Mỗi dự án có trang xem từng bước nó chạy.' }, 'class="section__intro"')}</div>
-    <ol class="work">
-${featured.map((p) => workItem(p, rel)).join('\n')}
-    </ol>
-  </section>
-
-  <section class="section" aria-labelledby="h-more">
-    <div class="section__head">${bi('h2', { en: 'Also built', vi: 'Dự án khác' }, 'class="section__title" id="h-more"')}
-      <p class="section__intro">${bi('a', { en: 'See how each one works', vi: 'Xem cách từng dự án chạy' }, 'class="link-quiet" href="projects/"')}</p></div>
-    <ul class="more">
-${rest.map((p) => `      <li>${bi('a', p.name, `href="projects/?p=${p.id}"`)}${bi('span', p.summary)}</li>`).join('\n')}
+    <div class="section__bar">${bi('h2', { en: 'Where I\'ve worked', vi: 'Nơi tôi đã làm' }, 'class="section__title" id="h-exp"')}
+      ${bi('a', { en: 'Full experience →', vi: 'Xem đầy đủ →' }, 'class="link-quiet" href="experience/"')}</div>
+    <ul class="jobs">
+${cv.experience.map((x) => `      <li>${bi('span', pick(x.role, MAIN_TRACK), 'class="jobs__role"')}${bi('span', x.org, 'class="jobs__org"')}${bi('span', x.period, 'class="jobs__when"')}</li>`).join('\n')}
     </ul>
   </section>
 
-  <section class="section" id="story" aria-labelledby="h-story">
-    <div class="section__head">${bi('h2', { en: 'Story', vi: 'Câu chuyện' }, 'class="section__title" id="h-story"')}
-      ${bi('p', { en: 'A couple of small milestones along the way.', vi: 'Vài cột mốc nhỏ trên đường đi.' }, 'class="section__intro"')}</div>
-    <div class="story">
-${cv.story.map((s) => `      <div class="story-item">
-        ${bi('p', s.text)}
-        <a class="proof" href="${s.image.src}"><img src="${s.image.src}" width="${s.image.width}" height="${s.image.height}" loading="lazy" alt="${esc(en(s.image.alt))}"></a>
-      </div>`).join('\n')}
-    </div>
+  <section class="section" id="work" aria-labelledby="h-work">
+    <div class="section__bar">${bi('h2', { en: 'Selected work', vi: 'Dự án tiêu biểu' }, 'class="section__title" id="h-work"')}
+      ${bi('a', { en: `All ${projects.length} projects →`, vi: `Tất cả ${projects.length} dự án →` }, 'class="link-quiet" href="projects/"')}</div>
+    <ol class="rows">
+${selected.map(workRow).join('\n')}
+    </ol>
   </section>`;
-  return page({ rel, path: 'home', title: en(cv.profile.name), body,
+  return page({ rel, path: 'home', title: en(cv.profile.name), body, wide: true, scripts: ['assets/pipeline-flow.js', 'assets/home.js'],
     desc: { en: 'Ly Tong Minh, AI engineer and full-stack developer in Ho Chi Minh City. Computer vision, Vietnamese NLP and OCR, with the services around them.', vi: 'Lý Tông Minh, kỹ sư AI và lập trình viên full-stack tại TP. Hồ Chí Minh. Thị giác máy tính, NLP và OCR tiếng Việt, cùng các dịch vụ xung quanh.' } });
 }
 
@@ -239,6 +233,16 @@ ${cv.education.map((e) => `      <li class="timeline__entry">
     <dl class="skills">
 ${cv.skills.map((s) => `      ${bi('dt', s.group)}<dd>${s.items.map((i) => (typeof i === 'string' ? esc(i) : bi('span', i))).join(', ')}</dd>`).join('\n')}
     </dl>
+  </section>
+  <section class="section" id="story" aria-labelledby="h-story">
+    <div class="section__head">${bi('h2', { en: 'Story', vi: 'Câu chuyện' }, 'class="section__title" id="h-story"')}
+      ${bi('p', { en: 'A couple of small milestones along the way.', vi: 'Vài cột mốc nhỏ trên đường đi.' }, 'class="section__intro"')}</div>
+    <div class="story">
+${cv.story.map((s) => `      <div class="story-item">
+        ${bi('p', s.text)}
+        <a class="proof" href="${rel}${s.image.src}"><img src="${rel}${s.image.src}" width="${s.image.width}" height="${s.image.height}" loading="lazy" alt="${esc(en(s.image.alt))}"></a>
+      </div>`).join('\n')}
+    </div>
   </section>`;
   return page({ rel, path: 'experience', title: `Experience · ${en(cv.profile.name)}`, body,
     desc: { en: 'Experience of Ly Tong Minh: ML reliability research, AI and full-stack work at DeltaX Robotics, web development at InDMP.', vi: 'Kinh nghiệm của Lý Tông Minh: nghiên cứu độ tin cậy ML, AI và full-stack tại DeltaX Robotics, lập trình web tại InDMP.' } });

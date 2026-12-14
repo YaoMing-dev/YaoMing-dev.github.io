@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#main" data-vi="Bỏ qua tới nội dung">Skip to content</a>
-<div class="container">
+<div class="container container--wide">
   <nav class="nav" aria-label="Main">
     <a class="wordmark" href="./" aria-current="page">Ly Tong Minh</a>
     <div class="nav__right">
@@ -33,157 +33,105 @@
   </nav>
   <main id="main">
 
-  <header class="hero" id="top">
-    <div>
-      <h1 class="hero__title" data-vi="Tôi xây dựng hệ thống thị giác và ngôn ngữ.">I build vision and language systems.</h1>
-      <p class="hero__lede" data-vi="Kỹ sư AI và lập trình viên full-stack, từ mô hình đến giao diện người dùng.">AI engineer and full-stack developer, from the model to the screen people use.</p>
-      <div class="hero__actions">
-        <a class="btn" href="mailto:lyminh.engineer@gmail.com" data-vi="Gửi email">Email me</a>
-        <a class="btn btn--line btn--icon" href="https://github.com/YaoMing-dev" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
-        <a class="btn btn--line btn--icon" href="https://www.linkedin.com/in/minhly-aiengineer/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-        <a href="CV_LyTongMinh_ML.pdf">CV (PDF)</a>
+  <header class="intro" id="top">
+    <div class="intro__text">
+      <p class="intro__eyebrow"><b>Ly Tong Minh</b> <span data-vi="Kỹ sư AI, từng làm tại DeltaX Robotics">AI engineer, previously at DeltaX Robotics</span></p>
+      <h1 class="intro__title" data-vi="Tôi xây dựng hệ thống thị giác và ngôn ngữ.">I build vision and language systems.</h1>
+      <p class="intro__lede" data-vi="Tôi đưa mô hình ra khỏi notebook và nối vào thứ người dùng thật sự dùng. Ở DeltaX Robotics tôi làm thị giác máy tính và các ứng dụng full-stack đi kèm. Tự làm thì có công cụ đọc phiếu gửi hàng ghi vào Google Sheet và gửi email kèm link xác nhận, dịch vụ NER y khoa tiếng Việt nơi PhoBERT bỏ phiếu cùng từ điển và luật, và một website sự kiện đang chạy thật có trợ lý chat không bao giờ được báo giá. Hiện tôi nghiên cứu mô hình phân loại hạt điều giữ được độ chính xác đến đâu trên dữ liệu chưa từng thấy.">I take models out of the notebook and wire them into things people use. At DeltaX Robotics I shipped computer vision and the full-stack apps around it. On my own I built a shipping-label reader that fills a Google Sheet and emails a confirm link, a Vietnamese medical NER service where PhoBERT votes alongside a dictionary and rules, and a live event site whose chat assistant is never allowed to quote a price. Now I research how well cashew-grading models hold up on data they have not seen.</p>
+      <div class="intro__actions">
+        <a class="btn" href="projects/" data-vi="Xem dự án">See my work</a>
+        <a class="btn btn--line" href="#contact" data-vi="Liên hệ">Get in touch</a>
       </div>
+      <p class="intro__status"><span class="intro__open" data-vi="Sẵn sàng nhận việc AI và full-stack ngay">Available now for AI and full-stack roles</span><span aria-hidden="true"> · </span><span data-vi="Tốt nghiệp 08/2027">Graduating Aug 2027</span><span aria-hidden="true"> · </span><span data-vi="Sống tại TP. Hồ Chí Minh">Based in Ho Chi Minh City</span></p>
     </div>
-    <dl class="facts">
-      <dt data-vi="Sống tại">Based in</dt><dd data-vi="TP. Hồ Chí Minh, Việt Nam">Ho Chi Minh City, Vietnam</dd>
-      <dt data-vi="Đang học">Studying</dt><dd data-vi="Kỹ thuật Phần mềm, Đại học Văn Lang, tốt nghiệp 8/2027">Software Engineering, Van Lang University, graduating Aug 2027</dd>
-      <dt data-vi="Hiện tại">Currently</dt><dd data-vi="Nghiên cứu độ tin cậy của AI phân loại hạt điều, hướng tới tạp chí Q4">Research on reliable AI for cashew grading, toward a Q4 journal</dd>
-      <dt data-vi="Vị trí gần nhất">Last role</dt><dd data-vi="Kỹ sư AI tại DeltaX Robotics">AI Engineer at DeltaX Robotics</dd>
-    </dl>
+    <aside class="panel intro__panel" id="heroPanel" aria-label="Shipping label OCR request flow">
+      <div class="panel__head"><span class="panel__title" id="heroFlowTitle" data-name="Shipping label OCR"><b>Shipping label OCR</b> request flow</span><span class="panel__counter" id="heroCounter"></span></div>
+      <div class="panel__canvas" id="heroCanvas" tabindex="0"></div>
+      <ol class="log" id="heroLog" aria-label="Log"></ol>
+      <a class="panel__foot link-quiet" href="projects/?p=label-ocr" data-vi="Xem từng bước →">Step through it →</a>
+    </aside>
+    <script type="application/json" id="hero-flow-data">{"id":"hero-ocr-run","tab":{"en":"Read a label","vi":"Đọc một phiếu"},"title":{"en":"When a label photo comes in","vi":"Khi có một ảnh phiếu gửi hàng"},"source":"Letter_Model/src/pipeline.py, detect_regions.py, ocr_regions.py, extract_info.py, export.py, backend/*.go","nodes":[{"id":"img","kind":"input","label":{"en":"Label photo","vi":"Ảnh phiếu"},"sub":"HEIC · PNG · JPG","col":0,"row":0},{"id":"yolo","kind":"model","label":"YOLOv8n","sub":"7 regions · 0.4","col":1,"row":0},{"id":"ocr","kind":"model","label":"EasyOCR","sub":"vi+en · conf ≥ 0.5","col":2,"row":0},{"id":"gpt","kind":"external","label":"GPT-4o mini","sub":"16 fields · JSON","col":2,"row":1},{"id":"sheet","kind":"store","label":"Google Sheets","sub":"append_row","col":1,"row":1},{"id":"mail","kind":"external","label":"Gmail SMTP","sub":{"en":"confirm link","vi":"link xác nhận"},"col":2,"row":2},{"id":"go","kind":"service","label":{"en":"Go service","vi":"Dịch vụ Go"},"sub":"confirm-received","col":1,"row":2}],"edges":[{"id":"e1","from":"img","to":"yolo"},{"id":"e2","from":"yolo","to":"ocr","label":"crops"},{"id":"e3","from":"ocr","to":"gpt","label":"text"},{"id":"e4","from":"gpt","to":"sheet"},{"id":"e5","from":"gpt","to":"mail"},{"id":"e6","from":"mail","to":"go","label":"click"},{"id":"e7","from":"go","to":"sheet","label":"K:L"}],"steps":[{"nodes":["img"],"edges":[],"text":{"en":"The photo is loaded (HEIC included) and converted from RGB to BGR for OpenCV.","vi":"Ảnh được nạp (kể cả HEIC) và đổi từ RGB sang BGR cho OpenCV."},"log":[{"tag":"RUN","text":"python -m src.pipeline IMG_4725.PNG"},{"tag":"LOG","text":"[1/5] Preprocessing: IMG_4725.PNG"}]},{"nodes":["yolo"],"edges":["e1"],"text":{"en":"YOLOv8n finds the 7 label regions at 1024 px and keeps boxes above 0.4 confidence.","vi":"YOLOv8n tìm 7 vùng trên phiếu ở 1024 px, giữ các box có độ tin cậy trên 0.4."},"log":[{"tag":"LOG","text":"[2/5] Detecting regions (YOLO)..."},{"tag":"INFER","text":"yolov8n imgsz=1024 conf=0.4"}]},{"nodes":["ocr"],"edges":["e2"],"text":{"en":"EasyOCR reads the best box of each region in Vietnamese and English and drops lines under 0.5.","vi":"EasyOCR đọc box tốt nhất của mỗi vùng bằng tiếng Việt và tiếng Anh, bỏ dòng dưới 0.5."},"log":[{"tag":"LOG","text":"[3/5] OCR per region"},{"tag":"INFER","text":"easyocr ['vi','en'] gpu=False"}]},{"nodes":["gpt"],"edges":["e3"],"text":{"en":"GPT-4o mini fixes OCR mistakes and returns the 16 fields as JSON, at temperature 0. Missing fields come back as null.","vi":"GPT-4o mini sửa lỗi OCR và trả về 16 trường dạng JSON, temperature 0. Trường không tìm thấy trả null."},"log":[{"tag":"LOG","text":"[4/5] Extracting fields (GPT-4o mini)..."},{"tag":"EXT","text":"chat.completions gpt-4o-mini json_object"}]},{"nodes":["sheet","mail"],"edges":["e4","e5"],"text":{"en":"A row goes into the sheet with status Pending, and an email goes out with a confirm link.","vi":"Một dòng được thêm vào Sheet với trạng thái Pending, và email được gửi kèm link xác nhận."},"log":[{"tag":"LOG","text":"[5/5] Exporting to Google Sheets + Email..."},{"tag":"JOB","text":"worksheet.append_row"},{"tag":"SMTP","text":"starttls → send_message"}]},{"nodes":["go"],"edges":["e6","e7"],"text":{"en":"When the parcel arrives, the link hits the Go service, which finds the row by tracking number and sets K:L to Received and a timestamp.","vi":"Khi hàng tới, link gọi dịch vụ Go, tìm dòng theo mã vận đơn và cập nhật K:L thành Received kèm thời gian."},"log":[{"tag":"GET","text":"/api/confirm-received?id=138963567225","status":200},{"tag":"EXT","text":"values.update Sheet1!K:L Received"}]}]}</script>
   </header>
 
-  <section class="section" aria-labelledby="h-figures">
-    <div class="section__head"><h2 class="section__title" id="h-figures" data-vi="Con số">In numbers</h2>
-      <p class="section__intro" data-vi="Mỗi con số lấy từ chính repository của dự án.">Each number comes from the project's own repository.</p></div>
+  <section class="numbers" aria-label="In numbers">
     <dl class="figures">
-      <div><dt class="figure__label" data-vi="F1, ensemble NER y khoa tiếng Việt">F1, Vietnamese medical NER ensemble</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=medical-ner" style="text-decoration:none">0.85</a></dd></div>
-      <div><dt class="figure__label" data-vi="mAP@50, 7 vùng trên phiếu gửi hàng">mAP@50, 7 shipping-label regions</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=label-ocr" style="text-decoration:none">0.782</a></dd></div>
-      <div><dt class="figure__label" data-vi="test backend trên một website khách hàng đang chạy">backend tests on a live client site</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=mmt-event" style="text-decoration:none">44</a></dd></div>
+      <div><dt class="figure__label" data-vi="F1, ensemble NER y khoa tiếng Việt">F1, Vietnamese medical NER ensemble</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=medical-ner">0.85</a></dd></div>
+      <div><dt class="figure__label" data-vi="mAP@50, 7 vùng trên phiếu gửi hàng">mAP@50, 7 shipping-label regions</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=label-ocr">0.782</a></dd></div>
+      <div><dt class="figure__label" data-vi="test backend trên một website khách hàng đang chạy">backend tests on a live client site</dt><dd style="margin:0"><a class="figure__value" href="projects/?p=mmt-event">44</a></dd></div>
     </dl>
   </section>
 
   <section class="section" id="experience" aria-labelledby="h-exp">
-    <div class="section__head"><h2 class="section__title" id="h-exp" data-vi="Kinh nghiệm">Experience</h2>
-      <p class="section__intro"><a class="link-quiet" href="experience/" data-vi="Xem đầy đủ">Full experience</a></p></div>
-    <ol class="timeline">
-      <li class="timeline__entry timeline__entry--current">
-        <div class="timeline__when"><span class="mono" data-vi="2026 đến đầu 2027 (dự kiến)">2026 to early 2027 (expected)</span><span data-vi="Nghiên cứu">Research</span></div>
-        <div><h3 class="timeline__org" data-vi="Đại học Văn Lang">Van Lang University</h3><p class="timeline__role" data-vi="Nghiên cứu viên, bài báo tạp chí Q4 đang thực hiện">Researcher, Q4 journal paper in progress</p></div>
-      </li>
-      <li class="timeline__entry">
-        <div class="timeline__when"><span class="mono" data-vi="12/2025 đến 4/2026">Dec 2025 to Apr 2026</span><span data-vi="Toàn thời gian">Full-time</span></div>
-        <div><h3 class="timeline__org">DeltaX Robotics</h3><p class="timeline__role" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</p></div>
-      </li>
-      <li class="timeline__entry">
-        <div class="timeline__when"><span class="mono" data-vi="10/2022 đến 2/2023">Oct 2022 to Feb 2023</span><span data-vi="Thực tập">Internship</span></div>
-        <div><h3 class="timeline__org" data-vi="Công ty TNHH Thương mại InDMP">InDMP Trading Co., Ltd.</h3><p class="timeline__role" data-vi="Thực tập sinh Lập trình Web">Web Developer Intern</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="h-work">
-    <div class="section__head"><h2 class="section__title" id="h-work" data-vi="Dự án tiêu biểu">Selected work</h2>
-      <p class="section__intro" data-vi="Phần lớn là đưa mô hình ra khỏi notebook và nối vào thứ người dùng thật sự dùng. Mỗi dự án có trang xem từng bước nó chạy.">Most of these take a model out of the notebook and wire it into something people use. Each one links to a step-by-step view of how it runs.</p></div>
-    <ol class="work">
-      <li class="work__item">
-        <div class="work__meta" data-vi="NLP tiếng Việt">Vietnamese NLP</div>
-        <div class="work__body">
-          <h3 class="work__title"><a href="projects/?p=medical-ner" data-vi="Nhận dạng thực thể y khoa tiếng Việt">Vietnamese Medical NER</a></h3>
-          <p data-vi="Tìm bệnh, thuốc, triệu chứng, phương pháp điều trị, bộ phận cơ thể và xét nghiệm trong văn bản tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật.">Finds diseases, drugs, symptoms, treatments, body parts and tests in Vietnamese text, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.</p>
-          <p class="stack"><span>PhoBERT</span><span>FastAPI</span><span>PostgreSQL</span><span>Alembic</span><span>React</span><span>Docker</span><span>Nginx</span></p>
-          <div class="work__links"><a href="projects/?p=medical-ner" data-vi="Cách nó chạy">How it works</a><a href="https://github.com/nguyenthien079/KLTN_New" data-vi="Mã nguồn">Code</a></div>
-        </div>
-        <div class="work__figure"><span class="figure__value">0.85</span><span class="figure__label" data-vi="F1 trên tập văn bản y khoa">F1 on a medical corpus</span></div>
-      </li>
-      <li class="work__item">
-        <div class="work__meta" data-vi="Thị giác máy tính">Computer vision</div>
-        <div class="work__body">
-          <h3 class="work__title"><a href="projects/?p=label-ocr" data-vi="OCR phiếu gửi hàng">Shipping label OCR</a></h3>
-          <p data-vi="Đọc ảnh phiếu gửi hàng tiếng Việt, trả về 16 trường dữ liệu có cấu trúc, ghi vào Google Sheets và gửi email có link xác nhận đã nhận hàng.">Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets and emails a link that marks the parcel received.</p>
-          <p class="stack"><span>YOLOv8n</span><span>EasyOCR</span><span>GPT-4o mini</span><span>Python</span><span>Go</span><span>Google Sheets API</span><span>pytest</span></p>
-          <div class="work__links"><a href="projects/?p=label-ocr" data-vi="Cách nó chạy">How it works</a><a href="https://github.com/YaoMing-dev/Letter_Model" data-vi="Mã nguồn">Code</a></div>
-        </div>
-        <div class="work__figure"><span class="figure__value">0.782</span><span class="figure__label" data-vi="mAP@50 trên 7 vùng nhãn">mAP@50 across 7 label regions</span><span class="figure__note" data-vi="tập validation 8 ảnh">8-image validation set</span></div>
-      </li>
-      <li class="work__item">
-        <div class="work__meta" data-vi="Thị giác máy tính">Computer vision</div>
-        <div class="work__body">
-          <h3 class="work__title"><a href="projects/?p=cashew" data-vi="Phân loại hạt điều">Cashew nut grading</a></h3>
-          <p data-vi="YOLOv8s tìm từng hạt trong khung hình, ResNet-50 phân loại từng hạt đã cắt vào 6 lớp, để phát hiện và phân loại chi tiết đều dùng kiến trúc phù hợp.">YOLOv8s finds each nut in the frame and ResNet-50 grades the crop into 6 classes, so detection and fine-grained classification each get the architecture suited to them.</p>
-          <p class="stack"><span>YOLOv8s</span><span>ResNet-50</span><span>PyTorch</span><span>TorchScript</span></p>
-          <div class="work__links"><a href="projects/?p=cashew" data-vi="Cách nó chạy">How it works</a><a href="https://github.com/YaoMing-dev/Cashew_Model" data-vi="Mã nguồn">Code</a></div>
-        </div>
-        <div class="work__figure"></div>
-      </li>
-      <li class="work__item">
-        <div class="work__meta" data-vi="Công cụ desktop">Desktop tool</div>
-        <div class="work__body">
-          <h3 class="work__title"><a href="projects/?p=gemini-flow-studio">Gemini Flow Studio</a></h3>
-          <p data-vi="Gemini viết và tự kiểm tra kịch bản video ngắn, người dùng render từng cảnh trên Google Flow, Gemini chấm từng clip và ffmpeg ghép video hoàn chỉnh. GitHub Actions tự build, chạy thử và phát hành app Windows sau mỗi lần push.">Gemini writes and self-checks a short-video script, a person renders each scene on Google Flow, Gemini scores every clip, and ffmpeg stitches the final video. GitHub Actions builds, smoke-tests and releases the Windows app on every push.</p>
-          <p class="stack"><span>Python</span><span>FastAPI</span><span>Gemini API</span><span>ffmpeg</span><span>PyInstaller</span><span>GitHub Actions</span></p>
-          <div class="work__links"><a href="projects/?p=gemini-flow-studio" data-vi="Cách nó chạy">How it works</a><a href="https://github.com/YaoMing-dev/Generated_Video_AI" data-vi="Mã nguồn">Code</a><a href="https://github.com/YaoMing-dev/Generated_Video_AI/releases/latest" data-vi="Tải cho Windows">Download for Windows</a></div>
-        </div>
-        <div class="work__figure"></div>
-      </li>
-      <li class="work__item">
-        <div class="work__meta" data-vi="Dự án khách hàng">Client project</div>
-        <div class="work__body">
-          <h3 class="work__title"><a href="projects/?p=mmt-event">MMT Event & Wedding</a></h3>
-          <p data-vi="Website cho một nhà thầu sự kiện và tiệc cưới ở miền Tây, đang chạy thật trên tên miền riêng. Backend Spring Boot nhận yêu cầu báo giá, gửi email cho chủ, chạy trợ lý chat Gemini và giới hạn tần suất truy cập.">Website for an event and wedding contractor in the Mekong Delta, live on its own domain. A Spring Boot backend takes quote requests, emails the owner, runs a Gemini chat assistant and rate-limits traffic.</p>
-          <p class="stack"><span>Spring Boot</span><span>PostgreSQL</span><span>React</span><span>Docker</span><span>Render</span><span>Gemini API</span></p>
-          <div class="work__links"><a href="projects/?p=mmt-event" data-vi="Cách nó chạy">How it works</a><a href="https://minhminhthuy.io.vn" data-vi="Xem trang thật">Live site</a><a href="https://github.com/YaoMing-dev/EventMMT" data-vi="Mã nguồn">Code</a></div>
-        </div>
-        <div class="work__figure"></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section" aria-labelledby="h-more">
-    <div class="section__head"><h2 class="section__title" id="h-more" data-vi="Dự án khác">Also built</h2>
-      <p class="section__intro"><a class="link-quiet" href="projects/" data-vi="Xem cách từng dự án chạy">See how each one works</a></p></div>
-    <ul class="more">
-      <li><a href="projects/?p=label-ocr-local" data-vi="OCR phiếu gửi hàng, bản web chạy local">Shipping label OCR, local web app</a><span data-vi="Phiên bản thứ hai chạy hoàn toàn local: YOLOv8 tìm vùng người gửi, người nhận và mã vạch, OCR local đọc chữ, luật tách trường và đánh dấu kết quả cần duyệt trong ứng dụng Spring Boot và React.">A second, fully local version: YOLOv8 finds sender, receiver and barcode, local OCR reads them, rules parse the fields and flag uncertain results for review in a Spring Boot and React app.</span></li>
-      <li><a href="projects/?p=aireadcv">AIreadCV</a><span data-vi="Phân tích CV PDF tiếng Anh và tiếng Việt hoàn toàn offline, nhận diện ngành (15) và cấp bậc (5), chấm điểm từ 0 đến 100 bằng bộ luật kèm điểm tham khảo RandomForest.">Parses English and Vietnamese PDF resumes offline, detects industry (15) and seniority (5), and scores each candidate from 0 to 100 with a rule-based rubric and a RandomForest reference score.</span></li>
-      <li><a href="projects/?p=countai">CountAI</a><span data-vi="Đếm người và ghế bằng tổ hợp mô hình YOLOv8, tăng cường lúc suy luận và chia ô cho vật thể nhỏ.">Counts people and chairs with a YOLOv8 ensemble, test-time augmentation and tiled inference for small objects.</span></li>
-      <li><a href="projects/?p=karaa">Karaa</a><span data-vi="Công cụ tạo CV có đăng nhập OAuth, xem trước trực tiếp, kéo thả mục và xuất PDF/DOCX.">Resume builder with OAuth login, live preview, drag-and-drop sections and PDF/DOCX export.</span></li>
-      <li><a href="projects/?p=projectlung">ProjectLung</a><span data-vi="Hệ thống nhiều service trên Docker Compose: MongoDB replica set tách đọc/ghi, Redis, JWT và phân quyền theo vai trò, dịch vụ AI bảo vệ bằng API key và dịch vụ xử lý ảnh C++.">Multi-service Docker Compose stack: MongoDB replica set with read/write splitting, Redis, JWT and role-based access, an API-key-protected AI service and a C++ image service.</span></li>
-      <li><a href="projects/?p=eduaion">EduAIon</a><span data-vi="Nền tảng học tiếng Anh với flashcard và quiz; dịch vụ Mistral-7B chạy local chấm bài viết kiểu IELTS và lưu điểm band.">English learning platform with flashcards and quizzes; a local Mistral-7B service grades IELTS-style writing and stores the band score.</span></li>
-      <li><a href="projects/?p=tradeup">TradeUp</a><span data-vi="Chợ đồ cũ trên Android có chat thời gian thực, backend Spring Boot.">Secondhand marketplace for Android with real-time chat, on Spring Boot.</span></li>
-      <li><a href="projects/?p=kickzone">KickZone</a><span data-vi="Shop giày WooCommerce dựng lại bằng một lệnh Docker Compose, kèm script tự cấu hình.">WooCommerce sneaker shop that rebuilds itself with one Docker Compose command.</span></li>
+    <div class="section__bar"><h2 class="section__title" id="h-exp" data-vi="Nơi tôi đã làm">Where I've worked</h2>
+      <a class="link-quiet" href="experience/" data-vi="Xem đầy đủ →">Full experience →</a></div>
+    <ul class="jobs">
+      <li><span class="jobs__role" data-vi="Nghiên cứu viên, bài báo tạp chí đang thực hiện">Researcher, journal paper in progress</span><span class="jobs__org" data-vi="Đại học Văn Lang">Van Lang University</span><span class="jobs__when" data-vi="2026 đến đầu 2027 (dự kiến)">2026 to early 2027 (expected)</span></li>
+      <li><span class="jobs__role" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</span><span class="jobs__org">DeltaX Robotics</span><span class="jobs__when" data-vi="12/2025 đến 4/2026">Dec 2025 to Apr 2026</span></li>
+      <li><span class="jobs__role" data-vi="Thực tập sinh Lập trình Web">Web Developer Intern</span><span class="jobs__org" data-vi="Công ty TNHH Thương mại InDMP">InDMP Trading Co., Ltd.</span><span class="jobs__when" data-vi="10/2022 đến 2/2023">Oct 2022 to Feb 2023</span></li>
     </ul>
   </section>
 
-  <section class="section" id="story" aria-labelledby="h-story">
-    <div class="section__head"><h2 class="section__title" id="h-story" data-vi="Câu chuyện">Story</h2>
-      <p class="section__intro" data-vi="Vài cột mốc nhỏ trên đường đi.">A couple of small milestones along the way.</p></div>
-    <div class="story">
-      <div class="story-item">
-        <p data-vi="Vượt qua vòng hồ sơ của &lt;b&gt;Chương trình Đào tạo Nhân tài AI Thực chiến (Khóa VI)&lt;/b&gt; do Vingroup và VinUniversity tổ chức, và được mời thi vòng Đánh giá năng lực đầu vào.">Passed the application round of the <b>Vingroup × VinUniversity AI Talent Training Program (Cohort VI)</b> and was invited to the entrance assessment.</p>
-        <a class="proof" href="images/vingroup-ai-talent-full.jpg"><img src="images/vingroup-ai-talent-full.jpg" width="1414" height="936" loading="lazy" alt="Round 1 result email from the Vingroup and VinUniversity AI Talent Training Program"></a>
-      </div>
-      <div class="story-item">
-        <p data-vi="Ứng tuyển vị trí &lt;b&gt;Junior Ubuntu Software Engineer&lt;/b&gt; tại Canonical và được mời vào vòng phỏng vấn.">Applied for <b>Junior Ubuntu Software Engineer</b> at Canonical and was invited into the interview process.</p>
-        <a class="proof" href="images/canonical-interview-story.jpg"><img src="images/canonical-interview-story.jpg" width="2000" height="708" loading="lazy" alt="Canonical careers page showing the application for Junior Ubuntu Software Engineer"></a>
-      </div>
-    </div>
+  <section class="section" id="work" aria-labelledby="h-work">
+    <div class="section__bar"><h2 class="section__title" id="h-work" data-vi="Dự án tiêu biểu">Selected work</h2>
+      <a class="link-quiet" href="projects/" data-vi="Tất cả 13 dự án →">All 13 projects →</a></div>
+    <ol class="rows">
+      <li class="row">
+        <div class="row__main">
+          <h3 class="row__title"><a href="projects/?p=medical-ner" data-vi="Nhận dạng thực thể y khoa tiếng Việt">Vietnamese Medical NER</a> <span class="row__status" data-vi="Hoàn thành">Completed</span></h3>
+          <p class="row__summary" data-vi="Tìm bệnh, thuốc, triệu chứng, phương pháp điều trị, bộ phận cơ thể và xét nghiệm trong văn bản tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật.">Finds diseases, drugs, symptoms, treatments, body parts and tests in Vietnamese text, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.</p>
+          <p class="stack"><span>PhoBERT</span><span>FastAPI</span><span>PostgreSQL</span><span>Alembic</span><span>React</span><span>Docker</span><span>Nginx</span></p>
+        </div>
+        <div class="row__figure"><span class="figure__value">0.85</span><span class="figure__label" data-vi="F1 trên tập văn bản y khoa">F1 on a medical corpus</span></div>
+        <span class="row__go" aria-hidden="true">→</span>
+      </li>
+      <li class="row">
+        <div class="row__main">
+          <h3 class="row__title"><a href="projects/?p=label-ocr" data-vi="OCR phiếu gửi hàng">Shipping label OCR</a> <span class="row__status" data-vi="Hoàn thành">Completed</span></h3>
+          <p class="row__summary" data-vi="Đọc ảnh phiếu gửi hàng tiếng Việt, trả về 16 trường dữ liệu có cấu trúc, ghi vào Google Sheets và gửi email có link xác nhận đã nhận hàng.">Reads a photo of a Vietnamese shipping label and returns 16 structured fields, then logs them to Google Sheets and emails a link that marks the parcel received.</p>
+          <p class="stack"><span>YOLOv8n</span><span>EasyOCR</span><span>GPT-4o mini</span><span>Python</span><span>Go</span><span>Google Sheets API</span><span>pytest</span></p>
+        </div>
+        <div class="row__figure"><span class="figure__value">0.782</span><span class="figure__label" data-vi="mAP@50 trên 7 vùng nhãn">mAP@50 across 7 label regions</span></div>
+        <span class="row__go" aria-hidden="true">→</span>
+      </li>
+      <li class="row">
+        <div class="row__main">
+          <h3 class="row__title"><a href="projects/?p=mmt-event">MMT Event & Wedding</a> <span class="row__status" data-vi="Đang chạy">Live</span></h3>
+          <p class="row__summary" data-vi="Website cho một nhà thầu sự kiện và tiệc cưới ở miền Tây, đang chạy thật trên tên miền riêng. Backend Spring Boot nhận yêu cầu báo giá, gửi email cho chủ, chạy trợ lý chat Gemini và giới hạn tần suất truy cập.">Website for an event and wedding contractor in the Mekong Delta, live on its own domain. A Spring Boot backend takes quote requests, emails the owner, runs a Gemini chat assistant and rate-limits traffic.</p>
+          <p class="stack"><span>Spring Boot</span><span>PostgreSQL</span><span>React</span><span>Docker</span><span>Render</span><span>Gemini API</span></p>
+        </div>
+        <div class="row__figure"></div>
+        <span class="row__go" aria-hidden="true">→</span>
+      </li>
+    </ol>
   </section>
   </main>
 </div>
 <footer class="footer" id="contact">
-  <div class="container">
-    <p class="footer__close" data-vi="Đang tìm vị trí AI hoặc full-stack. Liên hệ tôi qua &lt;a href=&quot;mailto:lyminh.engineer@gmail.com&quot;&gt;lyminh.engineer@gmail.com&lt;/a&gt;.">Looking for AI or full-stack roles. Write to me at <a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a>.</p>
+  <div class="container container--wide">
+    <section class="hire" aria-labelledby="h-hire">
+      <div>
+        <h2 class="hire__title" id="h-hire" data-vi="Bạn đang tuyển kỹ sư AI?">Hiring an AI engineer?</h2>
+        <p class="hire__text" data-vi="Tôi có thể bắt đầu ngay và tốt nghiệp tháng 08/2027. Tôi tìm đội ngũ đưa mô hình đến người dùng thật, ở thị giác máy tính, NLP tiếng Việt hoặc các dịch vụ xung quanh.">I am available now and graduate in August 2027. I am looking for teams that ship models to real users, in computer vision, Vietnamese NLP or the services around them.</p>
+      </div>
+      <div class="hire__actions">
+        <a class="btn" href="mailto:lyminh.engineer@gmail.com" data-vi="Gửi email">Send an email</a>
+        <a class="btn btn--line" href="CV_LyTongMinh_ML.pdf" data-vi="Xem CV">View CV</a>
+      </div>
+    </section>
     <div class="footer__colophon">
+      <span>© 2026 Ly Tong Minh</span>
       <ul class="nav__links">
+        <li><a href="mailto:lyminh.engineer@gmail.com">lyminh.engineer@gmail.com</a></li>
         <li><a href="https://github.com/YaoMing-dev">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/minhly-aiengineer/">LinkedIn</a></li>
         <li><a href="CV_LyTongMinh_ML.pdf" data-vi="CV (ML / AI)">CV (ML / AI)</a></li>
         <li><a href="CV_LyTongMinh_SWE.pdf" data-vi="CV (Software Engineer)">CV (Software Engineer)</a></li>
       </ul>
-      <span>Ly Tong Minh, 2026</span>
     </div>
   </div>
 </footer>
 <script src="assets/site.js"></script>
-
+<script src="assets/pipeline-flow.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

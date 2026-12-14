@@ -118,8 +118,8 @@
       svg = draw(flow, lang, narrow.matches);
       o.svgHost.appendChild(svg);
       o.svgHost.setAttribute('aria-label', t(flow.title, lang) + ', ' + u.diagram);
-      o.steps.innerHTML = '';
-      flow.steps.forEach(function (st, i) {
+      if (o.steps) o.steps.innerHTML = '';
+      if (o.steps) flow.steps.forEach(function (st, i) {
         var li = h('li');
         var b = h('button', { type: 'button' }, t(st.text, lang));
         b.addEventListener('click', function () { driven = true; stop(); go(i, true); });
@@ -171,16 +171,22 @@
         g.classList.toggle('is-done', !!doneE[id]);
       });
       addDots(st.edges || []);
-      Array.prototype.forEach.call(o.steps.children, function (li, k) {
+      if (o.steps) Array.prototype.forEach.call(o.steps.children, function (li, k) {
         li.classList.toggle('is-done', k < cur);
         if (k === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
         var bar = li.querySelector('.steps__bar');
         if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
       });
-      o.steps.classList.toggle('is-playing', playing);
+      if (o.steps) o.steps.classList.toggle('is-playing', playing);
       o.log.innerHTML = '';
+      var lines = [];
       flow.steps.forEach(function (p, k) {
-        (p.log || []).forEach(function (line) {
+        (p.log || []).forEach(function (line) { if (!o.logTail || k <= cur) lines.push([k, line]); });
+      });
+      if (o.logTail) lines = lines.slice(-o.logTail);
+      lines.forEach(function (pair) {
+        var k = pair[0];
+        [pair[1]].forEach(function (line) {
           var cls = k === cur ? 'is-new' : (k > cur ? 'is-future' : '');
           var li = h('li', { class: cls || null });
           var stt = line.status == null ? '' : String(line.status);
@@ -196,12 +202,12 @@
     function play() {
       if (playing) return;
       playing = true; paintPlay();
-      o.steps.classList.add('is-playing');
+      if (o.steps) o.steps.classList.add('is-playing');
       timer = setInterval(function () { go(cur + 1, false); }, stepMs());
     }
     function stop() {
       playing = false; clearInterval(timer); paintPlay();
-      o.steps.classList.remove('is-playing');
+      if (o.steps) o.steps.classList.remove('is-playing');
     }
     if (o.play) o.play.onclick = function () { driven = true; playing ? stop() : play(); };
     if (o.prev) o.prev.onclick = function () { driven = true; stop(); go(cur - 1, true); };
