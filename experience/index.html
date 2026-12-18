@@ -41,17 +41,16 @@
     <h2 class="visually-hidden" id="h-roles">Roles</h2>
     <ol class="timeline">
       <li class="timeline__entry timeline__entry--current">
-        <div class="timeline__when"><span class="mono" data-vi="2026 đến đầu 2027 (dự kiến)">2026 to early 2027 (expected)</span><span data-vi="Nghiên cứu">Research</span><br><span data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span></div>
+        <div class="timeline__when"><span class="mono" data-vi="2026 đến nay">2026 to present</span><span data-vi="Nghiên cứu">Research</span><br><span data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span></div>
         <div>
           <h3 class="timeline__org" data-vi="Đại học Văn Lang">Van Lang University</h3>
-          <p class="timeline__role" data-vi="Nghiên cứu viên, bài báo tạp chí đang thực hiện">Researcher, journal paper in progress</p>
+          <p class="timeline__role" data-vi="Nghiên cứu viên, bài báo tạp chí đang chuẩn bị">Researcher, journal paper in preparation</p>
           <p class="timeline__role" style="font-style:italic" data-vi="Nâng cao độ tin cậy của hệ thống học sâu hai giai đoạn trong phân loại chất lượng nhân hạt điều công nghiệp bằng phương pháp cải thiện dữ liệu">Improving the Reliability of Two-Stage Deep Learning for Industrial Cashew Kernel Grading: A Data-Centric Approach</p>
           <ul>
-            <li data-vi="Nghiên cứu vì sao pipeline hai giai đoạn YOLO và CNN huấn luyện trên dữ liệu doanh nghiệp suy giảm trên ảnh ngoài miền từ các phiên chụp mới, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn.">Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.</li>
-            <li data-vi="Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash, chia lại theo ảnh gốc và phiên chụp thay vì theo từng ảnh cắt.">Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.</li>
-            <li data-vi="Làm việc theo quy trình tái lập được: ba seed cố định, chọn checkpoint chỉ theo Macro-F1 trên tập validation, mỗi lần chạy đều ghi lại cấu hình, chỉ số và dự đoán.">Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.</li>
-            <li data-vi="So sánh YOLO11s, ResNet-50 và EfficientNet bằng precision, recall và Macro-F1, tách lỗi end-to-end thành bỏ sót, phát hiện sai và phân loại sai.">Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.</li>
-            <li data-vi="Viết unit test kiểm tra tiền xử lý nhất quán giữa huấn luyện và suy luận (thứ tự RGB/BGR, quy tắc cắt và resize).">Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).</li>
+            <li data-vi="Chỉ ra nút thắt ngoài miền nằm ở bộ phân loại, không phải bộ phát hiện: YOLO11s giữ recall 0.97 trên ảnh doanh nghiệp, còn ResNet-50 huấn luyện trên dữ liệu nội bộ giảm từ 0.96 xuống 0.45 Macro-F1.">Showed the out-of-domain bottleneck is the classifier, not the detector: YOLO11s keeps 0.97 recall on enterprise images, while a ResNet-50 trained on in-house data drops from 0.96 to 0.45 Macro-F1.</li>
+            <li data-vi="Chỉ thêm 10% kho dữ liệu doanh nghiệp đã nâng Macro-F1 ngoài miền từ 0.45 lên 0.87 (0.95 với toàn bộ kho) mà không giảm trong miền (sơ bộ, một seed).">Adding only 10% of the enterprise data pool raised out-of-domain Macro-F1 from 0.45 to 0.87 (0.95 with the full pool) with no in-domain loss (preliminary, single seed).</li>
+            <li data-vi="Xây cách chia dữ liệu chống rò rỉ (gộp ảnh gần trùng bằng dHash, chia theo phiên chụp, khóa tập test bằng SHA-256) và bộ kiểm tra toàn vẹn tự động (32 đạt, 0 lỗi).">Built a leakage-safe split (near-duplicates merged by dHash, split by capture session, test set locked by SHA-256) and an automated integrity check (32 pass, 0 fail).</li>
+            <li data-vi="Quy trình tái lập được: 3 seed, chọn checkpoint chỉ theo validation, khoảng tin cậy cluster-bootstrap; unit test cho tiền xử lý (RGB/BGR, cắt, resize).">Reproducible protocol: 3 seeds, validation-only checkpoint selection, cluster-bootstrap CIs; unit-tested preprocessing (RGB/BGR, crop, resize).</li>
           </ul>
         </div>
       </li>
@@ -62,10 +61,10 @@
           <p class="timeline__role" data-vi="Kỹ sư AI (Thị giác máy tính) và Lập trình viên Full-Stack">AI Engineer (Computer Vision) and Full-Stack Developer</p>
           
           <ul>
-            <li data-vi="Xây dựng và tối ưu pipeline suy luận thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất.">Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.</li>
-            <li data-vi="Viết dịch vụ backend bằng Go với PostgreSQL cho luồng xử lý dữ liệu và nghiệp vụ của hệ thống.">Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.</li>
-            <li data-vi="Phát triển giao diện React và TypeScript để giám sát và vận hành hệ thống.">Developed React and TypeScript interfaces to monitor and operate the system.</li>
-            <li data-vi="Làm việc trong nhóm Agile/Scrum, kết nối mảng AI và mảng full-stack của sản phẩm.">Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.</li>
+            <li data-vi="Xây pipeline hai giai đoạn YOLOv8s + ResNet-50 (PyTorch) phân loại nhân hạt điều thành 6 lớp chất lượng, đạt 92.3% đúng end-to-end trong miền; mức suy giảm ngoài miền của nó trở thành đề tài nghiên cứu của tôi.">Built a two-stage YOLOv8s + ResNet-50 (PyTorch) pipeline that grades cashew kernels into 6 quality classes, reaching a 92.3% end-to-end correct rate in-domain; its out-of-domain drop became my research topic.</li>
+            <li data-vi="So sánh ResNet-50 với EfficientNet-B3; chọn ResNet-50 vì độ trễ thấp hơn 2 lần (21.7 so với 42.9 ms mỗi ảnh cắt) với độ chính xác tương đương.">Benchmarked ResNet-50 vs EfficientNet-B3; chose ResNet-50 for 2× lower latency (21.7 vs 42.9 ms per crop) at similar accuracy.</li>
+            <li data-vi="Xây REST API bằng Go (Echo, PostgreSQL, Flyway migration, MinIO) cho nền tảng gán nhãn ảnh nội bộ: đăng nhập JWT và mã QR cho người gán nhãn, CRUD dataset, quản lý batch và task.">Built Go REST APIs (Echo, PostgreSQL, Flyway migrations, MinIO) for an internal image-labeling platform: JWT and QR-code login for labelers, dataset CRUD, batch and task management.</li>
+            <li data-vi="Xây các màn hình React/TypeScript tương ứng (đăng nhập và QR, quản lý batch, trang admin), viết unit test cho UI và thiết lập GitHub Actions kiểm tra PR.">Built the matching React/TypeScript screens (login and QR flows, batch management, admin views), added UI unit tests and set up GitHub Actions PR checks.</li>
           </ul>
         </div>
       </li>

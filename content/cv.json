@@ -1,7 +1,7 @@
 {
   "$comment": "Single source for the website and the CV PDF. Text fields are {en, vi}. Items or bullets with a 'tracks' array only appear in that track's CV (swe, ml); without 'tracks' they appear everywhere. Figures carry a 'source' pointing at the repo file they come from.",
   "meta": {
-    "updated": "2026-12-14",
+    "updated": "2026-12-19",
     "tracks": [
       "swe",
       "ml"
@@ -130,10 +130,10 @@
   },
   "highlights": [
     {
-      "value": "0.85",
+      "value": "28.6K",
       "label": {
-        "en": "F1, Vietnamese medical NER ensemble",
-        "vi": "F1, ensemble NER y khoa tiếng Việt"
+        "en": "sentences, Vietnamese medical NER corpus",
+        "vi": "câu, kho dữ liệu NER y khoa tiếng Việt"
       },
       "project": "medical-ner"
     },
@@ -163,8 +163,8 @@
         "vi": "Đại học Văn Lang"
       },
       "role": {
-        "en": "Researcher, journal paper in progress",
-        "vi": "Nghiên cứu viên, bài báo tạp chí đang thực hiện"
+        "en": "Researcher, journal paper in preparation",
+        "vi": "Nghiên cứu viên, bài báo tạp chí đang chuẩn bị"
       },
       "type": {
         "en": "Research",
@@ -177,8 +177,8 @@
       "start": "2026",
       "end": null,
       "period": {
-        "en": "2026 to early 2027 (expected)",
-        "vi": "2026 đến đầu 2027 (dự kiến)"
+        "en": "2026 to present",
+        "vi": "2026 đến nay"
       },
       "location": {
         "en": "Ho Chi Minh City",
@@ -186,33 +186,23 @@
       },
       "bullets": [
         {
-          "en": "Investigating why a two-stage YOLO and CNN pipeline trained on industry data degrades on out-of-domain images from new capture sessions, and whether data-centric fixes improve generalization.",
-          "vi": "Nghiên cứu vì sao pipeline hai giai đoạn YOLO và CNN huấn luyện trên dữ liệu doanh nghiệp suy giảm trên ảnh ngoài miền từ các phiên chụp mới, và liệu cải thiện dữ liệu có giúp mô hình tổng quát hóa tốt hơn."
+          "en": "Showed the out-of-domain bottleneck is the classifier, not the detector: YOLO11s keeps 0.97 recall on enterprise images, while a ResNet-50 trained on in-house data drops from 0.96 to 0.45 Macro-F1.",
+          "vi": "Chỉ ra nút thắt ngoài miền nằm ở bộ phân loại, không phải bộ phát hiện: YOLO11s giữ recall 0.97 trên ảnh doanh nghiệp, còn ResNet-50 huấn luyện trên dữ liệu nội bộ giảm từ 0.96 xuống 0.45 Macro-F1."
         },
         {
-          "en": "Following a data-audit plan to detect train-test leakage with SHA-256 and perceptual hashing, re-splitting by parent image and capture session instead of by individual crop.",
-          "vi": "Kiểm toán dữ liệu để phát hiện rò rỉ train-test bằng SHA-256 và perceptual hash, chia lại theo ảnh gốc và phiên chụp thay vì theo từng ảnh cắt.",
+          "en": "Adding only 10% of the enterprise data pool raised out-of-domain Macro-F1 from 0.45 to 0.87 (0.95 with the full pool) with no in-domain loss (preliminary, single seed).",
+          "vi": "Chỉ thêm 10% kho dữ liệu doanh nghiệp đã nâng Macro-F1 ngoài miền từ 0.45 lên 0.87 (0.95 với toàn bộ kho) mà không giảm trong miền (sơ bộ, một seed)."
+        },
+        {
+          "en": "Built a leakage-safe split (near-duplicates merged by dHash, split by capture session, test set locked by SHA-256) and an automated integrity check (32 pass, 0 fail).",
+          "vi": "Xây cách chia dữ liệu chống rò rỉ (gộp ảnh gần trùng bằng dHash, chia theo phiên chụp, khóa tập test bằng SHA-256) và bộ kiểm tra toàn vẹn tự động (32 đạt, 0 lỗi)."
+        },
+        {
+          "en": "Reproducible protocol: 3 seeds, validation-only checkpoint selection, cluster-bootstrap CIs; unit-tested preprocessing (RGB/BGR, crop, resize).",
+          "vi": "Quy trình tái lập được: 3 seed, chọn checkpoint chỉ theo validation, khoảng tin cậy cluster-bootstrap; unit test cho tiền xử lý (RGB/BGR, cắt, resize).",
           "tracks": [
             "ml"
           ]
-        },
-        {
-          "en": "Working under a reproducible protocol: three fixed seeds, checkpoints selected only on validation Macro-F1, and every run logging its config, metrics and predictions.",
-          "vi": "Làm việc theo quy trình tái lập được: ba seed cố định, chọn checkpoint chỉ theo Macro-F1 trên tập validation, mỗi lần chạy đều ghi lại cấu hình, chỉ số và dự đoán.",
-          "tracks": [
-            "ml"
-          ]
-        },
-        {
-          "en": "Comparing YOLO11s, ResNet-50 and EfficientNet with precision, recall and Macro-F1, and splitting end-to-end errors into misses, false detections and misclassifications.",
-          "vi": "So sánh YOLO11s, ResNet-50 và EfficientNet bằng precision, recall và Macro-F1, tách lỗi end-to-end thành bỏ sót, phát hiện sai và phân loại sai.",
-          "tracks": [
-            "ml"
-          ]
-        },
-        {
-          "en": "Unit-testing preprocessing consistency between training and inference (RGB/BGR order, crop and resize rules).",
-          "vi": "Viết unit test kiểm tra tiền xử lý nhất quán giữa huấn luyện và suy luận (thứ tự RGB/BGR, quy tắc cắt và resize)."
         }
       ]
     },
@@ -249,20 +239,23 @@
       },
       "bullets": [
         {
-          "en": "Built and optimized real-time computer vision inference pipelines with PyTorch and ResNet-50 for production robotics workflows.",
-          "vi": "Xây dựng và tối ưu pipeline suy luận thị giác máy tính thời gian thực với PyTorch và ResNet-50 cho robot trong sản xuất."
+          "en": "Built a two-stage YOLOv8s + ResNet-50 (PyTorch) pipeline that grades cashew kernels into 6 quality classes, reaching a 92.3% end-to-end correct rate in-domain; its out-of-domain drop became my research topic.",
+          "vi": "Xây pipeline hai giai đoạn YOLOv8s + ResNet-50 (PyTorch) phân loại nhân hạt điều thành 6 lớp chất lượng, đạt 92.3% đúng end-to-end trong miền; mức suy giảm ngoài miền của nó trở thành đề tài nghiên cứu của tôi."
         },
         {
-          "en": "Engineered backend services in Go with PostgreSQL for the system's data processing and application workflows.",
-          "vi": "Viết dịch vụ backend bằng Go với PostgreSQL cho luồng xử lý dữ liệu và nghiệp vụ của hệ thống."
+          "en": "Benchmarked ResNet-50 vs EfficientNet-B3; chose ResNet-50 for 2× lower latency (21.7 vs 42.9 ms per crop) at similar accuracy.",
+          "vi": "So sánh ResNet-50 với EfficientNet-B3; chọn ResNet-50 vì độ trễ thấp hơn 2 lần (21.7 so với 42.9 ms mỗi ảnh cắt) với độ chính xác tương đương.",
+          "tracks": [
+            "ml"
+          ]
         },
         {
-          "en": "Developed React and TypeScript interfaces to monitor and operate the system.",
-          "vi": "Phát triển giao diện React và TypeScript để giám sát và vận hành hệ thống."
+          "en": "Built Go REST APIs (Echo, PostgreSQL, Flyway migrations, MinIO) for an internal image-labeling platform: JWT and QR-code login for labelers, dataset CRUD, batch and task management.",
+          "vi": "Xây REST API bằng Go (Echo, PostgreSQL, Flyway migration, MinIO) cho nền tảng gán nhãn ảnh nội bộ: đăng nhập JWT và mã QR cho người gán nhãn, CRUD dataset, quản lý batch và task."
         },
         {
-          "en": "Worked in an Agile/Scrum team, bridging the AI and full-stack sides of the product.",
-          "vi": "Làm việc trong nhóm Agile/Scrum, kết nối mảng AI và mảng full-stack của sản phẩm."
+          "en": "Built the matching React/TypeScript screens (login and QR flows, batch management, admin views), added UI unit tests and set up GitHub Actions PR checks.",
+          "vi": "Xây các màn hình React/TypeScript tương ứng (đăng nhập và QR, quản lý batch, trang admin), viết unit test cho UI và thiết lập GitHub Actions kiểm tra PR."
         }
       ]
     },
@@ -325,28 +318,25 @@
       },
       "status": "code",
       "summary": {
-        "en": "Finds diseases, drugs, symptoms, treatments, body parts and tests in Vietnamese text, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.",
-        "vi": "Tìm bệnh, thuốc, triệu chứng, phương pháp điều trị, bộ phận cơ thể và xét nghiệm trong văn bản tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật."
+        "en": "Extracts 8 entity types (diseases, drugs, symptoms, treatments, body parts, tests, values, dates) from Vietnamese health news, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.",
+        "vi": "Trích 8 loại thực thể (bệnh, thuốc, triệu chứng, điều trị, bộ phận cơ thể, xét nghiệm, giá trị, thời gian) từ tin sức khỏe tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật."
       },
       "bullets": [
         {
-          "en": "Designed an ensemble of fine-tuned PhoBERT, dictionary matching and rule-based extraction with weighted voting over overlapping spans, reaching 0.85 F1 on a medical corpus.",
-          "vi": "Thiết kế ensemble gồm PhoBERT fine-tune, so khớp từ điển và trích xuất theo luật, bỏ phiếu có trọng số trên các span chồng lấn, đạt F1 0.85 trên tập văn bản y khoa."
+          "en": "Designed a weighted-voting ensemble of fine-tuned PhoBERT, dictionary matching and rule-based extraction over overlapping spans.",
+          "vi": "Thiết kế ensemble bỏ phiếu có trọng số gồm PhoBERT fine-tune, so khớp từ điển và trích xuất theo luật trên các span chồng lấn."
         },
         {
-          "en": "Built FastAPI services with async PostgreSQL and Alembic migrations, a crawler with site discovery and live job progress, a labeling and review workflow, and a React UI.",
-          "vi": "Xây dịch vụ FastAPI với PostgreSQL bất đồng bộ và Alembic migration, crawler có tự khám phá trang và theo dõi tiến độ, quy trình gán nhãn và duyệt, cùng giao diện React."
+          "en": "Crawled 1,240 articles into a 28.6K-sentence corpus (segmentation, normalization, de-duplication); prepared 3.1K labeled sentences (2,480 / 226 / 406 train/val/test).",
+          "vi": "Crawl 1.240 bài báo thành kho 28,6K câu (tách câu, chuẩn hóa, khử trùng lặp); chuẩn bị 3,1K câu đã gán nhãn (2.480 / 226 / 406 train/val/test)."
         },
         {
-          "en": "Built the data workflow for crawling, sentence segmentation, normalization and de-duplication into model-ready training data.",
-          "vi": "Xây luồng dữ liệu: crawl, tách câu, chuẩn hóa, khử trùng lặp thành dữ liệu sẵn sàng huấn luyện.",
-          "tracks": [
-            "ml"
-          ]
+          "en": "Built FastAPI services with async PostgreSQL and Alembic, and a React labeling tool where admins assign articles, experts label with model suggestions and reviewers confirm or reject.",
+          "vi": "Xây dịch vụ FastAPI với PostgreSQL bất đồng bộ và Alembic, cùng công cụ gán nhãn React: admin giao bài, chuyên gia gán nhãn có gợi ý của mô hình, reviewer xác nhận hoặc từ chối."
         },
         {
-          "en": "Deployed to a Linux VPS with Docker Compose (FastAPI, PostgreSQL, Nginx with Let's Encrypt HTTPS) through an rsync and SSH deploy script with health checks.",
-          "vi": "Deploy lên VPS Linux bằng Docker Compose (FastAPI, PostgreSQL, Nginx có HTTPS Let's Encrypt) qua script rsync và SSH có kiểm tra health."
+          "en": "Deployed on a Linux VPS with Docker Compose (Nginx/HTTPS) via an SSH/rsync script with health checks; pytest suite covers the extractors, PhoBERT label alignment, auth and an SSRF guard.",
+          "vi": "Deploy lên VPS Linux bằng Docker Compose (Nginx/HTTPS) qua script SSH/rsync có kiểm tra health; bộ pytest bao phủ các extractor, căn nhãn PhoBERT, xác thực và lớp chặn SSRF."
         }
       ],
       "stack": [
@@ -359,12 +349,12 @@
         "Nginx"
       ],
       "figure": {
-        "value": "0.85",
+        "value": "28.6K",
         "label": {
-          "en": "F1 on a medical corpus",
-          "vi": "F1 trên tập văn bản y khoa"
+          "en": "sentences crawled from 1,240 articles",
+          "vi": "câu crawl từ 1.240 bài báo"
         },
-        "source": "KLTN_New/README.md (evaluate_model.py)"
+        "source": "YaoMing-dev/AI_NLP README.md (sample data)"
       },
       "links": [
         {
@@ -372,10 +362,10 @@
             "en": "Code",
             "vi": "Mã nguồn"
           },
-          "href": "https://github.com/nguyenthien079/KLTN_New"
+          "href": "https://github.com/YaoMing-dev/AI_NLP"
         }
       ],
-      "repo": "nguyenthien079/KLTN_New"
+      "repo": "YaoMing-dev/AI_NLP"
     },
     {
       "id": "label-ocr",
@@ -540,6 +530,67 @@
         }
       ],
       "repo": "YaoMing-dev/Cashew_Model"
+    },
+    {
+      "id": "cashew-label-studio",
+      "featured": true,
+      "tracks": [
+        "swe",
+        "ml"
+      ],
+      "name": {
+        "en": "Cashew Label Studio",
+        "vi": "Cashew Label Studio"
+      },
+      "kind": {
+        "en": "Desktop labeling tool",
+        "vi": "Công cụ gán nhãn desktop"
+      },
+      "status": "code",
+      "summary": {
+        "en": "A Windows app for AI-assisted labeling of 4K cashew images: YOLO proposes boxes, a CNN suggests one of 6 classes, and annotators accept or fix them from the keyboard.",
+        "vi": "Ứng dụng Windows gán nhãn ảnh hạt điều 4K có AI hỗ trợ: YOLO đề xuất box, CNN gợi ý 1 trong 6 lớp, người gán nhãn chấp nhận hoặc sửa bằng bàn phím."
+      },
+      "bullets": [
+        {
+          "en": "Built solo with PySide6: low-confidence suggestions come first, and brush, eraser and fill tools draw masks for touching kernels, with undo/redo, autosave and backups.",
+          "vi": "Tự xây một mình bằng PySide6: gợi ý độ tin cậy thấp được duyệt trước; brush, cọ xóa và xô tô vẽ mask cho các hạt dính nhau, có undo/redo, tự lưu và sao lưu."
+        },
+        {
+          "en": "Exports YOLO, YOLO-seg and ImageFolder datasets split by parent image so crops never leak across train and val, plus Excel reports and shareable project packages.",
+          "vi": "Xuất dataset YOLO, YOLO-seg và ImageFolder chia theo ảnh gốc để crop không rò rỉ giữa train và val, kèm báo cáo Excel và gói project để gửi người khác."
+        },
+        {
+          "en": "Packaged as a Windows .exe with PyInstaller; 91 pytest tests.",
+          "vi": "Đóng gói thành .exe Windows bằng PyInstaller; 91 test pytest."
+        }
+      ],
+      "stack": [
+        "Python",
+        "PySide6",
+        "PyTorch",
+        "YOLO",
+        "PyInstaller",
+        "pytest"
+      ],
+      "figure": {
+        "value": "91",
+        "label": {
+          "en": "pytest tests",
+          "vi": "test pytest"
+        },
+        "source": "gitlab.com/YaoMing-dev/cashewprojectpy tests/"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Code",
+            "vi": "Mã nguồn"
+          },
+          "href": "https://gitlab.com/YaoMing-dev/cashewprojectpy"
+        }
+      ],
+      "repo": "gitlab:YaoMing-dev/cashewprojectpy"
     },
     {
       "id": "gemini-flow-studio",

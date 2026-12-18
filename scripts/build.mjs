@@ -12,7 +12,7 @@ const cv = JSON.parse(readFileSync(join(ROOT, 'content/cv.json'), 'utf8'));
 const flows = JSON.parse(readFileSync(join(ROOT, 'content/flows.json'), 'utf8'));
 const MAIN_TRACK = 'ml';                       // the CV linked from the site
 const CV_FILES = { ml: 'CV_LyTongMinh_ML.pdf', swe: 'CV_LyTongMinh_SWE.pdf' };
-const ORDER = ['medical-ner', 'label-ocr', 'cashew', 'gemini-flow-studio', 'mmt-event', 'label-ocr-local',
+const ORDER = ['medical-ner', 'label-ocr', 'cashew', 'cashew-label-studio', 'gemini-flow-studio', 'mmt-event', 'label-ocr-local',
   'aireadcv', 'countai', 'karaa', 'projectlung', 'eduaion', 'tradeup', 'kickzone'];
 
 /* ---------- helpers ---------- */
