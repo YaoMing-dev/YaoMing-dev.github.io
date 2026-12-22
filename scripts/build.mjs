@@ -29,6 +29,7 @@ const inTrack = (item, track) => !item.tracks || !track || item.tracks.includes(
 const pick = (v, track) => (v && (v.default || v.swe || v.ml) ? (v[track] || v.default || v.ml || v.swe) : v);
 const projects = ORDER.map((id) => cv.projects.find((p) => p.id === id)).filter(Boolean);
 const STATUS = {
+  research: { en: 'Ongoing research', vi: 'Đang nghiên cứu' },
   live: { en: 'Live', vi: 'Đang chạy' },
   release: { en: 'Released', vi: 'Đã phát hành' },
   code: { en: 'Completed', vi: 'Hoàn thành' }
@@ -235,8 +236,8 @@ ${cv.skills.map((s) => `      ${bi('dt', s.group)}<dd>${s.items.map((i) => (type
     </dl>
   </section>
   <section class="section" id="story" aria-labelledby="h-story">
-    <div class="section__head">${bi('h2', { en: 'Story', vi: 'Câu chuyện' }, 'class="section__title" id="h-story"')}
-      ${bi('p', { en: 'A couple of small milestones along the way.', vi: 'Vài cột mốc nhỏ trên đường đi.' }, 'class="section__intro"')}</div>
+    <div class="section__head">${bi('h2', { en: 'Selected through application screening', vi: 'Được chọn qua vòng hồ sơ' }, 'class="section__title" id="h-story"')}
+      ${bi('p', { en: 'Two places that moved my application forward.', vi: 'Hai nơi đã chọn hồ sơ của tôi để đi tiếp.' }, 'class="section__intro"')}</div>
     <div class="story">
 ${cv.story.map((s) => `      <div class="story-item">
         ${bi('p', s.text)}

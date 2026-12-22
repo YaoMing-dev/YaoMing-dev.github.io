@@ -77,6 +77,15 @@
     <ol class="rows">
       <li class="row">
         <div class="row__main">
+          <h3 class="row__title"><a href="projects/?p=cashew" data-vi="Phân loại hạt điều">Cashew nut grading</a> <span class="row__status" data-vi="Đang nghiên cứu">Ongoing research</span></h3>
+          <p class="row__summary" data-vi="Vì sao mô hình chạy tốt trong lab lại hỏng ngoài thực tế? Pipeline hai giai đoạn YOLO + ResNet-50 này phân loại nhân hạt điều thành 6 lớp. Trên ảnh doanh nghiệp, Macro-F1 của bộ phân loại giảm từ 0.96 xuống 0.45; thêm 10% kho dữ liệu doanh nghiệp đưa kết quả lên 0.87.">Why does a model that works in the lab fail in the field? This two-stage YOLO + ResNet-50 pipeline grades cashew kernels into 6 classes. On enterprise images, classifier Macro-F1 fell from 0.96 to 0.45; adding 10% of the enterprise data pool brought it to 0.87.</p>
+          <p class="stack"><span>YOLOv8s</span><span>ResNet-50</span><span>PyTorch</span><span>TorchScript</span></p>
+        </div>
+        <div class="row__figure"><span class="figure__value">0.45 → 0.87</span><span class="figure__label" data-vi="Macro-F1 ngoài miền (sơ bộ, một seed)">out-of-domain Macro-F1 (preliminary, single seed)</span></div>
+        <span class="row__go" aria-hidden="true">→</span>
+      </li>
+      <li class="row">
+        <div class="row__main">
           <h3 class="row__title"><a href="projects/?p=medical-ner" data-vi="Nhận dạng thực thể y khoa tiếng Việt">Vietnamese Medical NER</a> <span class="row__status" data-vi="Hoàn thành">Completed</span></h3>
           <p class="row__summary" data-vi="Trích 8 loại thực thể (bệnh, thuốc, triệu chứng, điều trị, bộ phận cơ thể, xét nghiệm, giá trị, thời gian) từ tin sức khỏe tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật.">Extracts 8 entity types (diseases, drugs, symptoms, treatments, body parts, tests, values, dates) from Vietnamese health news, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.</p>
           <p class="stack"><span>PhoBERT</span><span>FastAPI</span><span>PostgreSQL</span><span>Alembic</span><span>React</span><span>Docker</span><span>Nginx</span></p>
@@ -91,15 +100,6 @@
           <p class="stack"><span>YOLOv8n</span><span>EasyOCR</span><span>GPT-4o mini</span><span>Python</span><span>Go</span><span>Google Sheets API</span><span>pytest</span></p>
         </div>
         <div class="row__figure"><span class="figure__value">0.782</span><span class="figure__label" data-vi="mAP@50 trên 7 vùng nhãn">mAP@50 across 7 label regions</span></div>
-        <span class="row__go" aria-hidden="true">→</span>
-      </li>
-      <li class="row">
-        <div class="row__main">
-          <h3 class="row__title"><a href="projects/?p=mmt-event">MMT Event & Wedding</a> <span class="row__status" data-vi="Đang chạy">Live</span></h3>
-          <p class="row__summary" data-vi="Website cho một nhà thầu sự kiện và tiệc cưới ở miền Tây, đang chạy thật trên tên miền riêng. Backend Spring Boot nhận yêu cầu báo giá, gửi email cho chủ, chạy trợ lý chat Gemini và giới hạn tần suất truy cập.">Website for an event and wedding contractor in the Mekong Delta, live on its own domain. A Spring Boot backend takes quote requests, emails the owner, runs a Gemini chat assistant and rate-limits traffic.</p>
-          <p class="stack"><span>Spring Boot</span><span>PostgreSQL</span><span>React</span><span>Docker</span><span>Render</span><span>Gemini API</span></p>
-        </div>
-        <div class="row__figure"></div>
         <span class="row__go" aria-hidden="true">→</span>
       </li>
     </ol>

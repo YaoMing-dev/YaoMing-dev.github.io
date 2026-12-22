@@ -499,10 +499,17 @@
         "en": "Computer vision",
         "vi": "Thị giác máy tính"
       },
-      "status": "code",
+      "status": "research",
       "summary": {
-        "en": "YOLOv8s finds each nut in the frame and ResNet-50 grades the crop into 6 classes, so detection and fine-grained classification each get the architecture suited to them.",
-        "vi": "YOLOv8s tìm từng hạt trong khung hình, ResNet-50 phân loại từng hạt đã cắt vào 6 lớp, để phát hiện và phân loại chi tiết đều dùng kiến trúc phù hợp."
+        "en": "Why does a model that works in the lab fail in the field? This two-stage YOLO + ResNet-50 pipeline grades cashew kernels into 6 classes. On enterprise images, classifier Macro-F1 fell from 0.96 to 0.45; adding 10% of the enterprise data pool brought it to 0.87.",
+        "vi": "Vì sao mô hình chạy tốt trong lab lại hỏng ngoài thực tế? Pipeline hai giai đoạn YOLO + ResNet-50 này phân loại nhân hạt điều thành 6 lớp. Trên ảnh doanh nghiệp, Macro-F1 của bộ phân loại giảm từ 0.96 xuống 0.45; thêm 10% kho dữ liệu doanh nghiệp đưa kết quả lên 0.87."
+      },
+      "figure": {
+        "value": "0.45 → 0.87",
+        "label": {
+          "en": "out-of-domain Macro-F1 (preliminary, single seed)",
+          "vi": "Macro-F1 ngoài miền (sơ bộ, một seed)"
+        }
       },
       "bullets": [
         {
@@ -1143,8 +1150,8 @@
   "story": [
     {
       "text": {
-        "en": "Passed the application round of the <b>Vingroup × VinUniversity AI Talent Training Program (Cohort VI)</b> and was invited to the entrance assessment.",
-        "vi": "Vượt qua vòng hồ sơ của <b>Chương trình Đào tạo Nhân tài AI Thực chiến (Khóa VI)</b> do Vingroup và VinUniversity tổ chức, và được mời thi vòng Đánh giá năng lực đầu vào."
+        "en": "<b>Vingroup × VinUniversity AI Talent Training Program (Cohort VI)</b>: selected for the entrance assessment stage.",
+        "vi": "<b>Chương trình Đào tạo Nhân tài AI Thực chiến (Khóa VI)</b>, Vingroup và VinUniversity: được chọn vào vòng đánh giá năng lực đầu vào."
       },
       "image": {
         "src": "images/vingroup-ai-talent-full.jpg",
@@ -1158,8 +1165,8 @@
     },
     {
       "text": {
-        "en": "Applied for <b>Junior Ubuntu Software Engineer</b> at Canonical and was invited into the interview process.",
-        "vi": "Ứng tuyển vị trí <b>Junior Ubuntu Software Engineer</b> tại Canonical và được mời vào vòng phỏng vấn."
+        "en": "<b>Canonical</b>, the company behind Ubuntu: selected for the interview stage, Junior Ubuntu Software Engineer.",
+        "vi": "<b>Canonical</b>, công ty phát triển Ubuntu: được chọn vào vòng phỏng vấn, vị trí Junior Ubuntu Software Engineer."
       },
       "image": {
         "src": "images/canonical-interview-story.jpg",
@@ -1174,9 +1181,9 @@
   ],
   "home": {
     "selected": [
+      "cashew",
       "medical-ner",
-      "label-ocr",
-      "mmt-event"
+      "label-ocr"
     ],
     "heroFlow": {
       "project": "label-ocr",
