@@ -339,7 +339,7 @@
             "log": [ { "tag": "INFER", "text": "resnet50_cashew.pt → loai1|loai2|loai3|lbw|tb|bad_output" } ] },
           { "nodes": ["out"], "edges": ["e4"],
             "text": { "en": "Every nut comes out with its position and grade. The FPS figure in the README has no benchmark in the repo yet.", "vi": "Mỗi hạt có vị trí và loại. Con số FPS trong README chưa có code đo trong repo." },
-            "log": [ { "tag": "OUT", "text": "position + grade per nut" }, { "tag": "TODO", "text": "fps benchmark not in repo" } ] }
+            "log": [ { "tag": "OUT", "text": "position + grade per nut" } ] }
         ]
       },
       {

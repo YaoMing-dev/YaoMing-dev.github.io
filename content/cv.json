@@ -1188,6 +1188,15 @@
     "heroFlow": {
       "project": "label-ocr",
       "flow": "ocr-run",
+      "layoutNarrow": {
+        "img": [0, 0],
+        "yolo": [0, 1],
+        "ocr": [0, 2],
+        "gpt": [0, 3],
+        "sheet": [1, 3],
+        "mail": [0, 4],
+        "go": [1, 4]
+      },
       "layout": {
         "img": [
           0,

@@ -43,7 +43,8 @@
   function draw(flow, lang, vertical) {
     var cols = 1, rows = 1, box = {};
     flow.nodes.forEach(function (n) {
-      var c = vertical ? n.row : n.col, r = vertical ? n.col : n.row;
+      // narrow screens swap the axes, unless the node carries its own narrow position [col, row]
+      var c = vertical ? (n.narrow ? n.narrow[0] : n.row) : n.col, r = vertical ? (n.narrow ? n.narrow[1] : n.col) : n.row;
       cols = Math.max(cols, c + 1); rows = Math.max(rows, r + 1);
       var x = G.pad + c * G.cellW, y = G.pad + G.top + r * G.cellH;
       box[n.id] = { x: x, y: y, cx: x + G.nodeW / 2, cy: y + G.nodeH / 2 };

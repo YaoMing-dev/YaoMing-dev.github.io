@@ -4,6 +4,7 @@
   var data = JSON.parse(document.getElementById('projects-data').textContent);
   var view = document.getElementById('project-view');
   var tabs = document.querySelectorAll('.picker [data-project]');
+  var more = document.getElementById('pickerMore'), expanded = false;
   var PF = window.PipelineFlow, t = PF.text;
   var lang = (window.Site && Site.lang()) || 'en';
   var state = { p: null, f: 0 }, player = null;
@@ -47,7 +48,8 @@
     var stepsCol = h('div', { class: 'project__steps' });
     view.appendChild(stepsCol);
     if (!flow) {
-      stepsCol.appendChild(h('p', { class: 'project__note' }, esc(t(F.note, lang) || 'TODO')));
+      if (F.note) stepsCol.appendChild(h('p', { class: 'project__note' }, esc(t(F.note, lang))));
+      p.links.forEach(function (l) { stepsCol.appendChild(h('a', { href: l.href, class: 'link-quiet' }, esc(t(l.label, lang)) + ' ↗')); });
     } else {
       if (F.flows.length > 1) {
         var ft = h('div', { class: 'flowtabs', role: 'tablist', 'aria-label': w.flows });
@@ -109,6 +111,12 @@
     if (state.f) q.set('f', (data.flows[state.p].flows[state.f] || {}).id); else q.delete('f');
     history.replaceState(null, '', '?' + q.toString());
   }
+  /* the picker leads with the main projects; the rest open on demand. An open project always keeps its tab. */
+  function paintPicker() {
+    tabs.forEach(function (b) { b.hidden = b.hasAttribute('data-more') && !expanded && b.dataset.project !== state.p; });
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = more.dataset[(expanded ? 'less' : 'more') + (lang === 'vi' ? 'Vi' : 'En')];
+  }
   function select(id, focus) {
     state.p = id; state.f = 0;
     tabs.forEach(function (b) {
@@ -117,20 +125,23 @@
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
     });
+    paintPicker();
     render();
   }
 
-  tabs.forEach(function (b, i) {
+  more.addEventListener('click', function () { expanded = !expanded; paintPicker(); });
+  tabs.forEach(function (b) {
     b.addEventListener('click', function () { select(b.dataset.project); sync(); });
     b.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      var nb = tabs[(i + d + tabs.length) % tabs.length];
+      var shown = Array.prototype.filter.call(tabs, function (x) { return !x.hidden; });
+      var nb = shown[(shown.indexOf(b) + d + shown.length) % shown.length];
       select(nb.dataset.project, true); sync();
     });
   });
-  document.addEventListener('langchange', function (e) { lang = e.detail.lang; render(); });
+  document.addEventListener('langchange', function (e) { lang = e.detail.lang; paintPicker(); render(); });
 
   var q = new URLSearchParams(location.search);
   var start = byId(q.get('p')) ? q.get('p') : data.projects[0].id;

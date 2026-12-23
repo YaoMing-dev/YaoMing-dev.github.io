@@ -2,7 +2,9 @@
 // No dependencies. Usage:
 //   node scripts/build.mjs           -> writes index.html, projects/, experience/, cv/
 //   node scripts/build.mjs --pdf     -> also prints CV_LyTongMinh_ML.pdf and _SWE.pdf with local Chrome/Edge
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+//   node scripts/build.mjs --og      -> also redraws assets/og.png (link preview) and assets/icon-180.png
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -14,6 +16,8 @@ const MAIN_TRACK = 'ml';                       // the CV linked from the site
 const CV_FILES = { ml: 'CV_LyTongMinh_ML.pdf', swe: 'CV_LyTongMinh_SWE.pdf' };
 const ORDER = ['medical-ner', 'label-ocr', 'cashew', 'cashew-label-studio', 'gemini-flow-studio', 'mmt-event', 'label-ocr-local',
   'aireadcv', 'countai', 'karaa', 'projectlung', 'eduaion', 'tradeup', 'kickzone'];
+// The projects page leads with these; the rest sit behind "more". ORDER still drives the CV pages.
+const LEAD = ['cashew', 'medical-ner', 'label-ocr', 'gemini-flow-studio', 'mmt-event'];
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -49,6 +53,7 @@ function page({ rel, path, title, desc, body, scripts = [], wide = false }) {
     { href: `${rel}#contact`, key: 'contact', label: { en: 'Contact', vi: 'Liên hệ' } },
     { href: `${rel}${CV_FILES[MAIN_TRACK]}`, key: 'cv', label: { en: 'CV', vi: 'CV' } }
   ];
+  const url = `${C.site}/${path === 'home' ? '' : path + '/'}`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -56,6 +61,19 @@ function page({ rel, path, title, desc, body, scripts = [], wide = false }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(en(desc))}" data-vi="${esc(vi(desc))}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${rel}assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(en(cv.profile.name))}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(en(desc))}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${C.site}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`${en(cv.profile.name)}. ${en(cv.profile.headline)}`)}">
+<meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://lyminh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,7 +143,7 @@ function heroFlow() {
   const src = flows[cfg.project].flows.find((f) => f.id === cfg.flow);
   const flow = JSON.parse(JSON.stringify(src));
   flow.id = 'hero-' + flow.id;
-  flow.nodes.forEach((n) => { const at = cfg.layout[n.id]; if (at) { n.col = at[0]; n.row = at[1]; } });
+  flow.nodes.forEach((n) => { const at = cfg.layout[n.id]; if (at) { n.col = at[0]; n.row = at[1]; } if (cfg.layoutNarrow?.[n.id]) n.narrow = cfg.layoutNarrow[n.id]; });
   return flow;
 }
 
@@ -252,13 +270,16 @@ ${cv.story.map((s) => `      <div class="story-item">
 /* ---------- projects ---------- */
 function projectsPage() {
   const rel = '../';
+  const lead = LEAD.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+  const rest = projects.filter((p) => !lead.includes(p));
+  const listed = [...lead, ...rest];
   const data = {
-    projects: projects.map((p) => ({ id: p.id, name: p.name, kind: p.kind, status: STATUS[p.status || 'code'], summary: p.summary,
+    projects: listed.map((p) => ({ id: p.id, name: p.name, kind: p.kind, status: STATUS[p.status || 'code'], summary: p.summary,
       figure: p.figure || null, stack: p.stack, links: p.links })),
     flows
   };
   // text version for no-JS readers and search engines
-  const noscript = projects.map((p) => {
+  const noscript = listed.map((p) => {
     const f = flows[p.id] || { flows: [] };
     return `<section class="section"><h2 class="project__name">${esc(en(p.name))}</h2><p>${esc(en(p.summary))}</p>${f.flows.map((fl) => `<h3>${esc(en(fl.title))}</h3><ol>${fl.steps.map((s) => `<li>${esc(en(s.text))}</li>`).join('')}</ol>`).join('')}</section>`;
   }).join('\n');
@@ -267,8 +288,11 @@ function projectsPage() {
     ${bi('h1', { en: 'How my projects work', vi: 'Các dự án của tôi chạy thế nào' })}
     ${bi('p', { en: 'Pick a project and follow one real request through it, step by step. Nodes, endpoints and log lines come from each project\'s code; timings show — until they are measured.', vi: 'Chọn một dự án và theo một request thật đi qua nó, từng bước. Node, endpoint và dòng log lấy từ code của từng dự án; thời gian hiện — cho đến khi được đo thật.' })}
   </header>
-  <div class="picker" role="tablist" aria-label="Projects">
-${projects.map((p, i) => `    ${bi('button', p.name, `type="button" role="tab" id="tab-${p.id}" data-project="${p.id}" aria-controls="project-view" aria-selected="${i === 0}"`)}`).join('\n')}
+  <div class="picker">
+    <div class="picker__tabs" id="picker-tabs" role="tablist" aria-label="Projects">
+${listed.map((p, i) => `      ${bi('button', p.name, `type="button" role="tab" id="tab-${p.id}" data-project="${p.id}" aria-controls="project-view" aria-selected="${i === 0}"${rest.includes(p) ? ' data-more hidden' : ''}`)}`).join('\n')}
+    </div>
+    <button type="button" class="picker__more" id="pickerMore" aria-expanded="false" aria-controls="picker-tabs" data-more-en="${rest.length} more projects" data-more-vi="${rest.length} dự án khác" data-less-en="Show fewer" data-less-vi="Thu gọn">${rest.length} more projects</button>
   </div>
   <section class="project" id="project-view" role="tabpanel" aria-live="off"></section>
   <noscript>${noscript}</noscript>
@@ -327,6 +351,24 @@ ${cv.education.map((e) => `<div class="item"><div class="row"><span><b>${L(e.org
 </body></html>`;
 }
 
+/* ---------- link preview card (1200x630) ---------- */
+function ogCard() {
+  const P = cv.profile;
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>${readFileSync(join(ROOT, 'assets/tokens.css'), 'utf8')}
+  body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 80px 64px; display: flex; flex-direction: column; justify-content: space-between; background: var(--color-paper); color: var(--color-ink); font: 400 28px/1.4 var(--font-body); }
+  p { margin: 0; } b { font-weight: 600; } span { color: var(--color-ink-2); }
+  h1 { margin: 0; font: 400 104px/1.02 var(--font-display); letter-spacing: -0.015em; max-width: 11em; }
+  .foot { display: flex; justify-content: space-between; border-top: 2px solid var(--color-ink); padding-top: 24px; font: 400 24px/1.4 var(--font-mono); }
+  .foot b { color: var(--color-accent); font-weight: 400; }
+</style></head><body>
+<p><b>${esc(en(P.name))}</b> &nbsp;<span>${esc(en(P.eyebrow))}</span></p>
+<h1>${esc(en(P.headline))}</h1>
+<p class="foot"><b>${esc(C.site.replace('https://', ''))}</b><span>Computer vision · Vietnamese NLP · OCR</span></p>
+</body></html>`;
+}
+
 /* ---------- write ---------- */
 function out(rel, html) {
   const f = join(ROOT, rel);
@@ -340,14 +382,34 @@ out('projects/index.html', projectsPage());
 out('cv/ml.html', cvPage('ml'));
 out('cv/swe.html', cvPage('swe'));
 
-if (process.argv.includes('--pdf')) {
+function findBrowser() {
   const browsers = [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
     '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   ];
   const exe = browsers.find((b) => existsSync(b));
-  if (!exe) { console.error('No Chrome/Edge found; skip PDF.'); process.exit(1); }
+  if (!exe) { console.error('No Chrome/Edge found.'); process.exit(1); }
+  return exe;
+}
+
+if (process.argv.includes('--og')) {
+  const exe = findBrowser();
+  const tmp = mkdtempSync(join(tmpdir(), 'og-'));
+  const shot = (name, w, h, html) => {
+    const src = join(tmp, name + '.html');
+    writeFileSync(src, html);
+    execFileSync(exe, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=5000',
+      `--window-size=${w},${h}`, `--screenshot=${join(ROOT, 'assets', name)}`, pathToFileURL(src).href], { stdio: 'ignore' });
+    console.log('drew', `assets/${name}`);
+  };
+  shot('og.png', 1200, 630, ogCard());
+  shot('icon-180.png', 180, 180, `<!doctype html><style>body{margin:0}svg{display:block;width:180px;height:180px}</style>${readFileSync(join(ROOT, 'assets/icon.svg'), 'utf8').replace('rx="4"', '')}`);
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+if (process.argv.includes('--pdf')) {
+  const exe = findBrowser();
   for (const track of ['ml', 'swe']) {
     const target = join(ROOT, CV_FILES[track]);
     execFileSync(exe, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=5000',

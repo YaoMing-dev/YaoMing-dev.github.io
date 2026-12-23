@@ -34,7 +34,7 @@ Files:
 
 | Component | Class | Rules |
 |---|---|---|
-| Nav | `.nav`, `.nav__links`, `.wordmark` | Wordmark in display face. Current page: `aria-current="page"`, shown as an accent underline. Below 560px, links compress; nothing hides behind a menu icon. |
+| Nav | `.nav`, `.nav__links`, `.wordmark` | Wordmark in display face. Current page: `aria-current="page"`, shown as an accent underline. Below 560px it takes two rows: wordmark, theme and language, then the links; nothing hides behind a menu icon. |
 | Hero | `.hero`, `.hero__title`, `.hero__lede`, `.facts` | 8/4 grid: statement left, facts list right. One column below 860px. |
 | Figures | `.figures`, `.figure__value`, `.figure__label`, `.figure__note` | The display numbers. Ink rule above, value in accent display face, label in body, caveat in mono (for example "8-image validation set"). Max 3 on the home page. |
 | Work index item | `.work`, `.work__item`, `.work__meta`, `.work__title`, `.stack`, `.work__links`, `.work__figure` | 3/6/3 grid: number and kind / text / figure. The whole row is clickable through the title link. Stack is mono text joined by `·`, never chips. |
@@ -61,7 +61,7 @@ Data shape, one or more flows per project:
 }
 ```
 
-- **Drawn from data.** `col` and `row` place a node on a grid and edges are routed automatically. Below 720px the axes swap, so the diagram runs top to bottom. The canvas also scrolls sideways.
+- **Drawn from data.** `col` and `row` place a node on a grid and edges are routed automatically. Below 720px the axes swap, so the diagram runs top to bottom. A node may carry `narrow: [col, row]` to set its own phone position (the home flow does, from `home.heroFlow.layoutNarrow`). The canvas also scrolls sideways.
 - **Kinds are told apart by shape and a mono kind label, not by colour or icon.** Input and output have square corners. Models and services have a 4px radius. Stores have a lid line. External services have a dashed border.
 - **States:** idle (rule-strong stroke), done (ink stroke), active (2px accent stroke; the edge animates a moving dash), failed (2px signal stroke).
 - **Steps list and log stay in sync with the diagram.** The ordered steps list is the text alternative: each item is a button, and the current one has `aria-current="step"`. Log lines use mono, with a status in accent (2xx) or signal (4xx/5xx), and a duration that shows `—` until measured.
