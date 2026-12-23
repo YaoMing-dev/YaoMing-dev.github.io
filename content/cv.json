@@ -303,6 +303,11 @@
   "projects": [
     {
       "id": "medical-ner",
+      "image": {
+        "src": "images/medical-ner-entities.png", "width": 1000, "height": 1195,
+        "alt": { "en": "Four Vietnamese medical sentences with diseases, symptoms, tests, body parts, drugs and treatments highlighted in different colours", "vi": "Bốn câu tiếng Việt về y khoa, trong đó bệnh, triệu chứng, xét nghiệm, bộ phận, thuốc và điều trị được tô màu khác nhau" },
+        "caption": { "en": "App output on a sample passage: each entity is highlighted by type.", "vi": "Kết quả của ứng dụng trên một đoạn văn mẫu: mỗi thực thể được tô màu theo loại." }
+      },
       "featured": true,
       "tracks": [
         "swe",

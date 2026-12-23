@@ -150,14 +150,17 @@
       <p class="feature__note" data-vi="Macro-F1 của bộ phân loại ResNet-50 trên ảnh cắt theo nhãn. Hàng là lớp thật, cột là dự đoán, tính theo % của từng hàng. Sơ bộ, một seed.">Macro-F1 of the ResNet-50 classifier on labelled crops. Rows are the true class, columns the prediction, in % of each row. Preliminary, single seed.</p>
     </article>
     <ol class="rows">
-      <li class="row">
+      <li class="row row--photo">
         <div class="row__main">
           <h3 class="row__title"><a href="projects/?p=medical-ner" data-vi="Nhận dạng thực thể y khoa tiếng Việt">Vietnamese Medical NER</a> <span class="row__status" data-vi="Hoàn thành">Completed</span></h3>
           <p class="row__summary" data-vi="Trích 8 loại thực thể (bệnh, thuốc, triệu chứng, điều trị, bộ phận cơ thể, xét nghiệm, giá trị, thời gian) từ tin sức khỏe tiếng Việt, kết hợp PhoBERT fine-tune bỏ phiếu cùng bộ trích xuất từ điển và luật.">Extracts 8 entity types (diseases, drugs, symptoms, treatments, body parts, tests, values, dates) from Vietnamese health news, with fine-tuned PhoBERT voting alongside dictionary and rule-based extractors.</p>
           <p class="stack"><span>PhoBERT</span><span>FastAPI</span><span>PostgreSQL</span><span>Alembic</span><span>React</span><span>Docker</span><span>Nginx</span></p>
+          <div class="row__figure"><span class="figure__value">28.6K</span><span class="figure__label" data-vi="câu crawl từ 1.240 bài báo">sentences crawled from 1,240 articles</span></div>
         </div>
-        <div class="row__figure"><span class="figure__value">28.6K</span><span class="figure__label" data-vi="câu crawl từ 1.240 bài báo">sentences crawled from 1,240 articles</span></div>
-        <span class="row__go" aria-hidden="true">→</span>
+        <figure class="row__photo">
+          <img src="images/medical-ner-entities.png" width="1000" height="1195" loading="lazy" alt="Four Vietnamese medical sentences with diseases, symptoms, tests, body parts, drugs and treatments highlighted in different colours">
+          <figcaption data-vi="Kết quả của ứng dụng trên một đoạn văn mẫu: mỗi thực thể được tô màu theo loại.">App output on a sample passage: each entity is highlighted by type.</figcaption>
+        </figure>
       </li>
       <li class="row">
         <div class="row__main">

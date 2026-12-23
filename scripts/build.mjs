@@ -152,6 +152,20 @@ function workRow(p) {
   const fig = p.figure
     ? `<span class="figure__value">${p.figure.value}</span>${bi('span', p.figure.label, 'class="figure__label"')}`
     : '';
+  if (p.image) {
+    return `      <li class="row row--photo">
+        <div class="row__main">
+          <h3 class="row__title">${bi('a', p.name, `href="projects/?p=${p.id}"`)} ${bi('span', st, 'class="row__status"')}</h3>
+          ${bi('p', p.summary, 'class="row__summary"')}
+          <p class="stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
+          <div class="row__figure">${fig}</div>
+        </div>
+        <figure class="row__photo">
+          <img src="${p.image.src}" width="${p.image.width}" height="${p.image.height}" loading="lazy" alt="${esc(en(p.image.alt))}">
+          ${bi('figcaption', p.image.caption)}
+        </figure>
+      </li>`;
+  }
   return `      <li class="row">
         <div class="row__main">
           <h3 class="row__title">${bi('a', p.name, `href="projects/?p=${p.id}"`)} ${bi('span', st, 'class="row__status"')}</h3>
