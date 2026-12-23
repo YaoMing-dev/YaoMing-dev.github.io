@@ -463,4 +463,6 @@ a.link-quiet:hover { color: var(--color-accent); }
   .feature__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .feature__matrices { grid-template-columns: minmax(0, 1fr); }
   .matrix { max-width: 28rem; }
+  .row--photo { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .row__photo { max-width: 29rem; }
 }
