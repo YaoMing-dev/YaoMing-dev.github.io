@@ -87,16 +87,69 @@
   <section class="section" id="work" aria-labelledby="h-work">
     <div class="section__bar"><h2 class="section__title" id="h-work" data-vi="Dự án tiêu biểu">Selected work</h2>
       <a class="link-quiet" href="projects/" data-vi="Tất cả 14 dự án →">All 14 projects →</a></div>
-    <ol class="rows">
-      <li class="row">
-        <div class="row__main">
-          <h3 class="row__title"><a href="projects/?p=cashew" data-vi="Phân loại hạt điều">Cashew nut grading</a> <span class="row__status" data-vi="Đang nghiên cứu">Ongoing research</span></h3>
+    <article class="feature" aria-labelledby="h-feature">
+      <div class="feature__top">
+        <div>
+          <h3 class="feature__title" id="h-feature"><a href="projects/?p=cashew" data-vi="Phân loại hạt điều">Cashew nut grading</a> <span class="row__status" data-vi="Đang nghiên cứu">Ongoing research</span></h3>
           <p class="row__summary" data-vi="Vì sao mô hình chạy tốt trong lab lại hỏng ngoài thực tế? Pipeline hai giai đoạn YOLO + ResNet-50 này phân loại nhân hạt điều thành 6 lớp. Trên ảnh doanh nghiệp, Macro-F1 của bộ phân loại giảm từ 0.96 xuống 0.45; thêm 10% kho dữ liệu doanh nghiệp đưa kết quả lên 0.87.">Why does a model that works in the lab fail in the field? This two-stage YOLO + ResNet-50 pipeline grades cashew kernels into 6 classes. On enterprise images, classifier Macro-F1 fell from 0.96 to 0.45; adding 10% of the enterprise data pool brought it to 0.87.</p>
           <p class="stack"><span>YOLOv8s</span><span>ResNet-50</span><span>PyTorch</span><span>TorchScript</span></p>
+          <a class="link-quiet feature__more" href="projects/?p=cashew" data-vi="Xem cách hoạt động →">See how it works →</a>
         </div>
-        <div class="row__figure"><span class="figure__value">0.45 → 0.87</span><span class="figure__label" data-vi="Macro-F1 ngoài miền (sơ bộ, một seed)">out-of-domain Macro-F1 (preliminary, single seed)</span></div>
-        <span class="row__go" aria-hidden="true">→</span>
-      </li>
+        <figure class="feature__photo">
+          <img src="images/cashew-pipeline.jpg" width="1020" height="812" loading="lazy" alt="Cashew kernels on a green conveyor, each boxed and labelled with a grade and confidence">
+          <figcaption data-vi="Kết quả pipeline trên một khung hình nhóm tự chụp: YOLO tìm từng hạt, ResNet-50 phân loại (lbw = đốm nâu).">Pipeline output on one of our own frames: YOLO finds each kernel, ResNet-50 grades it (lbw = spotted).</figcaption>
+        </figure>
+      </div>
+      <div class="feature__matrices">
+        <figure class="matrix">
+          <figcaption><span class="figure__value">0.96</span> <span class="matrix__unit">Macro-F1</span><b class="matrix__title" data-vi="Trên ảnh nhóm tự chụp">On our own test images</b></figcaption>
+          <table>
+            <thead><tr><td></td><th scope="col"><span data-vi="Vỡ">Broken</span></th><th scope="col"><span data-vi="Đốm nâu">Spotted</span></th><th scope="col"><span data-vi="Loại 1">Grade 1</span></th><th scope="col"><span data-vi="Loại 2">Grade 2</span></th><th scope="col"><span data-vi="Loại 3">Grade 3</span></th><th scope="col"><span data-vi="Sót vỏ lụa">Skin left</span></th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-vi="Vỡ">Broken</th><td class="is-hit" style="--v:100%" title="484 / 486">100</td><td style="--v:0%" title="0 / 486"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 486"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 486"><span class="visually-hidden">0</span></td><td style="--v:0%" title="1 / 486"><span class="visually-hidden">0</span></td><td style="--v:0%" title="1 / 486"><span class="visually-hidden">0</span></td></tr>
+            <tr><th scope="row" data-vi="Đốm nâu">Spotted</th><td style="--v:0%" title="0 / 226"><span class="visually-hidden">0</span></td><td class="is-hit" style="--v:86%" title="194 / 226">86</td><td style="--v:2%" title="5 / 226">2</td><td style="--v:1%" title="2 / 226">1</td><td style="--v:8%" title="18 / 226">8</td><td style="--v:3%" title="7 / 226">3</td></tr>
+            <tr><th scope="row" data-vi="Loại 1">Grade 1</th><td class="is-none" colspan="6" data-vi="không có mẫu">no samples</td></tr>
+            <tr><th scope="row" data-vi="Loại 2">Grade 2</th><td style="--v:0%" title="0 / 286"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 286"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 286"><span class="visually-hidden">0</span></td><td class="is-hit" style="--v:97%" title="277 / 286">97</td><td style="--v:3%" title="9 / 286">3</td><td style="--v:0%" title="0 / 286"><span class="visually-hidden">0</span></td></tr>
+            <tr><th scope="row" data-vi="Loại 3">Grade 3</th><td style="--v:0%" title="0 / 396"><span class="visually-hidden">0</span></td><td style="--v:1%" title="5 / 396">1</td><td style="--v:0%" title="0 / 396"><span class="visually-hidden">0</span></td><td style="--v:1%" title="4 / 396">1</td><td class="is-hit" style="--v:98%" title="387 / 396">98</td><td style="--v:0%" title="0 / 396"><span class="visually-hidden">0</span></td></tr>
+            <tr><th scope="row" data-vi="Sót vỏ lụa">Skin left</th><td style="--v:3%" title="15 / 473">3</td><td style="--v:0%" title="1 / 473"><span class="visually-hidden">0</span></td><td style="--v:0%" title="2 / 473"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 473"><span class="visually-hidden">0</span></td><td style="--v:1%" title="5 / 473">1</td><td class="is-hit" style="--v:95%" title="450 / 473">95</td></tr>
+            </tbody>
+          </table>
+          <p class="matrix__text" data-vi="Tập test này không có mẫu loại 1, nên điểm tính trên 5 lớp.">Grade 1 has no samples in this test set, so the score covers 5 classes.</p>
+        </figure>
+        <figure class="matrix">
+          <figcaption><span class="figure__value">0.45</span> <span class="matrix__unit">Macro-F1</span><b class="matrix__title" data-vi="Cùng mô hình, ảnh doanh nghiệp">Same model, enterprise images</b></figcaption>
+          <table>
+            <thead><tr><td></td><th scope="col"><span data-vi="Vỡ">Broken</span></th><th scope="col"><span data-vi="Đốm nâu">Spotted</span></th><th scope="col"><span data-vi="Loại 1">Grade 1</span></th><th scope="col"><span data-vi="Loại 2">Grade 2</span></th><th scope="col"><span data-vi="Loại 3">Grade 3</span></th><th scope="col"><span data-vi="Sót vỏ lụa">Skin left</span></th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-vi="Vỡ">Broken</th><td class="is-hit" style="--v:85%" title="288 / 340">85</td><td style="--v:0%" title="0 / 340"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 340"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 340"><span class="visually-hidden">0</span></td><td style="--v:1%" title="2 / 340">1</td><td style="--v:15%" title="50 / 340">15</td></tr>
+            <tr><th scope="row" data-vi="Đốm nâu">Spotted</th><td style="--v:55%" title="89 / 161">55</td><td class="is-hit" style="--v:1%" title="2 / 161">1</td><td style="--v:0%" title="0 / 161"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 161"><span class="visually-hidden">0</span></td><td style="--v:11%" title="18 / 161">11</td><td style="--v:32%" title="52 / 161">32</td></tr>
+            <tr><th scope="row" data-vi="Loại 1">Grade 1</th><td style="--v:44%" title="150 / 339">44</td><td style="--v:3%" title="10 / 339">3</td><td class="is-hit" style="--v:14%" title="47 / 339">14</td><td style="--v:12%" title="41 / 339">12</td><td style="--v:19%" title="66 / 339">19</td><td style="--v:7%" title="25 / 339">7</td></tr>
+            <tr><th scope="row" data-vi="Loại 2">Grade 2</th><td style="--v:42%" title="183 / 434">42</td><td style="--v:0%" title="0 / 434"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 434"><span class="visually-hidden">0</span></td><td class="is-hit" style="--v:48%" title="208 / 434">48</td><td style="--v:4%" title="17 / 434">4</td><td style="--v:6%" title="26 / 434">6</td></tr>
+            <tr><th scope="row" data-vi="Loại 3">Grade 3</th><td style="--v:29%" title="77 / 265">29</td><td style="--v:2%" title="4 / 265">2</td><td style="--v:0%" title="0 / 265"><span class="visually-hidden">0</span></td><td style="--v:1%" title="3 / 265">1</td><td class="is-hit" style="--v:61%" title="161 / 265">61</td><td style="--v:8%" title="20 / 265">8</td></tr>
+            <tr><th scope="row" data-vi="Sót vỏ lụa">Skin left</th><td style="--v:9%" title="40 / 436">9</td><td style="--v:0%" title="0 / 436"><span class="visually-hidden">0</span></td><td style="--v:0%" title="0 / 436"><span class="visually-hidden">0</span></td><td style="--v:1%" title="4 / 436">1</td><td style="--v:6%" title="27 / 436">6</td><td class="is-hit" style="--v:84%" title="365 / 436">84</td></tr>
+            </tbody>
+          </table>
+          <p class="matrix__text" data-vi="Chỉ 2/161 hạt đốm nâu được phân loại đúng.">Only 2 of 161 spotted kernels are graded correctly.</p>
+        </figure>
+        <figure class="matrix">
+          <figcaption><span class="figure__value">0.87</span> <span class="matrix__unit">Macro-F1</span><b class="matrix__title" data-vi="Sau khi thêm 10% dữ liệu doanh nghiệp">After adding 10% of the enterprise pool</b></figcaption>
+          <table>
+            <thead><tr><td></td><th scope="col"><span data-vi="Vỡ">Broken</span></th><th scope="col"><span data-vi="Đốm nâu">Spotted</span></th><th scope="col"><span data-vi="Loại 1">Grade 1</span></th><th scope="col"><span data-vi="Loại 2">Grade 2</span></th><th scope="col"><span data-vi="Loại 3">Grade 3</span></th><th scope="col"><span data-vi="Sót vỏ lụa">Skin left</span></th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-vi="Vỡ">Broken</th><td class="is-hit" style="--v:87%" title="296 / 340">87</td><td style="--v:1%" title="5 / 340">1</td><td style="--v:1%" title="5 / 340">1</td><td style="--v:0%" title="1 / 340"><span class="visually-hidden">0</span></td><td style="--v:1%" title="2 / 340">1</td><td style="--v:9%" title="31 / 340">9</td></tr>
+            <tr><th scope="row" data-vi="Đốm nâu">Spotted</th><td style="--v:5%" title="8 / 161">5</td><td class="is-hit" style="--v:70%" title="113 / 161">70</td><td style="--v:6%" title="9 / 161">6</td><td style="--v:6%" title="10 / 161">6</td><td style="--v:11%" title="17 / 161">11</td><td style="--v:2%" title="4 / 161">2</td></tr>
+            <tr><th scope="row" data-vi="Loại 1">Grade 1</th><td style="--v:3%" title="10 / 339">3</td><td style="--v:0%" title="1 / 339"><span class="visually-hidden">0</span></td><td class="is-hit" style="--v:90%" title="304 / 339">90</td><td style="--v:3%" title="9 / 339">3</td><td style="--v:4%" title="12 / 339">4</td><td style="--v:1%" title="3 / 339">1</td></tr>
+            <tr><th scope="row" data-vi="Loại 2">Grade 2</th><td style="--v:3%" title="13 / 434">3</td><td style="--v:1%" title="5 / 434">1</td><td style="--v:2%" title="9 / 434">2</td><td class="is-hit" style="--v:92%" title="400 / 434">92</td><td style="--v:1%" title="5 / 434">1</td><td style="--v:0%" title="2 / 434"><span class="visually-hidden">0</span></td></tr>
+            <tr><th scope="row" data-vi="Loại 3">Grade 3</th><td style="--v:2%" title="4 / 265">2</td><td style="--v:3%" title="7 / 265">3</td><td style="--v:9%" title="23 / 265">9</td><td style="--v:3%" title="7 / 265">3</td><td class="is-hit" style="--v:84%" title="223 / 265">84</td><td style="--v:0%" title="1 / 265"><span class="visually-hidden">0</span></td></tr>
+            <tr><th scope="row" data-vi="Sót vỏ lụa">Skin left</th><td style="--v:1%" title="6 / 436">1</td><td style="--v:0%" title="1 / 436"><span class="visually-hidden">0</span></td><td style="--v:3%" title="13 / 436">3</td><td style="--v:0%" title="2 / 436"><span class="visually-hidden">0</span></td><td style="--v:1%" title="6 / 436">1</td><td class="is-hit" style="--v:94%" title="408 / 436">94</td></tr>
+            </tbody>
+          </table>
+          <p class="matrix__text" data-vi="Hạt đốm nâu đúng tăng lên 113/161.">Spotted kernels recover to 113 of 161.</p>
+        </figure>
+      </div>
+      <p class="feature__note" data-vi="Macro-F1 của bộ phân loại ResNet-50 trên ảnh cắt theo nhãn. Hàng là lớp thật, cột là dự đoán, tính theo % của từng hàng. Sơ bộ, một seed.">Macro-F1 of the ResNet-50 classifier on labelled crops. Rows are the true class, columns the prediction, in % of each row. Preliminary, single seed.</p>
+    </article>
+    <ol class="rows">
       <li class="row">
         <div class="row__main">
           <h3 class="row__title"><a href="projects/?p=medical-ner" data-vi="Nhận dạng thực thể y khoa tiếng Việt">Vietnamese Medical NER</a> <span class="row__status" data-vi="Hoàn thành">Completed</span></h3>

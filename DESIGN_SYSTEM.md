@@ -14,7 +14,7 @@ Files:
 1. **Type does the work.** Hierarchy comes from size, weight and family, never from boxes or colour fills.
 2. **Hairlines, not containers.** Sections and list items are separated by 1px rules. Nothing on the site is a card.
 3. **One accent, used for meaning.** Green (hue 158) marks figures, hover, the current step and success. Signal orange marks failure only, as text or stroke, never as a fill.
-4. **Numbers are the illustrations.** A project shows a figure only if the repo backs it (README or code). With no figure, the column stays empty.
+4. **Numbers and real results are the illustrations.** Photos are model output or product screens, never stock. A project shows a figure only if the repo backs it (README or code). With no figure, the column stays empty.
 5. **Facts from code.** Every node, endpoint, status code and number in a pipeline comes from the repo. Unknown values show `—` or `TODO`, never an estimate.
 
 ## Tokens
@@ -38,6 +38,7 @@ Files:
 | Hero | `.hero`, `.hero__title`, `.hero__lede`, `.facts` | 8/4 grid: statement left, facts list right. One column below 860px. |
 | Figures | `.figures`, `.figure__value`, `.figure__label`, `.figure__note` | The display numbers. Ink rule above, value in accent display face, label in body, caveat in mono (for example "8-image validation set"). Max 3 on the home page. |
 | Work index item | `.work`, `.work__item`, `.work__meta`, `.work__title`, `.stack`, `.work__links`, `.work__figure` | 3/6/3 grid: number and kind / text / figure. The whole row is clickable through the title link. Stack is mono text joined by `·`, never chips. |
+| Lead project | `.feature`, `.matrix` | Home page, one project only (`home.feature` in `cv.json`). Text and one real output photo, then confusion matrices as tables: green on the diagonal (correct), ink elsewhere, row percentages. |
 | Timeline entry | `.timeline`, `.timeline__entry`, `--current` | 3/9 grid: dates in mono plus employment type / org, role, bullets. The current entry's date is in accent. |
 | Button | `.btn`, `.btn--line`, `.btn--small` | Solid ink for the one primary action per view, line for the rest. Min height 44px (36px small). 4px radius. |
 | Link | `a`, `.link-quiet` | Underline in rule colour, turning accent on hover. Quiet links (nav, "all projects") have no underline until hover. |

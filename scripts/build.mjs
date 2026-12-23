@@ -163,11 +163,58 @@ function workRow(p) {
       </li>`;
 }
 
+// the lead project: pipeline photo plus its confusion matrices, drawn as real tables
+function matrix(m, classes) {
+  const heads = classes.map((c) => `<th scope="col">${bi('span', c)}</th>`).join('');
+  const rows = m.counts.map((row, i) => {
+    const n = row.reduce((a, b) => a + b, 0);
+    const cells = n
+      ? row.map((v, k) => {
+        const pct = Math.round((v / n) * 100);
+        return `<td${k === i ? ' class="is-hit"' : ''} style="--v:${pct}%" title="${v} / ${n}">${pct || '<span class="visually-hidden">0</span>'}</td>`;
+      }).join('')
+      : bi('td', { en: 'no samples', vi: 'không có mẫu' }, 'class="is-none" colspan="6"');
+    return `<tr>${bi('th', classes[i], 'scope="row"')}${cells}</tr>`;
+  }).join('\n            ');
+  return `        <figure class="matrix">
+          <figcaption><span class="figure__value">${m.value}</span> <span class="matrix__unit">Macro-F1</span>${bi('b', m.title, 'class="matrix__title"')}</figcaption>
+          <table>
+            <thead><tr><td></td>${heads}</tr></thead>
+            <tbody>
+            ${rows}
+            </tbody>
+          </table>
+          ${bi('p', m.text, 'class="matrix__text"')}
+        </figure>`;
+}
+
+function featureBlock(f) {
+  const p = projects.find((x) => x.id === f.project);
+  return `    <article class="feature" aria-labelledby="h-feature">
+      <div class="feature__top">
+        <div>
+          <h3 class="feature__title" id="h-feature">${bi('a', p.name, `href="projects/?p=${p.id}"`)} ${bi('span', STATUS[p.status || 'code'], 'class="row__status"')}</h3>
+          ${bi('p', p.summary, 'class="row__summary"')}
+          <p class="stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
+          ${bi('a', { en: 'See how it works →', vi: 'Xem cách hoạt động →' }, `class="link-quiet feature__more" href="projects/?p=${p.id}"`)}
+        </div>
+        <figure class="feature__photo">
+          <img src="${f.image.src}" width="${f.image.width}" height="${f.image.height}" loading="lazy" alt="${esc(en(f.image.alt))}">
+          ${bi('figcaption', f.image.caption)}
+        </figure>
+      </div>
+      <div class="feature__matrices">
+${f.matrices.map((m) => matrix(m, f.classes)).join('\n')}
+      </div>
+      ${bi('p', f.note, 'class="feature__note"')}
+    </article>`;
+}
+
 function home() {
   const rel = '';
   const P = cv.profile;
   const hp = projects.find((p) => p.id === cv.home.heroFlow.project);
-  const selected = cv.home.selected.map((id) => projects.find((p) => p.id === id));
+  const selected = cv.home.selected.filter((id) => id !== cv.home.feature.project).map((id) => projects.find((p) => p.id === id));
   const body = `
   <header class="intro" id="top">
     <div class="intro__text">
@@ -206,6 +253,7 @@ ${cv.experience.map((x) => `      <li>${bi('span', pick(x.role, MAIN_TRACK), 'cl
   <section class="section" id="work" aria-labelledby="h-work">
     <div class="section__bar">${bi('h2', { en: 'Selected work', vi: 'Dự án tiêu biểu' }, 'class="section__title" id="h-work"')}
       ${bi('a', { en: `All ${projects.length} projects →`, vi: `Tất cả ${projects.length} dự án →` }, 'class="link-quiet" href="projects/"')}</div>
+${featureBlock(cv.home.feature)}
     <ol class="rows">
 ${selected.map(workRow).join('\n')}
     </ol>

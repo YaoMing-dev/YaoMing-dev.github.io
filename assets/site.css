@@ -424,3 +424,36 @@ a.link-quiet:hover { color: var(--color-accent); }
 
 .intro ~ .section { border-top: 0; padding-top: var(--space-4); }
 
+/* ---------- lead project (home): photo + confusion matrices ---------- */
+.feature { border-top: var(--rule-strong) solid var(--color-ink); padding-block: var(--space-4); }
+.feature__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-5); align-items: center; }
+.feature__title { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: var(--step-3); line-height: 1.15; margin-bottom: var(--space-2); }
+.feature__title .row__status { margin-left: 0; white-space: nowrap; }
+.feature__title a { text-decoration: none; }
+.feature__more { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: var(--space-1); font-weight: var(--weight-medium); }
+.feature__photo { margin: 0; }
+.feature__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.feature__photo figcaption, .feature__note { font-size: var(--step--1); color: var(--color-muted); margin-top: var(--space-1); }
+.feature__note { margin-top: var(--space-3); max-width: 90ch; }
+.feature__matrices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.matrix { margin: 0; }
+.matrix figcaption { margin-bottom: var(--space-2); }
+.matrix .figure__value { font-size: var(--step-3); }
+.matrix .figure__value { display: inline; }
+.matrix__unit { font-family: var(--font-mono); font-size: var(--step--2); color: var(--color-muted); }
+.matrix__title { display: block; font-weight: var(--weight-strong); }
+.matrix__text { font-size: var(--step--1); color: var(--color-ink-2); margin-top: var(--space-1); }
+.matrix table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: 0.75rem; line-height: 1.2; }
+.matrix thead td { width: 4.6rem; }
+.matrix th { font-weight: var(--weight-regular); color: var(--color-muted); text-align: left; padding: 0; }
+.matrix thead th { height: 4.6rem; vertical-align: bottom; }
+.matrix thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.matrix tbody td { height: 2.1rem; padding: 0; text-align: center; font-family: var(--font-mono); color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) calc(var(--v) * 0.45), var(--color-paper-2)); }
+/* green only on the diagonal: correct answers */
+.matrix tbody td.is-hit { background: color-mix(in oklab, var(--color-accent) calc(var(--v) * 0.5), var(--color-paper-2)); }
+.matrix tbody td.is-none { background: none; color: var(--color-muted); border: var(--rule-hair) dashed var(--color-rule); }
+@media (max-width: 960px) {
+  .feature__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .feature__matrices { grid-template-columns: minmax(0, 1fr); }
+  .matrix { max-width: 28rem; }
+}
